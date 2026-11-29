@@ -25,7 +25,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>专四打卡大板 · Week 1</title>
 <style>
   :root{
@@ -93,24 +93,23 @@
   }
   .topbar{
     pointer-events:auto;width:100%;max-width:980px;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    padding:10px 10px 10px 20px;border-radius:999px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
+    padding:10px 20px;border-radius:999px;
     background:var(--topbar-bg);border:1px solid var(--topbar-border);
     -webkit-backdrop-filter:saturate(180%) blur(20px);
     backdrop-filter:saturate(180%) blur(20px);
     box-shadow:0 8px 28px rgba(0,0,0,.08);
   }
-  .topbar-brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .topbar-brand{display:flex;align-items:center;gap:10px;min-width:0;justify-self:start}
   .topbar-title{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
   .topbar-week{
     font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--pill-text);
     white-space:nowrap;line-height:1.2;
   }
-  .topbar-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);white-space:nowrap}
-  .topbar-count{color:var(--text)}
-  .topbar-count b{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
-  .topbar-count small{font-size:12px;color:var(--muted);margin-left:1px}
-  .topbar-date{border-left:1px solid var(--hairline);padding-left:14px}
+  .topbar-center{justify-self:center;text-align:center;white-space:nowrap}
+  .topbar-count{color:var(--text);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+  .topbar-count b{font-size:inherit;font-weight:900;letter-spacing:-.01em;color:var(--accent)}
+  .topbar-date{justify-self:end;border-left:1px solid var(--hairline);padding-left:14px;font-size:14px;color:var(--muted);white-space:nowrap}
 
   /* ---------- sections ---------- */
   .section{margin-top:56px}
@@ -208,12 +207,12 @@
 
   @media (max-width:720px){
     .app{padding:96px 16px 48px}
-    .topbar{padding:9px 9px 9px 16px}
+    .topbar{padding:9px 16px;gap:10px;grid-template-columns:auto 1fr}
     .topbar-title{font-size:16px}
     .topbar-week{font-size:16px}
     .topbar-date{display:none}
-    .topbar-meta{gap:10px;font-size:12px}
-    .topbar-count b{font-size:17px}
+    .topbar-count{font-size:13px}
+    .topbar-count b{font-size:inherit}
     .section{margin-top:44px}
     .section-head h2{font-size:24px}
     .today{padding:22px 18px 6px;border-radius:20px}
@@ -255,10 +254,10 @@
       <span class="topbar-title">专四打卡</span>
       <span class="topbar-week">Week 1</span>
     </div>
-    <div class="topbar-meta">
-      <span class="topbar-count">距离专四还剩 <b>196</b><small> 天</small></span>
-      <span class="topbar-date">2026.11.23 — 11.29</span>
+    <div class="topbar-center">
+      <span class="topbar-count">距离专四还剩 <b>196</b> 天</span>
     </div>
+    <div class="topbar-date">2027.06.13</div>
   </nav>
 </div>
 
