@@ -103,8 +103,8 @@
   .topbar-brand{display:flex;align-items:center;gap:10px;min-width:0}
   .topbar-title{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
   .topbar-week{
-    font-size:12px;font-weight:600;color:var(--pill-text);background:var(--pill-bg);
-    padding:4px 9px;border-radius:999px;white-space:nowrap;line-height:1.2;
+    font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--pill-text);
+    white-space:nowrap;line-height:1.2;
   }
   .topbar-meta{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);white-space:nowrap}
   .topbar-count{color:var(--text)}
@@ -136,6 +136,10 @@
   .today-list .subj{width:104px;flex-shrink:0;color:var(--muted);font-size:14px}
   .today-list .val{font-size:17px;font-weight:500}
   .today-list .val small{color:var(--muted);font-size:13px;font-weight:400;margin-left:8px}
+  @media (min-width:768px){
+    .today-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px}
+    .today-list li:nth-child(3){border-bottom:none}
+  }
 
   /* ---------- overview ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -206,6 +210,7 @@
     .app{padding:96px 16px 48px}
     .topbar{padding:9px 9px 9px 16px}
     .topbar-title{font-size:16px}
+    .topbar-week{font-size:16px}
     .topbar-date{display:none}
     .topbar-meta{gap:10px;font-size:12px}
     .topbar-count b{font-size:17px}
@@ -239,7 +244,7 @@
     <div class="w-week">专四打卡 · Week 1</div>
     <div class="w-num">196<small> 天</small></div>
     <div class="w-label">距离专四还剩</div>
-    <div class="w-sub">本周共 32 项 · 听写 / 听力 / 阅读全勤 · 11.29 当日 6 项全满</div>
+    <div class="w-sub">本周共 32 项 · 听写 / 听力 / 阅读全勤 · 11.29 当日 6/6</div>
   </div>
 </section>
 
@@ -270,8 +275,7 @@
           <p class="sub">Week 1 最后一天 · 6 个科目全部完成</p>
         </div>
         <div class="today-score">
-          <div><div class="v done">6</div><div class="k">已打卡</div></div>
-          <div><div class="v zero">0</div><div class="k">未完成</div></div>
+          <div><div class="v done">6/6</div><div class="k">已完成 / 总数</div></div>
         </div>
       </div>
       <ul class="today-list">
@@ -289,7 +293,7 @@
   <section class="section" aria-labelledby="overview-h">
     <div class="section-head">
       <h2 id="overview-h">本周总览</h2>
-      <p>2026 年 11 月 23 日 — 11 月 29 日 · 英语专四备考 · 听写、听力、语法、完型、阅读、指南，共 6 个科目</p>
+      <p>2026 年 11 月 23 日—11 月 29 日</p>
     </div>
     <div class="stats">
       <div class="stat highlight">
@@ -346,11 +350,11 @@
       </div>
       <div class="day-counts" aria-hidden="true">
         <div>当日</div>
-        <div><b>4</b>项</div><div><b>4</b>项</div><div><b>5</b>项</div><div><b>4</b>项</div><div><b>4</b>项</div><div><b>5</b>项</div><div class="full"><b>6</b>全满</div>
+        <div><b>4/6</b></div><div><b>4/6</b></div><div><b>5/6</b></div><div><b>4/6</b></div><div><b>4/6</b></div><div><b>5/6</b></div><div class="full"><b>6/6</b></div>
       </div>
       <div class="matrix-foot">
         <span>* 待批注</span>
-        <span>听力为 Test 编号 · 完型为 Passage 编号 · 语法 1998 为 25 号提前完成</span>
+        <span>听力为 Test 编号 · 完型为 Passage 编号 · 下划线代表补档（后面补的）· 语法 1998 为补档，后面补的</span>
       </div>
     </div>
   </section>
@@ -359,14 +363,14 @@
   <section class="section" aria-labelledby="subjects-h">
     <div class="section-head">
       <h2 id="subjects-h">各科目进度</h2>
-      <p>编号按完成日期先后排列 · 按本周 7 天计</p>
+      <p>编号按数字大小从小到大排列 · 按本周 7 天计</p>
     </div>
     <div class="subjects">
       <article class="subject">
         <div class="subject-top"><h3>听写 <span>Dictation</span></h3><span class="badge">7 天全勤</span></div>
         <div class="bar"><i style="width:100%"></i></div>
         <div class="meta"><span><b>15</b> 篇</span><span><b>7 / 7</b> 天</span></div>
-        <p class="detail">106、107 · 108、109 · 76、77 · 78、79、80 · 110、111 · 112、113 · 114、115<br><span class="dim">每天 2 篇，11.26 完成 3 篇（78、79、80）。</span></p>
+        <p class="detail">76 · 77 · 78 · 79 · 80 · 106 · 107 · 108 · 109 · 110 · 111 · 112 · 113 · 114 · 115<br><span class="dim">每天 2 篇，11.26 完成 3 篇（78、79、80）。</span></p>
       </article>
 
       <article class="subject">
@@ -380,14 +384,14 @@
         <div class="subject-top"><h3>语法 <span>Grammar</span></h3><span class="badge partial">5 / 7 天</span></div>
         <div class="bar"><i style="width:71%"></i></div>
         <div class="meta"><span><b>5</b> 套</span><span><b>5 / 7</b> 天</span></div>
-        <p class="detail">1994 · 1995 · 1998 · 1996 · 1997<br><span class="dim">按完成日期排列：11.23 1994 · 11.24 1995 · 11.25 1998 · 11.28 1996 · 11.29 1997；11.26、11.27 未做，1998 在 25 号提前完成，1997 附语法专项批订。</span></p>
+        <p class="detail">1994 · 1995 · 1996 · 1997 · <u>1998</u><br><span class="dim">11.26、11.27 未做，语法 1998 为补档，后面补的，1997 附语法专项批订。</span></p>
       </article>
 
       <article class="subject">
         <div class="subject-top"><h3>完型 <span>Cloze</span></h3><span class="badge partial">5 / 7 天</span></div>
         <div class="bar"><i style="width:71%"></i></div>
         <div class="meta"><span><b>5</b> 篇</span><span>11.25 起开始</span></div>
-        <p class="detail">Passage 2 · 3 · 1 · 4 · 5<br><span class="dim">25 号起每天一篇，按完成日期顺序为 2、3、1、4、5；23、24 号未做。</span></p>
+        <p class="detail">Passage 1 · 2 · 3 · 4 · 5<br><span class="dim">25 号起每天一篇；23、24 号未做。</span></p>
       </article>
 
       <article class="subject">
