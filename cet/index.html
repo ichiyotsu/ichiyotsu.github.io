@@ -258,7 +258,7 @@
   .matrix-scroll::-webkit-scrollbar-track{background:transparent}
   .matrix{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr))}
   .m-head,.m-subject,.m-cell{padding:11px 6px 11px 0;text-align:left}
-  .m-head{font-size:16px;font-weight:700;border-bottom:1px solid var(--line)}
+  .m-head{font-size:16px;font-weight:700;border-bottom:1px solid var(--line);line-height:20px}
   .m-head.month{color:var(--accent);font-size:15px}
   .m-subject{font-size:15px;color:var(--muted);font-weight:600;display:flex;align-items:flex-start;border-bottom:1px solid var(--hairline)}
   .m-cell{font-size:15px;line-height:1.45;border-bottom:1px solid var(--hairline);font-weight:500;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:normal;word-break:keep-all;white-space:normal}
@@ -382,7 +382,7 @@
     html[lang="en"] .matrix{min-width:600px;grid-template-columns:64px repeat(7,minmax(64px,1fr))}
     .day-counts{min-width:560px;grid-template-columns:44px repeat(7,minmax(64px,1fr))}
     html[lang="en"] .day-counts{min-width:600px;grid-template-columns:64px repeat(7,minmax(64px,1fr))}
-    .m-head{font-size:14px;padding:9px 6px 9px 0}
+    .m-head{font-size:14px;padding:9px 6px 9px 0;line-height:18px}
     .m-head.month{font-size:12.5px}
     .m-subject{font-size:13px;padding:9px 6px 9px 0}
     .m-cell{font-size:13.5px;padding:9px 6px 9px 0;line-height:1.45;white-space:nowrap}
@@ -459,7 +459,7 @@
       <span class="topbar-week">Week 2</span>
     </div>
     <div class="topbar-center">
-      <span class="topbar-count" data-zh-html="距离专四还剩 <b>196</b> 天" data-en-html="<b>196</b> days to TEM-4">距离专四还剩 <b>196</b> 天</span>
+      <span class="topbar-count" data-zh-html="距离专四还剩 <b>193</b> 天" data-en-html="<b>193</b> days to TEM-4">距离专四还剩 <b>193</b> 天</span>
     </div>
     <div class="topbar-right">
       <span class="topbar-date">2027.06.13</span>
@@ -495,7 +495,7 @@
         <li><span class="s-name" data-zh="语法" data-en="Grammar">语法</span><span class="s-val" data-zh-html="2000 语法专项批订" data-en-html="2000 Grammar Review">2000 语法专项批订</span></li>
         <li><span class="s-name" data-zh="完型" data-en="Cloze">完型</span><span class="s-val" data-zh-html='<sup class="flag prefix">暂抵</sup>英语阅读 2 书上完型 (U3)' data-en-html='<sup class="flag prefix">Substitute</sup>English Reading 2 Book Cloze (U3)'><sup class="flag prefix">暂抵</sup>英语阅读 2 书上完型 (U3)</span></li>
         <li><span class="s-name" data-zh="阅读" data-en="Reading">阅读</span><span class="s-val" data-zh-html='<sup class="flag prefix">暂抵</sup>英语阅读 2 书上阅读 (U3)' data-en-html='<sup class="flag prefix">Substitute</sup>English Reading 2 Book Reading (U3)'><sup class="flag prefix">暂抵</sup>英语阅读 2 书上阅读 (U3)</span></li>
-        <li><span class="s-name"><span data-zh="指南" data-en="Guide">指南</span><span class="ast">*</span></span><span class="s-val dash">—</span></li>
+        <li><span class="s-name" data-zh="指南" data-en="Guide">指南</span><span class="s-val dash">—</span></li>
       </ul>
     </div>
   </section>
@@ -567,8 +567,8 @@
     <div class="matrix-wrap">
       <div class="matrix-scroll">
       <div class="matrix" role="table" aria-label="Week 2 打卡矩阵">
-        <div class="m-head month" data-zh="11–12月" data-en="Nov–Dec">11–12月</div>
-        <div class="m-head">30</div><div class="m-head">1</div><div class="m-head">2</div><div class="m-head">3</div><div class="m-head">4</div><div class="m-head">5</div><div class="m-head">6</div>
+        <div class="m-head month">Nov.<br>Dec.</div>
+        <div class="m-head">30<br><span class="m-blank" aria-hidden="true">&nbsp;</span></div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>1</div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>2</div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>3</div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>4</div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>5</div><div class="m-head"><span class="m-blank" aria-hidden="true">&nbsp;</span><br>6</div>
 
         <div class="m-subject" data-zh="听写" data-en="Dictation">听写</div>
         <div class="m-cell">116<br>117</div><div class="m-cell">118<br>119</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div>
@@ -827,6 +827,17 @@
     renderWeekTexts(lang);
     langBtn.textContent = (lang === 'en') ? '中文' : 'EN';
   }
+  /* ----- topbar countdown: computed from the visitor's local date ----- */
+  var countEl = document.querySelector('.topbar-count');
+  if (countEl) {
+    var examDate = new Date(2027, 5, 13);
+    var nowD = new Date();
+    var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+    var daysLeft = Math.round((examDate - todayD) / 86400000);
+    countEl.setAttribute('data-zh-html', '距离专四还剩 <b>' + daysLeft + '</b> 天');
+    countEl.setAttribute('data-en-html', '<b>' + daysLeft + '</b> days to TEM-4');
+  }
+
   var lang = store.get('cet-lang') === 'en' ? 'en' : 'zh';
   applyLang(lang);
   langBtn.addEventListener('click', function(){
