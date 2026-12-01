@@ -184,40 +184,44 @@
   .section-head h2{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0}
   .section-head p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
 
-  /* ---------- today card (11.30, screenshot design) ---------- */
-  .today2{background:var(--card);border-radius:24px;padding:26px 28px 14px}
+  /* ---------- today card (11.30, screenshot design) ----------
+     Proportions follow the user's app screenshot: card side padding ≈7% of
+     card width, stat numbers ≈2.3× their labels, subject-name column ≈22%
+     of the content width, loose list leading. Desktop scales the same
+     ratios up; mobile (≤720px) uses the measured CSS values directly. */
+  .today2{background:var(--card);border-radius:24px;padding:38px 38px 26px}
   .today2-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .date-badge{
     background:var(--badge-bg);color:var(--badge-text);
-    font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1;
-    padding:9px 14px;border-radius:10px;font-variant-numeric:tabular-nums;white-space:nowrap;
+    font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1;
+    padding:8px 14px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap;
   }
-  .today2-head h2{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--amber-title)}
-  .today2-stats{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:24px;padding-bottom:22px;border-bottom:1px solid var(--hairline)}
-  .tstat{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-  .tstat-label{font-size:16px;font-weight:600;color:var(--amber-name)}
+  .today2-head h2{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--amber-title)}
+  .today2-stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:32px;padding-bottom:30px;border-bottom:1px solid var(--hairline)}
+  .tstat{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+  .tstat-label{font-size:18px;font-weight:600;color:var(--amber-name)}
   .tstat-label.gray{color:var(--muted)}
   .tstat-label.bright{color:var(--text)}
   .tstat-num{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .tstat-num.orange{color:var(--amber-num)}
   .tstat-num.gray{color:var(--gray-num)}
   .tstat-num.bright{color:var(--text)}
-  .today2-list{list-style:none;margin:0;padding:8px 0 6px}
-  .today2-list li{display:flex;gap:20px;align-items:baseline;padding:10px 0;text-align:left}
-  .today2-list .s-name{width:104px;flex-shrink:0;color:var(--amber-name);font-size:17px;font-weight:600}
+  .today2-list{list-style:none;margin:0;padding:14px 0 8px}
+  .today2-list li{display:flex;gap:20px;align-items:baseline;padding:14px 0;text-align:left}
+  .today2-list .s-name{width:22%;min-width:96px;flex-shrink:0;color:var(--amber-name);font-size:20px;font-weight:600}
   .today2-list .s-name .ast{color:var(--amber-name);font-size:13px;vertical-align:super;margin-left:1px}
-  .today2-list .s-val{color:var(--amber-val);font-size:18px;font-weight:600;min-width:0;overflow-wrap:break-word}
+  .today2-list .s-val{color:var(--amber-val);font-size:21px;font-weight:600;min-width:0;overflow-wrap:break-word}
   .today2-list .s-val.dash{color:var(--amber-name)}
   .today2-list .flag{font-size:12px;font-weight:600;color:var(--amber-name);margin-left:7px;vertical-align:super;letter-spacing:.02em}
   /* countdown row at the foot of the today card — plain text, NO badge/background on the number */
-  .today2-countdown{display:flex;align-items:baseline;gap:16px;margin-top:12px;padding:18px 0 12px;border-top:1px solid var(--hairline)}
-  .today2-countdown .cd-label{font-size:17px;font-weight:400;color:var(--amber-name);letter-spacing:.01em;white-space:nowrap}
-  .today2-countdown .cd-num{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;background:none;border:none;padding:0}
+  .today2-countdown{display:flex;align-items:baseline;gap:16px;margin-top:26px;padding:22px 0 10px;border-top:1px solid var(--hairline)}
+  .today2-countdown .cd-label{font-size:18px;font-weight:400;color:var(--amber-name);letter-spacing:.01em;white-space:nowrap}
+  .today2-countdown .cd-num{font-size:32px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;background:none;border:none;padding:0}
   @media (min-width:768px){
     .today2-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px}
-    .today2-stats{gap:16px 64px}
+    .today2-stats{gap:20px 64px}
   }
-  html[lang="en"] .today2-list .s-name{width:118px}
+  html[lang="en"] .today2-list .s-name{width:30%;min-width:118px}
   html[lang="en"] .today2-list li{gap:14px}
 
   /* ---------- overview ---------- */
@@ -331,21 +335,26 @@
     .tbtn svg{width:20px;height:20px}
     .section{margin-top:44px}
     .section-head h2{font-size:24px}
-    .today2{padding:22px 18px 8px;border-radius:20px}
-    .date-badge{font-size:16px;padding:8px 12px;border-radius:9px}
-    .today2-head{gap:12px}
-    .today2-head h2{font-size:26px}
-    .today2-stats{gap:12px 22px;margin-top:18px;padding-bottom:16px}
-    .tstat{gap:7px}
-    .tstat-label{font-size:14px}
-    .tstat-num{font-size:38px}
-    .today2-list li{gap:14px;padding:9px 0}
-    .today2-list .s-name{width:88px;font-size:15px}
-    html[lang="en"] .today2-list .s-name{width:96px}
-    .today2-list .s-val{font-size:16px}
-    .today2-countdown{gap:12px;margin-top:8px;padding:14px 0 8px}
-    .today2-countdown .cd-label{font-size:15px}
-    .today2-countdown .cd-num{font-size:30px}
+    /* today card at the screenshot's own proportions (measured from the
+       780px-wide app capture, ÷2 to CSS px): side padding ≈7% of card
+       width, badge/title one size, numbers ≈2.3× labels, name column
+       ≈22% of content width, ~48px list row pitch */
+    .today2{padding:30px 27px 20px;border-radius:20px}
+    .date-badge{font-size:17px;padding:6px 12px;border-radius:8px}
+    .today2-head{gap:14px}
+    .today2-head h2{font-size:23px}
+    .today2-stats{gap:18px 28px;margin-top:30px;padding-bottom:28px;justify-content:space-between}
+    .tstat{gap:9px}
+    .tstat-label{font-size:15px}
+    .tstat-num{font-size:35px}
+    .today2-list{padding:12px 0 6px}
+    .today2-list li{gap:16px;padding:11px 0}
+    .today2-list .s-name{width:22%;min-width:66px;font-size:19px}
+    html[lang="en"] .today2-list .s-name{width:30%;min-width:92px}
+    .today2-list .s-val{font-size:19px}
+    .today2-countdown{gap:14px;margin-top:28px;padding:20px 0 8px}
+    .today2-countdown .cd-label{font-size:17px}
+    .today2-countdown .cd-num{font-size:26px}
     .stats{grid-template-columns:1fr 1fr;gap:10px}
     .stat{padding:18px 16px;border-radius:16px}
     .stat .num{font-size:34px}
@@ -378,13 +387,13 @@
     .topbar-title{font-size:13px}
     .topbar-week{font-size:13px}
     .topbar-count{font-size:12px;letter-spacing:-.02em}
-    .today2{padding:20px 16px 6px}
-    .today2-head h2{font-size:24px}
-    .today2-stats{gap:10px 18px}
+    .today2{padding:28px 26px 18px}
+    .today2-head h2{font-size:22px}
+    .today2-stats{gap:16px 22px}
     .tstat-num{font-size:34px}
-    .tstat-label{font-size:13px}
-    .today2-list .s-name{width:82px}
-    html[lang="en"] .today2-list .s-name{width:92px}
+    .tstat-label{font-size:14.5px}
+    .today2-list .s-name{width:22%;min-width:62px}
+    html[lang="en"] .today2-list .s-name{width:30%;min-width:88px}
     .stats{gap:8px}
     .stat{padding:16px 14px}
     .stat .num{font-size:30px}
@@ -396,8 +405,12 @@
     .topbar{gap:3px}
     .topbar-actions{gap:4px}
     .section-head h2{font-size:22px}
-    .today2-stats{gap:10px 14px}
-    .tstat-num{font-size:31px}
+    .today2{padding:26px 24px 16px}
+    .today2-stats{gap:14px 16px}
+    .tstat-num{font-size:33px}
+    .tstat-label{font-size:14px}
+    .today2-list .s-name{font-size:18px}
+    .today2-list .s-val{font-size:18px}
   }
   @media (min-width:721px) and (max-width:1023px){
     .matrix{min-width:0}
