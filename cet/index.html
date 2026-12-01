@@ -111,6 +111,10 @@
   a{color:inherit}
   img,svg,video{max-width:100%}
   button{font:inherit}
+  /* every Latin letter and digit renders in Inter — no element may fall back to another Latin face */
+  body,button,input,select,textarea{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
 
   /* ---------- layout ---------- */
   .app{width:100%;max-width:1024px;margin:0 auto;padding:100px 24px 64px}
@@ -140,24 +144,38 @@
     white-space:nowrap;line-height:1.2;
   }
   .topbar-center{justify-self:center;text-align:center;white-space:nowrap;min-width:0}
-  .topbar-count{color:var(--text);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+  .topbar-count{color:var(--text);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
   .topbar-count b{font-size:inherit;font-weight:900;letter-spacing:-.01em;color:var(--accent)}
   .topbar-right{justify-self:end;display:flex;align-items:center;gap:10px;min-width:0}
-  .topbar-date{border-left:1px solid var(--hairline);padding-left:14px;padding-right:2px;font-size:14px;color:var(--muted);white-space:nowrap}
-  .topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .topbar-date{border-left:1px solid var(--hairline);padding-left:14px;padding-right:2px;font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .topbar-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+  /* tokipage .icon-button: borderless, transparent at rest; feedback only on hover/active */
   .tbtn{
-    appearance:none;-webkit-appearance:none;border:1px solid var(--hairline);background:var(--btn-bg);
-    color:var(--text);height:34px;min-width:34px;padding:0 7px;border-radius:999px;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;
+    appearance:none;-webkit-appearance:none;border:1px solid transparent;background:transparent;
+    color:var(--text);width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    line-height:1;white-space:nowrap;position:relative;flex-shrink:0;
+    transition:background-color .2s ease,border-color .2s ease,transform .12s ease;
   }
-  .tbtn:hover{background:var(--btn-bg-hover)}
+  .tbtn:hover{background:var(--btn-bg-hover);border-color:var(--hairline)}
+  .tbtn:active{transform:scale(.94)}
   .tbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .tbtn svg{width:16px;height:16px;display:block}
-  .tbtn .icon-sun{display:none}
-  :root[data-theme="dark"] .tbtn .icon-sun{display:block}
-  :root[data-theme="dark"] .tbtn .icon-moon{display:none}
-  .tbtn.lang{min-width:40px;padding:0 10px}
+  .tbtn svg{width:22px;height:22px;display:block}
+  /* theme toggle: sun/moon stacked, cross-fade + rotate (tokipage .theme-toggle) */
+  #themeBtn svg{
+    position:absolute;top:50%;left:50%;
+    transition:opacity .45s cubic-bezier(.34,1.45,.5,1),transform .45s cubic-bezier(.34,1.45,.5,1);
+  }
+  #themeBtn .icon-moon{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+  #themeBtn .icon-sun{opacity:0;transform:translate(-50%,-50%) rotate(-120deg) scale(.5)}
+  :root[data-theme="dark"] #themeBtn .icon-moon{opacity:0;transform:translate(-50%,-50%) rotate(120deg) scale(.5)}
+  :root[data-theme="dark"] #themeBtn .icon-sun{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+  /* lang toggle: borderless, small Inter label in secondary text color */
+  .tbtn.lang{
+    width:auto;height:40px;min-width:40px;padding:0 8px;border-radius:999px;
+    font-family:inherit;
+    font-size:.68rem;font-weight:600;letter-spacing:.03em;color:var(--muted);
+  }
 
   /* ---------- sections ---------- */
   .section{margin-top:56px}
@@ -191,6 +209,10 @@
   .today2-list .s-val{color:var(--amber-val);font-size:18px;font-weight:600;min-width:0;overflow-wrap:break-word}
   .today2-list .s-val.dash{color:var(--amber-name)}
   .today2-list .flag{font-size:12px;font-weight:600;color:var(--amber-name);margin-left:7px;vertical-align:super;letter-spacing:.02em}
+  /* countdown row at the foot of the today card — plain text, NO badge/background on the number */
+  .today2-countdown{display:flex;align-items:baseline;gap:16px;margin-top:12px;padding:18px 0 12px;border-top:1px solid var(--hairline)}
+  .today2-countdown .cd-label{font-size:17px;font-weight:400;color:var(--amber-name);letter-spacing:.01em;white-space:nowrap}
+  .today2-countdown .cd-num{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;background:none;border:none;padding:0}
   @media (min-width:768px){
     .today2-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px}
     .today2-stats{gap:16px 64px}
@@ -201,7 +223,7 @@
   /* ---------- overview ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .stat{background:var(--card);border-radius:20px;padding:22px 20px;text-align:left}
-  .stat .num{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em}
+  .stat .num{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .stat .num small{font-size:17px;font-weight:600;color:var(--muted);margin-left:3px}
   .stat .label{margin-top:10px;font-size:15px;font-weight:600}
   .stat .desc{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.55}
@@ -225,7 +247,7 @@
   .day-counts{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr));margin-top:12px}
   .day-counts div{text-align:left;font-size:12px;color:var(--muted);padding-left:0}
   .day-counts div:first-child{color:var(--faint)}
-  .day-counts b{display:block;font-size:15px;color:var(--text);font-weight:700}
+  .day-counts b{display:block;font-size:15px;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
   .day-counts .full b{color:var(--green)}
   .matrix-foot{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 24px;padding:14px 0 4px;color:var(--faint);font-size:13px;text-align:left;border-top:1px solid var(--hairline);margin-top:14px}
   html[lang="en"] .matrix{grid-template-columns:76px repeat(7,minmax(0,1fr))}
@@ -254,7 +276,7 @@
   .widget{width:100%;height:100vh;overflow:hidden;align-items:center;justify-content:center;padding:8px}
   .widget-card{width:100%;max-width:340px;background:var(--card);border:1px solid var(--hairline);border-radius:20px;padding:16px;color:var(--text)}
   .widget-card .w-week{font-weight:700;font-size:14px;line-height:1.2}
-  .widget-card .w-num{font-size:44px;font-weight:800;color:var(--accent);line-height:1;margin-top:6px;letter-spacing:-.03em}
+  .widget-card .w-num{font-size:44px;font-weight:800;color:var(--accent);line-height:1;margin-top:6px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .widget-card .w-num small{font-size:15px}
   .widget-card .w-label{font-size:12px;color:var(--muted);margin-top:3px}
   .widget-card .w-sub{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
@@ -304,9 +326,9 @@
     .topbar-center{justify-self:center;text-align:center;width:auto}
     .topbar-count{font-size:13px}
     .topbar-count b{font-size:inherit}
-    .tbtn{height:30px;min-width:30px;padding:0 5px;font-size:11.5px}
-    .tbtn.lang{min-width:34px;padding:0 7px}
-    .tbtn svg{width:14px;height:14px}
+    .tbtn{width:38px;height:38px}
+    .tbtn.lang{width:auto;height:38px;min-width:36px;padding:0 6px}
+    .tbtn svg{width:20px;height:20px}
     .section{margin-top:44px}
     .section-head h2{font-size:24px}
     .today2{padding:22px 18px 8px;border-radius:20px}
@@ -321,6 +343,9 @@
     .today2-list .s-name{width:88px;font-size:15px}
     html[lang="en"] .today2-list .s-name{width:96px}
     .today2-list .s-val{font-size:16px}
+    .today2-countdown{gap:12px;margin-top:8px;padding:14px 0 8px}
+    .today2-countdown .cd-label{font-size:15px}
+    .today2-countdown .cd-num{font-size:30px}
     .stats{grid-template-columns:1fr 1fr;gap:10px}
     .stat{padding:18px 16px;border-radius:16px}
     .stat .num{font-size:34px}
@@ -447,6 +472,11 @@
         <li><span class="s-name" data-zh="阅读" data-en="Reading">阅读</span><span class="s-val" data-zh-html="阅读 8" data-en-html="Reading 8">阅读 8</span></li>
         <li><span class="s-name"><span data-zh="指南" data-en="Guide">指南</span><span class="ast">*</span></span><span class="s-val dash">—</span></li>
       </ul>
+      <div class="today2-countdown" aria-label="TEM4 countdown">
+        <span class="cd-label">TEM4</span>
+        <span class="cd-num" id="cdNum">194</span>
+        <span class="cd-label">days left</span>
+      </div>
     </div>
   </section>
 
@@ -582,6 +612,17 @@
 
 <script>
 (function(){
+  /* ----- countdown to TEM-4 (target 2027-06-13), computed from today's date ----- */
+  var cdEl = document.getElementById('cdNum');
+  if (cdEl) {
+    var target = new Date(2027, 5, 13);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target - today) / 86400000);
+    if (days < 0) days = 0;
+    cdEl.textContent = days;
+  }
+
   var store = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
     set: function(k,v){ try { localStorage.setItem(k,v); } catch(e) {} }
