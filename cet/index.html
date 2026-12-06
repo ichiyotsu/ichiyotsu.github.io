@@ -130,7 +130,7 @@
   }
 
   /* ---------- layout ---------- */
-  .app{width:100%;max-width:1024px;margin:0 auto;padding:100px 24px 64px}
+  .app{width:100%;max-width:1024px;margin:0 auto;padding:100px 24px 128px}
   html[data-hatch-view="widget"] .app{display:none}
   html[data-hatch-view="widget"] .topbar-wrap{display:none}
   html[data-hatch-view="widget"] .widget{display:flex}
@@ -318,6 +318,78 @@
 
   footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--hairline);color:var(--faint);font-size:12px;line-height:1.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;text-align:left}
 
+
+  /* ---------- view switching (Daily / Week / Month) ---------- */
+  :root{--seg-track:rgba(0,0,0,.13)}
+  :root[data-theme="dark"]{--seg-track:rgba(255,255,255,.17)}
+  [data-view][hidden]{display:none !important}
+  .view-switch{display:inline-flex;align-items:center;background:var(--seg-track);border-radius:999px;padding:3px;gap:2px}
+  .view-switch button{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;line-height:1;white-space:nowrap;transition:background-color .2s ease,color .2s ease,transform .12s ease}
+  .view-switch button:hover{color:var(--text)}
+  .view-switch button:active{transform:scale(.96)}
+  .view-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .view-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+  .view-switch button[aria-pressed="true"]:hover{color:var(--bg)}
+  .section.overview-sec{margin-top:10px}
+  .section.month-view{margin-top:10px}
+
+  /* ---------- week / month navigator capsule ---------- */
+  .week-nav-wrap{position:sticky;top:96px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px}
+  .month-nav-wrap{display:flex;justify-content:center;margin-bottom:14px}
+  .week-nav{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+  .wnav-btn{appearance:none;-webkit-appearance:none;width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background-color .2s ease,opacity .2s ease,transform .12s ease}
+  .wnav-btn:hover:not(:disabled){background:var(--btn-bg-hover)}
+  .wnav-btn:active:not(:disabled){transform:scale(.94)}
+  .wnav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wnav-btn:disabled{opacity:.28;cursor:default}
+  .wnav-btn svg{width:20px;height:20px;display:block}
+  .week-nav-label{font-size:16px;font-weight:700;min-width:76px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .month-title{font-size:17px;font-weight:700;min-width:158px;text-align:center;margin:0;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+  /* ---------- month calendar ---------- */
+  .month-summary{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .month-summary b{color:var(--text);font-weight:700}
+  .cal-wrap{background:var(--card);border-radius:24px;padding:20px 22px;overflow:hidden}
+  .cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal-weekdays span{text-align:center;font-size:12.5px;color:var(--faint);font-weight:600;padding:2px 0 8px}
+  .cal-cell{min-height:78px;border-radius:14px;padding:8px 10px;border:1.5px solid transparent;min-width:0}
+  .cal-cell.blank{background:transparent}
+  .cal-cell .cal-d{font-size:14px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+  .cal-cell.has-data{background:var(--bg)}
+  .cal-cell.has-data .cal-d{color:var(--text)}
+  .cal-cell.is-today{border-color:var(--accent)}
+  .cal-count{display:block;font-size:17px;font-weight:700;color:var(--theme-num,var(--accent));margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.15}
+  .cal-dots{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}
+  .cal-dots i{width:6px;height:6px;border-radius:50%;background:var(--bar-track);flex-shrink:0}
+  .cal-dots i.on{background:var(--theme-num,var(--accent))}
+  .cal-cell.cal-w1{--theme-num:var(--w1-num)}
+  .cal-cell.cal-w2{--theme-num:var(--w2-num)}
+  .cal-cell.cal-w3{--theme-num:var(--w3-num)}
+  .cal-note{color:var(--faint);font-size:13px;text-align:center;margin:14px 0 0;line-height:1.6}
+
+  /* ---------- subject fraction (replaces the badge) ---------- */
+  .frac{display:inline-flex;align-items:baseline;gap:1px;line-height:1;color:var(--theme-num,var(--text));flex-shrink:0}
+  .frac b{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .frac .frac-of{font-size:17px;font-weight:600;color:var(--faint)}
+
+  /* ---------- fixed bottom bar ---------- */
+  .bottombar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 16px 14px;pointer-events:none}
+  html[data-hatch-view="widget"] .bottombar-wrap{display:none}
+  .bottombar{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:0 8px 28px rgba(0,0,0,.10);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+  .bb-pill{background:var(--text);color:var(--bg);font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
+  @media (max-width:720px){
+    .week-nav-wrap{top:84px}
+    .view-switch button{padding:6px 11px;font-size:13px}
+    .cal-wrap{padding:14px 10px;border-radius:20px}
+    .cal-cell{min-height:60px;padding:6px 7px;border-radius:10px}
+    .cal-count{font-size:14px}
+    .cal-dots i{width:5px;height:5px}
+    .cal-dots{gap:2px;margin-top:4px}
+    .month-title{min-width:132px;font-size:16px}
+    .frac b{font-size:30px}
+    .bottombar{font-size:14px;padding:10px 18px}
+  }
+
   /* ---------- widget ---------- */
   .widget{width:100%;height:100vh;overflow:hidden;align-items:center;justify-content:center;padding:8px}
   .widget-card{width:100%;max-width:340px;background:var(--card);border:1px solid var(--hairline);border-radius:20px;padding:16px;color:var(--text)}
@@ -358,7 +430,7 @@
     .app{padding-top:88px}
   }
   @media (max-width:720px){
-    .app{padding:88px 16px 48px}
+    .app{padding:88px 16px 112px}
     .topbar-wrap{padding:10px 12px 0}
     .topbar{gap:6px}
     .topbar-brand{gap:6px}
@@ -416,7 +488,7 @@
     footer{flex-direction:column;gap:4px}
   }
   @media (max-width:430px){
-    .app{padding:86px 12px 40px}
+    .app{padding:86px 12px 108px}
     .topbar-wrap{padding:10px 10px 0}
     .topbar{gap:4px}
     .topbar-brand{gap:5px}
@@ -480,13 +552,16 @@
 <div class="topbar-wrap">
   <nav class="topbar" aria-label="专四打卡">
     <div class="topbar-brand">
-      <span class="topbar-week">Week 2</span>
+      <span class="topbar-week" id="topWeekLabel">Week 2</span>
     </div>
     <div class="topbar-center">
-      <span class="topbar-count" data-zh-html="距离专四还剩 <b>193</b> 天" data-en-html="<b>193</b> days to TEM-4">距离专四还剩 <b>193</b> 天</span>
+      <div class="view-switch" role="group" aria-label="视图切换 · Switch view">
+        <button type="button" data-view-btn="daily" aria-pressed="false" data-zh="日" data-en="Daily">日</button>
+        <button type="button" data-view-btn="week" aria-pressed="true" data-zh="周" data-en="Week">周</button>
+        <button type="button" data-view-btn="month" aria-pressed="false" data-zh="月" data-en="Month">月</button>
+      </div>
     </div>
     <div class="topbar-right">
-      <span class="topbar-date">2027.06.13</span>
       <span class="topbar-actions">
         <button type="button" class="tbtn" id="themeBtn" aria-label="深色 / 浅色模式切换 · Toggle dark / light mode" title="深色 / 浅色 · Dark / Light">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -502,7 +577,7 @@
 <main class="app">
 
   <!-- Today 12.06 (first block, screenshot design) -->
-  <section class="section" aria-labelledby="today-h">
+  <section class="section" aria-labelledby="today-h" data-view="daily" hidden>
     <div class="today2" data-today-date="2026-12-06" data-today-week="2">
       <div class="today2-head">
         <span class="date-badge">Dec.6</span>
@@ -524,17 +599,22 @@
     </div>
   </section>
 
+
+  <!-- Week navigator capsule -->
+  <div class="week-nav-wrap" data-view="week">
+    <div class="week-nav">
+      <button type="button" class="wnav-btn" id="weekPrev" aria-label="上一周 · Previous week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <span class="week-nav-label" id="weekNavLabel">Week 2</span>
+      <button type="button" class="wnav-btn" id="weekNext" aria-label="下一周 · Next week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+
   <!-- ===== 本周总览 project: overview + matrix + subjects, switchable by week ===== -->
-  <section class="section" aria-labelledby="overview-h">
+  <section class="section overview-sec" aria-labelledby="overview-h" data-view="week">
     <div class="section-head overview-head">
       <div class="overview-title">
         <h2 id="overview-h" data-zh="本周总览" data-en="Week Overview">本周总览</h2>
         <p id="weekRange">2026.11.30-2026.12.06</p>
-      </div>
-      <div class="week-switch" role="group" aria-label="按周切换 · Switch week">
-        <button type="button" data-week-btn="1" aria-pressed="false">Week 1</button>
-        <button type="button" data-week-btn="2" aria-pressed="true">Week 2</button>
-        <button type="button" data-week-btn="3" aria-pressed="false">Week 3</button>
       </div>
     </div>
     <div class="overview-stats" data-week-chunk="2">
@@ -555,7 +635,7 @@
   </section>
 
   <!-- Matrix · Week 2 -->
-  <section class="section" aria-labelledby="matrix-h2" data-week-chunk="2">
+  <section class="section" aria-labelledby="matrix-h2" data-view="week" data-week-chunk="2">
     <div class="section-head">
       <h2 id="matrix-h2" data-zh="打卡矩阵" data-en="Check-in Matrix">打卡矩阵</h2>
       <p data-zh="6 科目 × 7 天 · 空格为当天未做" data-en="6 subjects × 7 days · Blank means not done">6 科目 × 7 天 · 空格为当天未做</p>
@@ -597,7 +677,7 @@
   </section>
 
   <!-- Matrix · Week 3 -->
-  <section class="section" aria-labelledby="matrix-h3" data-week-chunk="3" hidden>
+  <section class="section" aria-labelledby="matrix-h3" data-view="week" data-week-chunk="3" hidden>
     <div class="section-head">
       <h2 id="matrix-h3" data-zh="打卡矩阵" data-en="Check-in Matrix">打卡矩阵</h2>
       <p data-zh="6 科目 × 7 天 · 空格为当天未做" data-en="6 subjects × 7 days · Blank means not done">6 科目 × 7 天 · 空格为当天未做</p>
@@ -638,7 +718,7 @@
   </section>
 
   <!-- Matrix · Week 1 -->
-  <section class="section" aria-labelledby="matrix-h" data-week-chunk="1" hidden>
+  <section class="section" aria-labelledby="matrix-h" data-view="week" data-week-chunk="1" hidden>
     <div class="section-head">
       <h2 id="matrix-h" data-zh="打卡矩阵" data-en="Check-in Matrix">打卡矩阵</h2>
       <p data-zh="6 科目 × 7 天 · 空格为当天未做" data-en="6 subjects × 7 days · Blank means not done">6 科目 × 7 天 · 空格为当天未做</p>
@@ -680,156 +760,173 @@
   </section>
 
   <!-- Subjects · Week 2 -->
-  <section class="section" aria-labelledby="subjects-h2" data-week-chunk="2">
+  <section class="section" aria-labelledby="subjects-h2" data-view="week" data-week-chunk="2">
     <div class="section-head">
       <h2 id="subjects-h2" data-zh="各科目进度" data-en="Progress by Subject">各科目进度</h2>
       <p data-zh="编号按数字大小从小到大排列 · 按本周 7 天计" data-en="Numbers in ascending order · Based on the 7 days of this week">编号按数字大小从小到大排列 · 按本周 7 天计</p>
     </div>
     <div class="subjects">
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>14</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">81 · 83 · 84 · 85 · 86 · 87 · 116 · 117 · 118 · 119 · 120 · 121 · 122 · 123<br><span class="dim" data-zh="每天 2 篇：11.30 完成 116、117；12.01 完成 118、119；12.02 完成 120、121；12.03 完成 122、123；12.04 完成 81、83；12.05 完成 84、85；12.06 完成 86、87。" data-en="2 a day: Nov 30: 116, 117; Dec 1: 118, 119; Dec 2: 120, 121; Dec 3: 122, 123; Dec 4: 81, 83; Dec 5: 84, 85; Dec 6: 86, 87.">每天 2 篇：11.30 完成 116、117；12.01 完成 118、119；12.02 完成 120、121；12.03 完成 122、123；12.04 完成 81、83；12.05 完成 84、85；12.06 完成 86、87。</span></p>
+        <div class="meta"><span><b>14</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail">81 · 83 · 84 · 85 · 86 · 87 · 116 · 117 · 118 · 119 · 120 · 121 · 122 · 123<br><span class="dim" data-zh="本周 7 天全勤，共 14 篇，节奏很稳！" data-en="All 7 days done, 14 passages this week. Steady pace!">本周 7 天全勤，共 14 篇，节奏很稳！</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">Test 31 · 32 · 33 · 34 · 35 · 36 · 37<br><span class="dim" data-zh="一天一套：11.30 完成 Test 31；12.01 完成 Test 32；12.02 完成 Test 33；12.03 完成 Test 34；12.04 完成 Test 35；12.05 完成 Test 36；12.06 完成 Test 37。" data-en="One set a day: Test 31 on Nov 30; Test 32 on Dec 1; Test 33 on Dec 2; Test 34 on Dec 3; Test 35 on Dec 4; Test 36 on Dec 5; Test 37 on Dec 6.">一天一套：11.30 完成 Test 31；12.01 完成 Test 32；12.02 完成 Test 33；12.03 完成 Test 34；12.04 完成 Test 35；12.05 完成 Test 36；12.06 完成 Test 37。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail">Test 31 · 32 · 33 · 34 · 35 · 36 · 37<br><span class="dim" data-zh="Test 31–37 全部完成，每天一套不断档。" data-en="Tests 31-37 all done, one set a day with no gaps.">Test 31–37 全部完成，每天一套不断档。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">1999 · 2000 · 2001 · 2002 · 2003 · 2004 · 2005<br><span class="dim" data-zh="每天一套语法专项批订：11.30 完成 1999；12.01 完成 2000；12.02 完成 2001；12.03 完成 2002；12.04 完成 2003；12.05 完成 2004；12.06 完成 2005。" data-en="One grammar review a day: 1999 on Nov 30; 2000 on Dec 1; 2001 on Dec 2; 2002 on Dec 3; 2003 on Dec 4; 2004 on Dec 5; 2005 on Dec 6.">每天一套语法专项批订：11.30 完成 1999；12.01 完成 2000；12.02 完成 2001；12.03 完成 2002；12.04 完成 2003；12.05 完成 2004；12.06 完成 2005。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail">1999 · 2000 · 2001 · 2002 · 2003 · 2004 · 2005<br><span class="dim" data-zh="1999–2005 七套批订跟上进度。" data-en="1999-2005: all 7 grammar reviews done, right on schedule.">1999–2005 七套批订跟上进度。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">Passage 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。" data-en="One a day: Passage 8 on Nov 30; Passage 10 on Dec 1; Passage 9 on Dec 2; Passage 11 on Dec 3; Passage 12 on Dec 4; Passage 13 on Dec 5; Passage 14 on Dec 6. Dec 1 was originally a substitute from the book (U3); now offset and counted as 10.">每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail">Passage 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="8–14 共 7 篇，12.01 那篇已抵消归位。" data-en="7 passages (8-14); the Dec 1 one has been offset and counted.">8–14 共 7 篇，12.01 那篇已抵消归位。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。" data-en="One a day: Reading 8 on Nov 30; Reading 10 on Dec 1; Reading 9 on Dec 2; Reading 11 on Dec 3; Reading 12 on Dec 4; Reading 13 on Dec 5; Reading 14 on Dec 6. Dec 1 was originally a substitute from the book (U3); now offset and counted as 10.">每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="8–14 共 7 篇，每天一篇保持手感。" data-en="7 passages (8-14), one a day keeps the feel.">8–14 共 7 篇，每天一篇保持手感。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="项" data-en="items">项</span></span><span data-zh="本周暂无" data-en="None this week yet">本周暂无</span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第二周 7 天均无指南打卡。" data-en="No Guide check-in on any day of Week 2.">第二周 7 天均无指南打卡。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="项" data-en="items">项</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="本周暂无记录，下周补上。" data-en="Nothing logged this week; catch up next week.">本周暂无记录，下周补上。</span></p>
       </article>
     </div>
   </section>
 
   <!-- Subjects · Week 3 -->
-  <section class="section" aria-labelledby="subjects-h3" data-week-chunk="3" hidden>
+  <section class="section" aria-labelledby="subjects-h3" data-view="week" data-week-chunk="3" hidden>
     <div class="section-head">
       <h2 id="subjects-h3" data-zh="各科目进度" data-en="Progress by Subject">各科目进度</h2>
       <p data-zh="编号按数字大小从小到大排列 · 第三周尚未开始" data-en="Numbers in ascending order · Week 3 hasn't started yet">编号按数字大小从小到大排列 · 第三周尚未开始</p>
     </div>
     <div class="subjects">
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>0 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="套" data-en="sets">套</span></span><span><b>0 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="套" data-en="sets">套</span></span><span><b>0 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>0 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>0 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="badge partial" data-zh="本周暂无" data-en="None yet">本周暂无</span></div>
+        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="frac"><b>0</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:0%"></i></div>
-        <div class="meta"><span><b>0</b> <span data-zh="项" data-en="items">项</span></span><span data-zh="本周暂无" data-en="None this week yet">本周暂无</span></div>
-        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="第三周尚未开始。" data-en="Week 3 hasn't started yet.">第三周尚未开始。</span></p>
+        <div class="meta"><span><b>0</b> <span data-zh="项" data-en="items">项</span></span></div>
+        <p class="detail"><span data-zh="本周暂无" data-en="None yet this week">本周暂无</span><br><span class="dim" data-zh="新的一周，等待第一天打卡。" data-en="A new week, waiting for the first check-in.">新的一周，等待第一天打卡。</span></p>
       </article>
     </div>
   </section>
 
   <!-- Subjects · Week 1 -->
-  <section class="section" aria-labelledby="subjects-h" data-week-chunk="1" hidden>
+  <section class="section" aria-labelledby="subjects-h" data-view="week" data-week-chunk="1" hidden>
     <div class="section-head">
       <h2 id="subjects-h" data-zh="各科目进度" data-en="Progress by Subject">各科目进度</h2>
       <p data-zh="编号按数字大小从小到大排列 · 按本周 7 天计" data-en="Numbers in ascending order · Based on the 7 days of this week">编号按数字大小从小到大排列 · 按本周 7 天计</p>
     </div>
     <div class="subjects">
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="听写" data-en="Dictation">听写</span><span class="alt" data-zh="Dictation" data-en="听写">Dictation</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>15</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">76 · 77 · 78 · 79 · 80 · 106 · 107 · 108 · 109 · 110 · 111 · 112 · 113 · 114 · 115<br><span class="dim" data-zh="每天 2 篇，11.26 完成 3 篇（78、79、80）。" data-en="2 a day; 3 done on Nov 26 (78, 79, 80).">每天 2 篇，11.26 完成 3 篇（78、79、80）。</span></p>
+        <div class="meta"><span><b>15</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail">76 · 77 · 78 · 79 · 80 · 106 · 107 · 108 · 109 · 110 · 111 · 112 · 113 · 114 · 115<br><span class="dim" data-zh="本周 7 天全勤，共 15 篇，节奏很稳！" data-en="All 7 days done, 15 passages this week. Steady pace!">本周 7 天全勤，共 15 篇，节奏很稳！</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="听力" data-en="Listening">听力</span><span class="alt" data-zh="Listening" data-en="听力">Listening</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">Test 24 · 25 · 26 · 27 · 28 · 29 · 30<br><span class="dim" data-zh="一天一套，按日期顺序推进，无缺天。" data-en="One set a day, in date order, no missed days.">一天一套，按日期顺序推进，无缺天。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail">Test 24 · 25 · 26 · 27 · 28 · 29 · 30<br><span class="dim" data-zh="Test 24–30 全部完成，每天一套不断档。" data-en="Tests 24-30 all done, one set a day with no gaps.">Test 24–30 全部完成，每天一套不断档。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="badge partial" data-zh="5 / 7 天" data-en="5 / 7 days">5 / 7 天</span></div>
+        <div class="subject-top"><h3><span data-zh="语法" data-en="Grammar">语法</span><span class="alt" data-zh="Grammar" data-en="语法">Grammar</span></h3><span class="frac"><b>5</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:71%"></i></div>
-        <div class="meta"><span><b>5</b> <span data-zh="套" data-en="sets">套</span></span><span><b>5 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">1994 · 1995 · 1996 · 1997 · <u>1998</u><br><span class="dim" data-zh="11.26、11.27 未做，语法 1998 为补档，后面补的，1997 附语法专项批订。" data-en="Not done on Nov 26–27. Grammar 1998 was backfilled later; 1997 includes a grammar review.">11.26、11.27 未做，语法 1998 为补档，后面补的，1997 附语法专项批订。</span></p>
+        <div class="meta"><span><b>5</b> <span data-zh="套" data-en="sets">套</span></span></div>
+        <p class="detail">1994 · 1995 · 1996 · 1997 · <u>1998</u><br><span class="dim" data-zh="1994–1998 共 5 套，1998 补档也已补上。" data-en="5 sets (1994-1998); 1998 was backfilled and is now in place.">1994–1998 共 5 套，1998 补档也已补上。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="badge partial" data-zh="5 / 7 天" data-en="5 / 7 days">5 / 7 天</span></div>
+        <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="frac"><b>5</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:71%"></i></div>
-        <div class="meta"><span><b>5</b> <span data-zh="篇" data-en="passages">篇</span></span><span data-zh="11.25 起开始" data-en="Started Nov 25">11.25 起开始</span></div>
-        <p class="detail">Passage 1 · 2 · 3 · 4 · 5<br><span class="dim" data-zh="25 号起每天一篇；23、24 号未做。" data-en="One a day from Nov 25; not done on Nov 23–24.">25 号起每天一篇；23、24 号未做。</span></p>
+        <div class="meta"><span><b>5</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail">Passage 1 · 2 · 3 · 4 · 5<br><span class="dim" data-zh="Passage 1–5 共 5 篇，11.25 起每天一篇。" data-en="5 passages (1-5), one a day from Nov 25.">Passage 1–5 共 5 篇，11.25 起每天一篇。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
+        <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="frac"><b>7</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:100%"></i></div>
-        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span><span data-zh="6 篇待批注" data-en="6 to annotate">6 篇待批注</span></div>
-        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 1* · 2* · 3* · 4* · 5* · 6* · 7<br><span class="dim" data-zh="* 为待批注：第 1–6 篇待批注，第 7 篇未标待批注。" data-en="* = to annotate: Nos. 1–6 pending; No. 7 not marked.">* 为待批注：第 1–6 篇待批注，第 7 篇未标待批注。</span></p>
+        <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span></div>
+        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 1* · 2* · 3* · 4* · 5* · 6* · 7<br><span class="dim" data-zh="阅读 1–7 共 7 篇全勤，6 篇待批注记得跟进。" data-en="All 7 readings done (1-7); 6 still to annotate.">阅读 1–7 共 7 篇全勤，6 篇待批注记得跟进。</span></p>
       </article>
 
       <article class="subject">
-        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="badge partial" data-zh="1 项" data-en="1 item">1 项</span></div>
+        <div class="subject-top"><h3><span data-zh="指南" data-en="Guide">指南</span><span class="alt" data-zh="Guide" data-en="指南">Guide</span></h3><span class="frac"><b>1</b><span class="frac-of">/7</span></span></div>
         <div class="bar"><i style="width:14%"></i></div>
-        <div class="meta"><span><b>1</b> <span data-zh="项" data-en="item">项</span></span><span data-zh="仅 11.29" data-en="Nov 29 only">仅 11.29</span></div>
-        <p class="detail"><span data-zh="听写练习 2（11.29）" data-en="Dictation Practice 2 (Nov 29)">听写练习 2（11.29）</span><br><span class="dim" data-zh="本周仅最后一天有指南类打卡，其余 6 天为空。" data-en="Only the last day has a Guide check-in; blank the other 6 days.">本周仅最后一天有指南类打卡，其余 6 天为空。</span></p>
+        <div class="meta"><span><b>1</b> <span data-zh="项" data-en="item">项</span></span></div>
+        <p class="detail"><span data-zh="听写练习 2（11.29）" data-en="Dictation Practice 2 (Nov 29)">听写练习 2（11.29）</span><br><span class="dim" data-zh="本周 1 项，11.29 完成听写练习 2。" data-en="1 item this week: Dictation Practice 2 on Nov 29.">本周 1 项，11.29 完成听写练习 2。</span></p>
       </article>
     </div>
+  </section>
+
+  <!-- ===== Month view: calendar ===== -->
+  <section class="section month-view" aria-labelledby="month-h" data-view="month" hidden>
+    <div class="month-nav-wrap">
+      <div class="week-nav">
+        <button type="button" class="wnav-btn" id="monthPrev" aria-label="上个月 · Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <h2 id="month-h" class="month-title">2026 年 12 月</h2>
+        <button type="button" class="wnav-btn" id="monthNext" aria-label="下个月 · Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+      </div>
+    </div>
+    <p class="month-summary" id="monthSummary"></p>
+    <div class="cal-wrap">
+      <div class="cal-weekdays"><span data-zh="一" data-en="Mon">一</span><span data-zh="二" data-en="Tue">二</span><span data-zh="三" data-en="Wed">三</span><span data-zh="四" data-en="Thu">四</span><span data-zh="五" data-en="Fri">五</span><span data-zh="六" data-en="Sat">六</span><span data-zh="日" data-en="Sun">日</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <p class="cal-note" data-zh="格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。" data-en="The fraction is how many of the 6 subjects were done that day; the dots below stand for the six subjects, lit ones are done.">格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。</p>
   </section>
 
   <footer>
@@ -839,15 +936,21 @@
 
 </main>
 
+<!-- ===== Fixed bottom bar: TEM-4 countdown ===== -->
+<div class="bottombar-wrap">
+  <div class="bottombar" id="bottomBar"></div>
+</div>
+
+
 <script>
 (function(){
   var store = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
     set: function(k,v){ try { localStorage.setItem(k,v); } catch(e) {} }
   };
+  var root = document.documentElement;
 
   /* ----- theme ----- */
-  var root = document.documentElement;
   if (!root.getAttribute('data-theme')) {
     var t = store.get('cet-theme');
     if (t !== 'dark' && t !== 'light') {
@@ -862,56 +965,90 @@
     store.set('cet-theme', next);
   });
 
-  /* ----- week switch (本周总览 project: overview + matrix + subjects) ----- */
-  var week = '2';
+  /* ----- dates & countdown (exam 2027-06-13, from the visitor's local date) ----- */
+  var nowD = new Date();
+  var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+  var examDate = new Date(2027, 5, 13);
+  var daysLeft = Math.round((examDate - todayD) / 86400000);
+  var startDate = new Date(2026, 10, 23); /* Week 1 starts 2026-11-23 */
+  var curWeekNum = Math.floor((todayD - startDate) / 604800000) + 1;
+  if (curWeekNum < 1) curWeekNum = 1;
+  var maxWeek = Math.min(curWeekNum, 3); /* board holds Weeks 1-3 */
+  var topWeekEl = document.getElementById('topWeekLabel');
+  if (topWeekEl) topWeekEl.textContent = 'Week ' + curWeekNum;
+
+  /* ----- language (declared early: renderers depend on it) ----- */
+  var lang = store.get('cet-lang') === 'en' ? 'en' : 'zh';
+
+  /* ----- week state ----- */
+  var week = String(maxWeek);
   var WEEK_TEXT = {
-    '1': {
-      range: '2026.11.23-2026.11.29',
-      footerWeek: { zh: 'Week 1 · 2026.11.23-2026.11.29 · 英语专四打卡大板', en: 'Week 1 · 2026.11.23-2026.11.29 · TEM-4 Check-in Board' },
-      footerCount: { zh: '距离专四还剩 196 天（截至 2026.11.29）', en: '196 days to TEM-4 (as of Nov 29, 2026)' }
-    },
-    '2': {
-      range: '2026.11.30-2026.12.06',
-      footerWeek: { zh: 'Week 2 · 2026.11.30-2026.12.06 · 英语专四打卡大板', en: 'Week 2 · 2026.11.30-2026.12.06 · TEM-4 Check-in Board' },
-      footerCount: { zh: '距离专四还剩 189 天（截至 2026.12.06）', en: '189 days to TEM-4 (as of Dec 6, 2026)' }
-    },
-    '3': {
-      range: '2026.12.07-2026.12.13',
-      footerWeek: { zh: 'Week 3 · 2026.12.07-2026.12.13 · 英语专四打卡大板', en: 'Week 3 · 2026.12.07-2026.12.13 · TEM-4 Check-in Board' },
-      footerCount: { zh: '距离专四还剩 182 天（截至 2026.12.13）', en: '182 days to TEM-4 (as of Dec 13, 2026)' }
-    }
+    '1': { range: '2026.11.23-2026.11.29',
+      footerWeek: { zh: 'Week 1 \u00b7 2026.11.23-2026.11.29 \u00b7 \u82f1\u8bed\u4e13\u56db\u6253\u5361\u5927\u677f', en: 'Week 1 \u00b7 2026.11.23-2026.11.29 \u00b7 TEM-4 Check-in Board' },
+      footerCount: { zh: '\u8ddd\u79bb\u4e13\u56db\u8fd8\u5269 196 \u5929\uff08\u622a\u81f3 2026.11.29\uff09', en: '196 days to TEM-4 (as of Nov 29, 2026)' } },
+    '2': { range: '2026.11.30-2026.12.06',
+      footerWeek: { zh: 'Week 2 \u00b7 2026.11.30-2026.12.06 \u00b7 \u82f1\u8bed\u4e13\u56db\u6253\u5361\u5927\u677f', en: 'Week 2 \u00b7 2026.11.30-2026.12.06 \u00b7 TEM-4 Check-in Board' },
+      footerCount: { zh: '\u8ddd\u79bb\u4e13\u56db\u8fd8\u5269 189 \u5929\uff08\u622a\u81f3 2026.12.06\uff09', en: '189 days to TEM-4 (as of Dec 6, 2026)' } },
+    '3': { range: '2026.12.07-2026.12.13',
+      footerWeek: { zh: 'Week 3 \u00b7 2026.12.07-2026.12.13 \u00b7 \u82f1\u8bed\u4e13\u56db\u6253\u5361\u5927\u677f', en: 'Week 3 \u00b7 2026.12.07-2026.12.13 \u00b7 TEM-4 Check-in Board' },
+      footerCount: { zh: '\u8ddd\u79bb\u4e13\u56db\u8fd8\u5269 182 \u5929\uff08\u622a\u81f3 2026.12.13\uff09', en: '182 days to TEM-4 (as of Dec 13, 2026)' } }
   };
   var weekRangeEl = document.getElementById('weekRange');
   var footerWeekEl = document.getElementById('footerWeek');
   var footerCountEl = document.getElementById('footerCount');
-  var weekBtns = document.querySelectorAll('[data-week-btn]');
-  function renderWeekTexts(lang){
+  var weekNavLabel = document.getElementById('weekNavLabel');
+  var weekPrev = document.getElementById('weekPrev');
+  var weekNext = document.getElementById('weekNext');
+  function renderWeekTexts(){
     var w = WEEK_TEXT[week];
     if (weekRangeEl) weekRangeEl.textContent = w.range;
     if (footerWeekEl) footerWeekEl.textContent = w.footerWeek[lang];
     if (footerCountEl) footerCountEl.textContent = w.footerCount[lang];
-    document.title = (lang === 'en' ? 'TEM-4 Check-in Board · Week ' : '专四打卡大板 · Week ') + week;
+    if (weekNavLabel) weekNavLabel.textContent = 'Week ' + week;
+    if (weekPrev) weekPrev.disabled = (week === '1');
+    if (weekNext) weekNext.disabled = (parseInt(week, 10) >= maxWeek);
+    document.title = (lang === 'en' ? 'TEM-4 Check-in Board \u00b7 Week ' : '\u4e13\u56db\u6253\u5361\u5927\u677f \u00b7 Week ') + week;
   }
-  function applyWeek(w){
-    week = (w === '1' || w === '3') ? w : '2';
-    root.setAttribute('data-overview-week', week);
+
+  /* ----- view state (Daily / Week / Month) ----- */
+  var view = 'week';
+  function refreshVisibility(){
     document.querySelectorAll('[data-week-chunk]').forEach(function(el){
-      if (el.getAttribute('data-week-chunk') === week) { el.removeAttribute('hidden'); }
+      var show = (view === 'week') && (el.getAttribute('data-week-chunk') === week);
+      if (show) { el.removeAttribute('hidden'); } else { el.setAttribute('hidden', ''); }
+    });
+    document.querySelectorAll('[data-view]').forEach(function(el){
+      if (el.hasAttribute('data-week-chunk')) return; /* handled above */
+      if (el.getAttribute('data-view') === view) { el.removeAttribute('hidden'); }
       else { el.setAttribute('hidden', ''); }
     });
-    weekBtns.forEach(function(btn){
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-week-btn') === week ? 'true' : 'false');
-    });
-    renderWeekTexts(lang);
   }
-  weekBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){ applyWeek(btn.getAttribute('data-week-btn')); });
+  function applyWeek(w){
+    var n = parseInt(w, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > maxWeek) n = maxWeek;
+    week = String(n);
+    root.setAttribute('data-overview-week', week);
+    refreshVisibility();
+    renderWeekTexts();
+  }
+  var viewBtns = document.querySelectorAll('[data-view-btn]');
+  function applyView(v){
+    view = (v === 'daily' || v === 'month') ? v : 'week';
+    root.setAttribute('data-view', view);
+    viewBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-view-btn') === view ? 'true' : 'false');
+    });
+    refreshVisibility();
+    renderWeekTexts();
+  }
+  viewBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ applyView(btn.getAttribute('data-view-btn')); });
   });
+  if (weekPrev) weekPrev.addEventListener('click', function(){ applyWeek(parseInt(week, 10) - 1); });
+  if (weekNext) weekNext.addEventListener('click', function(){ applyWeek(parseInt(week, 10) + 1); });
 
-  /* ----- today card theme: colour follows the week its date belongs to -----
-     Rule: 2026-11-23–11-29 → Week 1 (mint) · 11-30–12-06 → Week 2 (amber) ·
-     12-07 onwards → Week 3 (ocean). Only data-today-date on .today2 needs to
-     change when the card moves to a new day; the palette follows. */
+  /* ----- today card theme: colour follows the week its date belongs to ----- */
   var todayEl = document.querySelector('.today2');
   if (todayEl) {
     var td = todayEl.getAttribute('data-today-date') || '2026-12-06';
@@ -920,6 +1057,74 @@
     else if (td >= '2026-11-30') { todayWeek = '2'; }
     else { todayWeek = '1'; }
     todayEl.setAttribute('data-today-week', todayWeek);
+  }
+
+  /* ----- month calendar ----- */
+  var DAY_DATA = {
+    '2026-11-23': 4, '2026-11-24': 4, '2026-11-25': 5, '2026-11-26': 4,
+    '2026-11-27': 4, '2026-11-28': 5, '2026-11-29': 6, '2026-11-30': 5,
+    '2026-12-01': 5, '2026-12-02': 5, '2026-12-03': 5, '2026-12-04': 5,
+    '2026-12-05': 5, '2026-12-06': 5
+  };
+  var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var monthIdx = (nowD.getFullYear() - 2026) * 12 + (nowD.getMonth() - 10);
+  if (monthIdx < 0) monthIdx = 0;
+  var maxMonthIdx = monthIdx;
+  var calGrid = document.getElementById('calGrid');
+  var monthTitle = document.getElementById('month-h');
+  var monthSummary = document.getElementById('monthSummary');
+  var monthPrev = document.getElementById('monthPrev');
+  var monthNext = document.getElementById('monthNext');
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function renderMonth(){
+    var base = new Date(2026, 10 + monthIdx, 1);
+    var y = base.getFullYear(), mo = base.getMonth();
+    if (monthTitle) monthTitle.textContent = (lang === 'en') ? (MONTH_EN[mo] + ' ' + y) : (y + ' \u5e74 ' + (mo + 1) + ' \u6708');
+    if (monthPrev) monthPrev.disabled = (monthIdx <= 0);
+    if (monthNext) monthNext.disabled = (monthIdx >= maxMonthIdx);
+    if (!calGrid) return;
+    var lead = (base.getDay() + 6) % 7; /* Monday-first */
+    var dim = new Date(y, mo + 1, 0).getDate();
+    var html = '', d, i;
+    for (i = 0; i < lead; i++) html += '<div class="cal-cell blank"></div>';
+    var daysWith = 0, items = 0;
+    for (d = 1; d <= dim; d++) {
+      var dt = new Date(y, mo, d);
+      var key = y + '-' + pad2(mo + 1) + '-' + pad2(d);
+      var n = DAY_DATA[key];
+      var wn = Math.floor((dt - startDate) / 604800000) + 1;
+      if (wn < 1) wn = 1; if (wn > 3) wn = 3;
+      var cls = 'cal-cell cal-w' + wn;
+      if (n) { cls += ' has-data'; daysWith++; items += n; }
+      if (dt.getTime() === todayD.getTime()) cls += ' is-today';
+      html += '<div class="' + cls + '"><span class="cal-d">' + d + '</span>';
+      if (n) {
+        var dots = '';
+        for (i = 0; i < 6; i++) dots += '<i class="' + (i < n ? 'on' : '') + '"></i>';
+        html += '<span class="cal-count">' + n + '/6</span><span class="cal-dots">' + dots + '</span>';
+      }
+      html += '</div>';
+    }
+    var tail = (lead + dim) % 7;
+    if (tail) for (i = 0; i < 7 - tail; i++) html += '<div class="cal-cell blank"></div>';
+    calGrid.innerHTML = html;
+    if (monthSummary) {
+      monthSummary.innerHTML = daysWith
+        ? (lang === 'en' ? ('<b>' + daysWith + '</b> check-in days \u00b7 <b>' + items + '</b> items this month')
+                         : ('\u672c\u6708\u6253\u5361 <b>' + daysWith + '</b> \u5929 \u00b7 \u5171 <b>' + items + '</b> \u9879'))
+        : (lang === 'en' ? 'No check-ins this month yet' : '\u672c\u6708\u6682\u65e0\u6253\u5361\u8bb0\u5f55');
+    }
+  }
+  if (monthPrev) monthPrev.addEventListener('click', function(){ if (monthIdx > 0) { monthIdx--; renderMonth(); } });
+  if (monthNext) monthNext.addEventListener('click', function(){ if (monthIdx < maxMonthIdx) { monthIdx++; renderMonth(); } });
+
+  /* ----- fixed bottom bar countdown ----- */
+  var bottomBar = document.getElementById('bottomBar');
+  function renderBottom(){
+    if (!bottomBar) return;
+    bottomBar.innerHTML = (lang === 'en')
+      ? ('TEM4 - <span class="bb-pill">' + daysLeft + '</span> days left')
+      : ('\u8ddd\u79bb\u4e13\u56db\u8fd8\u5269 <span class="bb-pill">' + daysLeft + '</span> \u5929');
   }
 
   /* ----- language ----- */
@@ -933,21 +1138,13 @@
     document.querySelectorAll('[data-zh-html]').forEach(function(el){
       el.innerHTML = (lang === 'en') ? el.getAttribute('data-en-html') : el.getAttribute('data-zh-html');
     });
-    renderWeekTexts(lang);
-    langBtn.textContent = (lang === 'en') ? '中文' : 'EN';
+    renderWeekTexts();
+    renderMonth();
+    renderBottom();
+    langBtn.textContent = (lang === 'en') ? '\u4e2d\u6587' : 'EN';
   }
-  /* ----- topbar countdown: computed from the visitor's local date ----- */
-  var countEl = document.querySelector('.topbar-count');
-  if (countEl) {
-    var examDate = new Date(2027, 5, 13);
-    var nowD = new Date();
-    var todayD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
-    var daysLeft = Math.round((examDate - todayD) / 86400000);
-    countEl.setAttribute('data-zh-html', '距离专四还剩 <b>' + daysLeft + '</b> 天');
-    countEl.setAttribute('data-en-html', '<b>' + daysLeft + '</b> days to TEM-4');
-  }
-
-  var lang = store.get('cet-lang') === 'en' ? 'en' : 'zh';
+  applyWeek(week);
+  applyView('week');
   applyLang(lang);
   langBtn.addEventListener('click', function(){
     lang = (lang === 'en') ? 'zh' : 'en';
