@@ -200,7 +200,7 @@
   .week-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
   .week-switch button[aria-pressed="true"]:hover{color:var(--bg)}
   [data-week-chunk][hidden]{display:none !important}
-  .m-cell .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em}
+  .m-cell .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em;vertical-align:super}
   .day-counts b.pending{color:var(--empty)}
 
   /* ---------- today card (11.30, screenshot design) ----------
@@ -603,10 +603,10 @@
         <div class="m-cell">1999</div><div class="m-cell">2000</div><div class="m-cell">2001</div><div class="m-cell">2002</div><div class="m-cell">2003</div><div class="m-cell">2004</div><div class="m-cell">2005</div>
 
         <div class="m-subject" data-zh="完型" data-en="Cloze">完型</div>
-        <div class="m-cell">8</div><div class="m-cell">10</div><div class="m-cell">9</div><div class="m-cell">11</div><div class="m-cell">12</div><div class="m-cell">13</div><div class="m-cell">14</div>
+        <div class="m-cell">8</div><div class="m-cell">10<span class="m-flag">抵</span></div><div class="m-cell">9</div><div class="m-cell">11</div><div class="m-cell">12</div><div class="m-cell">13</div><div class="m-cell">14</div>
 
         <div class="m-subject" data-zh="阅读" data-en="Reading">阅读</div>
-        <div class="m-cell">8</div><div class="m-cell">10</div><div class="m-cell">9</div><div class="m-cell">11</div><div class="m-cell">12</div><div class="m-cell">13</div><div class="m-cell">14</div>
+        <div class="m-cell">8</div><div class="m-cell">10<span class="m-flag">抵</span></div><div class="m-cell">9</div><div class="m-cell">11</div><div class="m-cell">12</div><div class="m-cell">13</div><div class="m-cell">14</div>
 
         <div class="m-subject" data-zh="指南" data-en="Guide">指南</div>
         <div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div><div class="m-cell empty">—</div>
@@ -618,6 +618,7 @@
       </div>
       <div class="matrix-foot">
         <span data-zh="第二周已完成 · 听力为 Test 编号 · 完型为 Passage 编号" data-en="Week 2 complete · Listening uses Test numbers · Cloze uses Passage numbers">第二周已完成 · 听力为 Test 编号 · 完型为 Passage 编号</span>
+        <span data-zh="12.01 完型、阅读原暂抵《英语阅读 2》书上完型/阅读 (U3)，现已抵消，按 10 显示。" data-en="Dec 1 cloze &amp; reading were substitutes from English Reading 2 (U3); now offset and shown as 10.">12.01 完型、阅读原暂抵《英语阅读 2》书上完型/阅读 (U3)，现已抵消，按 10 显示。</span>
       </div>
     </div>
   </section>
@@ -737,14 +738,14 @@
         <div class="subject-top"><h3><span data-zh="完型" data-en="Cloze">完型</span><span class="alt" data-zh="Cloze" data-en="完型">Cloze</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
         <div class="bar"><i style="width:100%"></i></div>
         <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail">Passage 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。" data-en="One a day: Passage 8 on Nov 30; Passage 10 on Dec 1; Passage 9 on Dec 2; Passage 11 on Dec 3; Passage 12 on Dec 4; Passage 13 on Dec 5; Passage 14 on Dec 6.">每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。</span></p>
+        <p class="detail">Passage 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。" data-en="One a day: Passage 8 on Nov 30; Passage 10 on Dec 1; Passage 9 on Dec 2; Passage 11 on Dec 3; Passage 12 on Dec 4; Passage 13 on Dec 5; Passage 14 on Dec 6. Dec 1 was originally a substitute from the book (U3); now offset and counted as 10.">每天一篇：11.30 完成 Passage 8；12.01 完成 Passage 10；12.02 完成 Passage 9；12.03 完成 Passage 11；12.04 完成 Passage 12；12.05 完成 Passage 13；12.06 完成 Passage 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。</span></p>
       </article>
 
       <article class="subject">
         <div class="subject-top"><h3><span data-zh="阅读" data-en="Reading">阅读</span><span class="alt" data-zh="Reading" data-en="阅读">Reading</span></h3><span class="badge" data-zh="7 天全勤" data-en="All 7 days">7 天全勤</span></div>
         <div class="bar"><i style="width:100%"></i></div>
         <div class="meta"><span><b>7</b> <span data-zh="篇" data-en="passages">篇</span></span><span><b>7 / 7</b> <span data-zh="天" data-en="days">天</span></span></div>
-        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。" data-en="One a day: Reading 8 on Nov 30; Reading 10 on Dec 1; Reading 9 on Dec 2; Reading 11 on Dec 3; Reading 12 on Dec 4; Reading 13 on Dec 5; Reading 14 on Dec 6.">每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。</span></p>
+        <p class="detail"><span data-zh="阅读" data-en="Reading">阅读</span> 8 · 9 · 10 · 11 · 12 · 13 · 14<br><span class="dim" data-zh="每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。" data-en="One a day: Reading 8 on Nov 30; Reading 10 on Dec 1; Reading 9 on Dec 2; Reading 11 on Dec 3; Reading 12 on Dec 4; Reading 13 on Dec 5; Reading 14 on Dec 6. Dec 1 was originally a substitute from the book (U3); now offset and counted as 10.">每天一篇：11.30 完成 阅读 8；12.01 完成 阅读 10；12.02 完成 阅读 9；12.03 完成 阅读 11；12.04 完成 阅读 12；12.05 完成 阅读 13；12.06 完成 阅读 14。12.01 原暂抵书上 (U3)，已抵消按 10 计。</span></p>
       </article>
 
       <article class="subject">
