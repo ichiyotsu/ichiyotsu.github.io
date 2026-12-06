@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>专四打卡上传</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface2:#f0f0f3; --text:#1d1d1f; --muted:#6e6e73;
+    --line:rgba(0,0,0,.08); --accent:#e8930c; --accent-soft:rgba(232,147,12,.12);
+    --danger:#d70015; --radius:18px;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101012; --surface:#1c1c1e; --surface2:#2a2a2d; --text:#f5f5f7; --muted:#a1a1a6; --line:rgba(255,255,255,.12); --accent-soft:rgba(232,147,12,.18); }
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:var(--font); background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; padding:20px 16px 64px; }
+  button{ font-family:var(--font); touch-action:manipulation; }
+  :focus:not(:focus-visible){ outline:none; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .wrap{ max-width:560px; margin:0 auto; }
+  header.top{ display:flex; align-items:center; justify-content:space-between; margin:6px 2px 18px; }
+  header.top h1{ font-size:22px; font-weight:700; margin:0; letter-spacing:.01em; }
+  header.top .sub{ color:var(--muted); font-size:13px; margin-top:3px; }
+  .icon-btn{ width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .icon-btn:active{ transform:scale(.94); }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 16px; margin-bottom:16px; }
+  .card h2{ font-size:15px; font-weight:700; margin:0 0 14px; }
+  label.f{ display:block; font-size:13px; color:var(--muted); margin:0 0 6px 2px; }
+  .field{ margin-bottom:13px; }
+  input[type="text"], input[type="date"], input[type="password"], textarea{
+    width:100%; font-family:var(--font); font-size:16px; color:var(--text);
+    background:var(--surface2); border:1px solid transparent; border-radius:12px; padding:11px 12px; appearance:none;
+  }
+  textarea{ resize:vertical; min-height:44px; }
+  input:focus, textarea:focus{ border-color:var(--accent); background:var(--surface); }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .btn{ display:block; width:100%; border:none; border-radius:14px; padding:14px; font-size:16px; font-weight:600; cursor:pointer; background:var(--text); color:var(--bg); }
+  .btn:active{ transform:scale(.98); }
+  .btn[disabled]{ opacity:.45; }
+  .btn.ghost{ background:var(--surface2); color:var(--text); }
+  .btn.danger{ background:var(--danger); color:#fff; }
+  .btn.small{ width:auto; display:inline-block; padding:8px 14px; font-size:14px; border-radius:10px; }
+  .row-btns{ display:flex; gap:10px; margin-top:6px; }
+  .row-btns .btn{ flex:1; }
+  .thumbs{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .thumb{ position:relative; width:72px; height:72px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb button{ position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:999px; border:none; background:rgba(0,0,0,.55); color:#fff; font-size:12px; line-height:1; cursor:pointer; }
+  .add-img{ width:72px; height:72px; border-radius:12px; border:1.5px dashed var(--line); background:var(--surface2); color:var(--muted); font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .rec{ padding:14px 2px; border-bottom:1px solid var(--line); }
+  .rec:last-child{ border-bottom:none; }
+  .rec-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+  .rec-date{ font-size:16px; font-weight:700; }
+  .rec-time{ font-size:12px; color:var(--muted); }
+  .rec dl{ display:grid; grid-template-columns:44px 1fr; row-gap:5px; margin:0; font-size:14.5px; }
+  .rec dt{ color:var(--muted); }
+  .rec dd{ margin:0; word-break:break-word; }
+  .rec .note-line{ margin-top:7px; font-size:13.5px; color:var(--muted); }
+  .rec-actions{ display:flex; gap:8px; margin-top:10px; }
+  .empty{ color:var(--muted); text-align:center; padding:26px 0 10px; font-size:14.5px; }
+  .msg{ font-size:13.5px; margin-top:10px; min-height:18px; }
+  .msg.err{ color:var(--danger); }
+  .msg.ok{ color:#248a3d; }
+  .gate{ max-width:340px; margin:14vh auto 0; text-align:center; }
+  .gate h1{ font-size:22px; margin:0 0 8px; }
+  .gate p{ color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .hidden{ display:none !important; }
+  .lightbox{ position:fixed; inset:0; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; z-index:50; }
+  .lightbox img{ max-width:94vw; max-height:92vh; border-radius:10px; }
+  .tabs{ display:flex; gap:8px; margin-bottom:16px; }
+  .tabs button{ flex:1; padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:15px; font-weight:600; cursor:pointer; }
+  .tabs button.on{ background:var(--text); color:var(--bg); border-color:transparent; }
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <h1>专四打卡上传</h1>
+  <p>输入口令后填写每天的打卡数据</p>
+  <div class="card" style="text-align:left">
+    <div class="field" style="margin-bottom:12px">
+      <label class="f" for="gate-pass">口令</label>
+      <input type="password" id="gate-pass" autocomplete="off" placeholder="请输入口令">
+    </div>
+    <button class="btn" id="gate-btn">进入</button>
+    <div class="msg err" id="gate-msg"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div>
+      <h1>专四打卡上传</h1>
+      <div class="sub">填六项打卡，可配图；记录可改可删</div>
+    </div>
+    <button class="icon-btn" id="key-btn" title="修改口令" aria-label="修改口令">&#128273;</button>
+  </header>
+
+  <div class="tabs">
+    <button id="tab-form" class="on">填写</button>
+    <button id="tab-list">记录</button>
+  </div>
+
+  <section id="view-form">
+    <div class="card">
+      <h2 id="form-title">新记录</h2>
+      <div class="field">
+        <label class="f" for="f-date">日期</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="f" for="f-dictation">听写</label><input type="text" id="f-dictation" placeholder="如 86、87"></div>
+        <div class="field"><label class="f" for="f-listening">听力</label><input type="text" id="f-listening" placeholder="如 Test 37"></div>
+        <div class="field"><label class="f" for="f-grammar">语法</label><input type="text" id="f-grammar" placeholder="如 2005 语法专项批订"></div>
+        <div class="field"><label class="f" for="f-cloze">完型</label><input type="text" id="f-cloze" placeholder="如 14"></div>
+        <div class="field"><label class="f" for="f-reading">阅读</label><input type="text" id="f-reading" placeholder="如 14"></div>
+        <div class="field"><label class="f" for="f-guide">指南</label><input type="text" id="f-guide" placeholder="没有可留空"></div>
+      </div>
+      <div class="field">
+        <label class="f">配图（最多 3 张）</label>
+        <div class="thumbs" id="f-thumbs"></div>
+        <input type="file" id="f-file" accept="image/*" multiple class="hidden">
+      </div>
+      <div class="field">
+        <label class="f" for="f-note">备注</label>
+        <textarea id="f-note" placeholder="可留空"></textarea>
+      </div>
+      <button class="btn" id="save-btn">提交</button>
+      <button class="btn ghost hidden" id="cancel-edit" style="margin-top:10px">取消编辑</button>
+      <div class="msg" id="form-msg"></div>
+    </div>
+  </section>
+
+  <section id="view-list" class="hidden">
+    <div class="card">
+      <h2>上传记录</h2>
+      <div id="rec-list"><div class="empty">加载中…</div></div>
+    </div>
+  </section>
+
+  <section id="view-key" class="hidden">
+    <div class="card">
+      <h2>修改口令</h2>
+      <div class="field"><label class="f" for="k-old">当前口令</label><input type="password" id="k-old" autocomplete="off"></div>
+      <div class="field"><label class="f" for="k-new">新口令</label><input type="password" id="k-new" autocomplete="off"></div>
+      <div class="row-btns">
+        <button class="btn ghost" id="k-back">返回</button>
+        <button class="btn" id="k-save">保存新口令</button>
+      </div>
+      <div class="msg" id="key-msg"></div>
+    </div>
+  </section>
+</div>
+
+<div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt="配图"></div>
+
+<script>
+var SB_URL = "https://roopwvflwvjgwyjycwgg.supabase.co";
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvb3B3dmZsd3ZqZ3d5anljd2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTgzNDUsImV4cCI6MjExMjEzNDM0NX0.gecG_Kf0wtqHjX0wCA7-ZHHDTeYGpAVCaU42_kBe4G4";
+var HEADERS = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+
+var SUBJECTS = [
+  ["dictation", "听写"], ["listening", "听力"], ["grammar", "语法"],
+  ["cloze", "完型"], ["reading", "阅读"], ["guide", "指南"]
+];
+var editingId = null;
+var formImages = [];
+
+function $(id){ return document.getElementById(id); }
+function api(path, opts){
+  opts = opts || {};
+  opts.headers = Object.assign({}, HEADERS, opts.headers || {});
+  return fetch(SB_URL + "/rest/v1/" + path, opts).then(function(r){
+    if (!r.ok) return r.text().then(function(t){ throw new Error(t || ("HTTP " + r.status)); });
+    return r.status === 204 ? null : r.json().catch(function(){ return null; });
+  });
+}
+function getPasscode(){
+  return api("config?key=eq.passcode&select=value").then(function(rows){
+    if (!rows || !rows.length) throw new Error("口令未配置");
+    return rows[0].value;
+  });
+}
+function todayStr(){
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+function fmtDate(s){
+  var p = s.split("-");
+  return p[0] + "." + p[1] + "." + p[2];
+}
+function fmtTime(ts){
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+
+/* ---------- gate ---------- */
+$("gate-btn").addEventListener("click", function(){
+  var v = $("gate-pass").value.trim();
+  var msg = $("gate-msg");
+  if (!v){ msg.textContent = "请输入口令"; return; }
+  $("gate-btn").disabled = true;
+  getPasscode().then(function(real){
+    if (v === real){
+      sessionStorage.setItem("tem4log_ok", "1");
+      enterApp();
+    } else {
+      msg.textContent = "口令不对，再试一次";
+    }
+  }).catch(function(){ msg.textContent = "网络不太顺，稍后再试"; })
+    .finally(function(){ $("gate-btn").disabled = false; });
+});
+$("gate-pass").addEventListener("keydown", function(e){ if (e.key === "Enter") $("gate-btn").click(); });
+
+function enterApp(){
+  $("gate").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  resetForm();
+  loadRecords();
+}
+
+/* ---------- tabs / views ---------- */
+function showView(name){
+  $("view-form").classList.toggle("hidden", name !== "form");
+  $("view-list").classList.toggle("hidden", name !== "list");
+  $("view-key").classList.toggle("hidden", name !== "key");
+  $("tab-form").classList.toggle("on", name === "form");
+  $("tab-list").classList.toggle("on", name === "list");
+  if (name === "list") loadRecords();
+}
+$("tab-form").addEventListener("click", function(){ showView("form"); });
+$("tab-list").addEventListener("click", function(){ showView("list"); });
+$("key-btn").addEventListener("click", function(){ showView("key"); });
+$("k-back").addEventListener("click", function(){ showView("form"); });
+
+/* ---------- form ---------- */
+function resetForm(){
+  editingId = null;
+  formImages = [];
+  $("form-title").textContent = "新记录";
+  $("save-btn").textContent = "提交";
+  $("cancel-edit").classList.add("hidden");
+  $("f-date").value = todayStr();
+  SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = ""; });
+  $("f-note").value = "";
+  $("form-msg").textContent = "";
+  $("form-msg").className = "msg";
+  renderThumbs();
+}
+function renderThumbs(){
+  var box = $("f-thumbs");
+  box.innerHTML = "";
+  formImages.forEach(function(src, i){
+    var d = document.createElement("div");
+    d.className = "thumb";
+    var img = document.createElement("img");
+    img.src = src; img.alt = "配图";
+    var b = document.createElement("button");
+    b.textContent = "×"; b.title = "移除";
+    b.addEventListener("click", function(){ formImages.splice(i, 1); renderThumbs(); });
+    d.appendChild(img); d.appendChild(b);
+    box.appendChild(d);
+  });
+  if (formImages.length < 3){
+    var add = document.createElement("button");
+    add.className = "add-img"; add.textContent = "+"; add.title = "添加图片";
+    add.addEventListener("click", function(){ $("f-file").click(); });
+    box.appendChild(add);
+  }
+}
+$("f-file").addEventListener("change", function(){
+  var files = Array.prototype.slice.call($("f-file").files || []);
+  $("f-file").value = "";
+  files.forEach(function(file){
+    if (formImages.length >= 3) return;
+    compressImage(file, function(dataUrl){
+      if (formImages.length < 3){ formImages.push(dataUrl); renderThumbs(); }
+    });
+  });
+});
+function compressImage(file, done){
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    var max = 1280;
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var scale = Math.min(1, max / Math.max(w, h));
+    var cw = Math.round(w * scale), ch = Math.round(h * scale);
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+    URL.revokeObjectURL(url);
+    done(c.toDataURL("image/jpeg", 0.82));
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); };
+  img.src = url;
+}
+function collectForm(){
+  var data = { date: $("f-date").value, images: formImages, note: $("f-note").value.trim() || null };
+  SUBJECTS.forEach(function(s){
+    var v = $("f-" + s[0]).value.trim();
+    data[s[0]] = v || null;
+  });
+  return data;
+}
+$("save-btn").addEventListener("click", function(){
+  var msg = $("form-msg");
+  var data = collectForm();
+  if (!data.date){ msg.textContent = "先选日期"; msg.className = "msg err"; return; }
+  var hasAny = SUBJECTS.some(function(s){ return data[s[0]]; });
+  if (!hasAny && !data.note && !formImages.length){
+    msg.textContent = "六项至少填一项（或写备注、加图）"; msg.className = "msg err"; return;
+  }
+  $("save-btn").disabled = true;
+  var req = editingId
+    ? api("checkins?id=eq." + editingId, { method: "PATCH", body: JSON.stringify(data) })
+    : api("checkins", { method: "POST", headers: { "Prefer": "return=representation" }, body: JSON.stringify(data) });
+  req.then(function(){
+    msg.textContent = editingId ? "已保存修改" : "提交成功";
+    msg.className = "msg ok";
+    var wasEdit = !!editingId;
+    resetForm();
+    if (wasEdit) showView("list"); else loadRecords();
+  }).catch(function(){
+    msg.textContent = "提交失败，检查网络后再试"; msg.className = "msg err";
+  }).finally(function(){ $("save-btn").disabled = false; });
+});
+$("cancel-edit").addEventListener("click", function(){ resetForm(); showView("list"); });
+
+/* ---------- records ---------- */
+var recordsCache = [];
+function loadRecords(){
+  var box = $("rec-list");
+  api("checkins?select=*&order=date.desc,created_at.desc").then(function(rows){
+    recordsCache = rows || [];
+    if (!recordsCache.length){ box.innerHTML = '<div class="empty">还没有记录，从「填写」页交第一条吧</div>'; return; }
+    box.innerHTML = "";
+    recordsCache.forEach(function(r){ box.appendChild(renderRecord(r)); });
+  }).catch(function(){
+    box.innerHTML = '<div class="empty">加载失败，检查网络后再打开这一页</div>';
+  });
+}
+function renderRecord(r){
+  var div = document.createElement("div");
+  div.className = "rec";
+  var head = document.createElement("div");
+  head.className = "rec-head";
+  var d = document.createElement("span"); d.className = "rec-date"; d.textContent = fmtDate(r.date);
+  var t = document.createElement("span"); t.className = "rec-time"; t.textContent = "提交于 " + fmtTime(r.created_at);
+  head.appendChild(d); head.appendChild(t);
+  div.appendChild(head);
+  var dl = document.createElement("dl");
+  SUBJECTS.forEach(function(s){
+    var dt = document.createElement("dt"); dt.textContent = s[1];
+    var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
+    dl.appendChild(dt); dl.appendChild(dd);
+  });
+  div.appendChild(dl);
+  if (r.note){
+    var n = document.createElement("div");
+    n.className = "note-line"; n.textContent = "备注：" + r.note;
+    div.appendChild(n);
+  }
+  if (r.images && r.images.length){
+    var th = document.createElement("div");
+    th.className = "thumbs";
+    r.images.forEach(function(src){
+      var im = document.createElement("div");
+      im.className = "thumb";
+      var img = document.createElement("img");
+      img.src = src; img.alt = "配图";
+      img.addEventListener("click", function(){
+        $("lightbox-img").src = src;
+        $("lightbox").classList.remove("hidden");
+      });
+      im.appendChild(img);
+      th.appendChild(im);
+    });
+    div.appendChild(th);
+  }
+  var acts = document.createElement("div");
+  acts.className = "rec-actions";
+  var eb = document.createElement("button");
+  eb.className = "btn ghost small"; eb.textContent = "编辑";
+  eb.addEventListener("click", function(){ startEdit(r); });
+  var db = document.createElement("button");
+  db.className = "btn ghost small"; db.textContent = "删除";
+  db.addEventListener("click", function(){
+    if (db.dataset.arm){
+      db.disabled = true;
+      api("checkins?id=eq." + r.id, { method: "DELETE" }).then(loadRecords).catch(function(){
+        db.disabled = false; db.textContent = "删除失败，重试"; delete db.dataset.arm;
+      });
+    } else {
+      db.dataset.arm = "1"; db.textContent = "再点一次确认删除"; db.classList.add("danger"); db.classList.remove("ghost");
+      setTimeout(function(){ if (db.isConnected){ delete db.dataset.arm; db.textContent = "删除"; db.classList.remove("danger"); db.classList.add("ghost"); } }, 3500);
+    }
+  });
+  acts.appendChild(eb); acts.appendChild(db);
+  div.appendChild(acts);
+  return div;
+}
+function startEdit(r){
+  editingId = r.id;
+  formImages = (r.images || []).slice();
+  $("form-title").textContent = "编辑记录";
+  $("save-btn").textContent = "保存修改";
+  $("cancel-edit").classList.remove("hidden");
+  $("f-date").value = r.date;
+  SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = r[s[0]] || ""; });
+  $("f-note").value = r.note || "";
+  $("form-msg").textContent = "";
+  renderThumbs();
+  showView("form");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- change passcode ---------- */
+$("k-save").addEventListener("click", function(){
+  var msg = $("key-msg");
+  var oldV = $("k-old").value.trim();
+  var newV = $("k-new").value.trim();
+  if (!oldV || !newV){ msg.textContent = "两栏都要填"; msg.className = "msg err"; return; }
+  if (newV.length < 4){ msg.textContent = "新口令至少 4 位"; msg.className = "msg err"; return; }
+  $("k-save").disabled = true;
+  getPasscode().then(function(real){
+    if (oldV !== real) throw new Error("当前口令不对");
+    return api("config?key=eq.passcode", { method: "PATCH", body: JSON.stringify({ value: newV }) });
+  }).then(function(){
+    msg.textContent = "口令已更新，下次进入用新口令"; msg.className = "msg ok";
+    $("k-old").value = ""; $("k-new").value = "";
+  }).catch(function(e){
+    msg.textContent = e.message === "当前口令不对" ? "当前口令不对" : "保存失败，稍后再试";
+    msg.className = "msg err";
+  }).finally(function(){ $("k-save").disabled = false; });
+});
+
+/* ---------- lightbox ---------- */
+$("lightbox").addEventListener("click", function(){ $("lightbox").classList.add("hidden"); });
+
+/* ---------- boot ---------- */
+if (sessionStorage.getItem("tem4log_ok") === "1") enterApp();
+</script>
+</body>
+</html>
