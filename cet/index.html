@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-overview-week="2">
 <head>
 <script id="hatch-space-target">
     (() => {
@@ -73,6 +73,10 @@
     --amber-val:#96600a;
     --amber-num:#c26d00;
     --gray-num:#a1a1a6;
+    /* per-week theme palettes — light mode: deepened for contrast on white */
+    --w1-num:#0a7a55;--w1-title:#0a6e4c;--w1-label:#0b6e4c;--w1-value:#0d5f46;--w1-bright:#087a57;--w1-badge-bg:#0e8a62;--w1-badge-text:#ffffff;--w1-bar:#10a674;
+    --w2-num:#c26d00;--w2-title:#a5660a;--w2-label:#8a5a17;--w2-value:#96600a;--w2-bright:#b25f00;--w2-badge-bg:#bd7a22;--w2-badge-text:#221503;--w2-bar:#d9820b;
+    --w3-num:#0a6ebd;--w3-title:#0a5a9e;--w3-label:#0a5a9e;--w3-value:#0a5596;--w3-bright:#095e9e;--w3-badge-bg:#0a6ebd;--w3-badge-text:#ffffff;--w3-bar:#1a8ad4;
   }
   :root[data-theme="dark"]{
     color-scheme: dark;
@@ -103,6 +107,10 @@
     --amber-val:#edb95e;
     --amber-num:#e08a2d;
     --gray-num:#76767c;
+    /* per-week theme palettes — dark mode: screenshot tints on black */
+    --w1-num:#7fe3bb;--w1-title:#8fe8c2;--w1-label:#5ecfa3;--w1-value:#a9efd2;--w1-bright:#c8f7e3;--w1-badge-bg:#a7ebcb;--w1-badge-text:#06281b;--w1-bar:#4fd6a4;
+    --w2-num:#e08a2d;--w2-title:#d18a2e;--w2-label:#b57e35;--w2-value:#edb95e;--w2-bright:#f2c078;--w2-badge-bg:#a8641c;--w2-badge-text:#140d02;--w2-bar:#e08a2d;
+    --w3-num:#4fb3ff;--w3-title:#6fc2ff;--w3-label:#2e8bd6;--w3-value:#7cc7ff;--w3-bright:#a8dcff;--w3-badge-bg:#2a93d4;--w3-badge-text:#041a2a;--w3-bar:#3fa9e0;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;overflow-x:clip}
@@ -197,8 +205,23 @@
   .week-switch button:hover{color:var(--text)}
   .week-switch button:active{transform:scale(.96)}
   .week-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .week-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
-  .week-switch button[aria-pressed="true"]:hover{color:var(--bg)}
+  .week-switch button[aria-pressed="true"]{background:var(--sel-bg,var(--text));color:var(--sel-text,var(--bg))}
+  .week-switch button[aria-pressed="true"]:hover{color:var(--sel-text,var(--bg))}
+  /* ---------- per-week themes (W1 mint · W2 amber · W3 ocean) ----------
+     Each week chunk carries its own palette via --theme-* vars, so switching
+     weeks can never leak the previous week's colour. The week-switch selected
+     pill follows the currently shown week via [data-overview-week] on <html>,
+     set by applyWeek(). The today card follows its own date's week via
+     [data-today-week] on .today2, set by the date rule in the script. */
+  :root[data-overview-week="1"]{--sel-bg:var(--w1-badge-bg);--sel-text:var(--w1-badge-text)}
+  :root[data-overview-week="2"]{--sel-bg:var(--w2-badge-bg);--sel-text:var(--w2-badge-text)}
+  :root[data-overview-week="3"]{--sel-bg:var(--w3-badge-bg);--sel-text:var(--w3-badge-text)}
+  [data-week-chunk="1"]{--theme-num:var(--w1-num);--theme-title:var(--w1-title);--theme-label:var(--w1-label);--theme-value:var(--w1-value);--theme-bright:var(--w1-bright);--theme-badge-bg:var(--w1-badge-bg);--theme-badge-text:var(--w1-badge-text);--theme-bar:var(--w1-bar)}
+  [data-week-chunk="2"]{--theme-num:var(--w2-num);--theme-title:var(--w2-title);--theme-label:var(--w2-label);--theme-value:var(--w2-value);--theme-bright:var(--w2-bright);--theme-badge-bg:var(--w2-badge-bg);--theme-badge-text:var(--w2-badge-text);--theme-bar:var(--w2-bar)}
+  [data-week-chunk="3"]{--theme-num:var(--w3-num);--theme-title:var(--w3-title);--theme-label:var(--w3-label);--theme-value:var(--w3-value);--theme-bright:var(--w3-bright);--theme-badge-bg:var(--w3-badge-bg);--theme-badge-text:var(--w3-badge-text);--theme-bar:var(--w3-bar)}
+  .today2[data-today-week="1"]{--theme-num:var(--w1-num);--theme-label:var(--w1-label);--theme-bright:var(--w1-bright);--badge-bg:var(--w1-badge-bg);--badge-text:var(--w1-badge-text);--amber-title:var(--w1-title);--amber-name:var(--w1-label);--amber-val:var(--w1-value);--amber-num:var(--w1-num)}
+  .today2[data-today-week="2"]{--theme-num:var(--w2-num);--theme-label:var(--w2-label);--theme-bright:var(--w2-bright);--badge-bg:var(--w2-badge-bg);--badge-text:var(--w2-badge-text);--amber-title:var(--w2-title);--amber-name:var(--w2-label);--amber-val:var(--w2-value);--amber-num:var(--w2-num)}
+  .today2[data-today-week="3"]{--theme-num:var(--w3-num);--theme-label:var(--w3-label);--theme-bright:var(--w3-bright);--badge-bg:var(--w3-badge-bg);--badge-text:var(--w3-badge-text);--amber-title:var(--w3-title);--amber-name:var(--w3-label);--amber-val:var(--w3-value);--amber-num:var(--w3-num)}
   [data-week-chunk][hidden]{display:none !important}
   .m-cell .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em;vertical-align:super}
   .day-counts b.pending{color:var(--empty)}
@@ -216,15 +239,17 @@
     padding:8px 14px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap;
   }
   .today2-head h2{font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--amber-title)}
-  .today2-stats{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:32px;padding-bottom:8px;border-bottom:none}
-  .tstat{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
-  .tstat-label{font-size:18px;font-weight:600;color:var(--amber-name)}
+  /* today stats reuse the overview data-bar format exactly: two-line label
+     on the left, big number tight on its right, three groups in one row */
+  .today2-stats{display:flex;flex-wrap:wrap;align-items:center;gap:24px 56px;margin-top:32px;padding:10px 0 6px;border-bottom:none}
+  .tstat{display:flex;align-items:center;gap:14px;min-width:0}
+  .tstat-label{display:block;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:var(--theme-label,var(--amber-name));white-space:nowrap;text-align:left}
   .tstat-label.gray{color:var(--muted)}
-  .tstat-label.bright{color:var(--text)}
-  .tstat-num{font-family:"Inter",sans-serif;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;border-bottom:none;box-shadow:none}
-  .tstat-num.orange{color:var(--amber-num)}
+  .tstat-label.bright{color:var(--theme-label,var(--amber-name))}
+  .tstat-num{font-family:"Inter",sans-serif;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-decoration:none;border-bottom:none;box-shadow:none;white-space:nowrap}
+  .tstat-num.orange{color:var(--theme-num,var(--amber-num))}
   .tstat-num.gray{color:var(--gray-num)}
-  .tstat-num.bright{color:var(--text)}
+  .tstat-num.bright{color:var(--theme-bright,var(--amber-num))}
   .today2-list{list-style:none;margin:0;padding:14px 0 8px}
   .today2-list li{display:flex;gap:20px;align-items:baseline;padding:14px 0;text-align:left}
   .today2-list .s-name{width:22%;min-width:96px;flex-shrink:0;color:var(--amber-name);font-size:20px;font-weight:600}
@@ -235,7 +260,6 @@
   .today2-list .flag.prefix{margin-left:0;margin-right:7px}
   @media (min-width:768px){
     .today2-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px}
-    .today2-stats{gap:20px 64px}
   }
   html[lang="en"] .today2-list .s-name{width:30%;min-width:118px}
   html[lang="en"] .tstat-label{max-width:none}
@@ -244,8 +268,9 @@
   /* ---------- overview (图一 format: one row, label left + big number) ---------- */
   .overview-stats{display:flex;flex-wrap:wrap;align-items:center;gap:24px 56px;padding:10px 0 6px}
   .ov-stat{display:flex;align-items:center;gap:14px;min-width:0}
-  .ov-label{display:block;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:var(--muted);white-space:nowrap;text-align:left}
-  .ov-num{font-family:"Inter",sans-serif;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ov-label{display:block;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:var(--theme-label,var(--muted));white-space:nowrap;text-align:left}
+  .ov-num{font-family:"Inter",sans-serif;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--theme-num,var(--text));font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ov-stat:last-child .ov-num{color:var(--theme-bright,var(--text))}
 
   /* ---------- matrix (left aligned) ---------- */
   .matrix-wrap{background:var(--card);border-radius:24px;padding:22px 22px 14px;overflow:hidden;text-align:left;max-width:100%}
@@ -257,6 +282,8 @@
   .m-head,.m-subject,.m-cell{padding:11px 6px 11px 0;text-align:left}
   .m-head{font-size:16px;font-weight:700;border-bottom:1px solid var(--line);line-height:20px}
   .m-head.month{color:var(--accent);font-size:15px}
+  [data-week-chunk] .m-head{color:var(--theme-num)}
+  [data-week-chunk] .m-head.month{color:var(--theme-label)}
   .m-subject{font-size:15px;color:var(--muted);font-weight:600;display:flex;align-items:flex-start;border-bottom:1px solid var(--hairline)}
   .m-cell{font-size:15px;line-height:1.45;border-bottom:1px solid var(--hairline);font-weight:500;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:normal;word-break:keep-all;white-space:normal}
   .m-cell.empty{color:var(--empty)}
@@ -281,6 +308,8 @@
   .badge.partial{background:var(--bar-track);color:var(--muted)}
   .bar{height:5px;background:var(--bar-track);border-radius:999px;margin:16px 0 12px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--green-bar);border-radius:999px}
+  [data-week-chunk] .bar i{background:var(--theme-bar)}
+  [data-week-chunk] .badge:not(.partial){background:var(--theme-badge-bg);color:var(--theme-badge-text)}
   .subject .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
   .subject .meta b{color:var(--text);font-size:15px;font-weight:700}
   .subject .detail{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--hairline);font-size:14px;line-height:1.75;overflow-wrap:break-word;word-break:normal;max-width:100%}
@@ -354,10 +383,10 @@
     .date-badge{font-size:17px;padding:6px 12px;border-radius:8px}
     .today2-head{gap:14px}
     .today2-head h2{font-size:23px}
-    .today2-stats{gap:18px 20px;margin-top:30px;padding-bottom:28px;justify-content:space-between}
-    .tstat{gap:9px;white-space:normal;align-items:center}
-    .tstat-label{font-size:15px;line-height:1.3;max-width:3.1em}
-    .tstat-num{font-size:35px}
+    .today2-stats{gap:18px 28px;margin-top:30px;padding:6px 0 2px}
+    .tstat{gap:10px;align-items:center}
+    .tstat-label{font-size:16px;line-height:1.3}
+    .tstat-num{font-size:44px}
     .today2-list{padding:12px 0 6px}
     .today2-list li{gap:16px;padding:11px 0}
     .today2-list .s-name{width:22%;min-width:66px;font-size:19px}
@@ -396,9 +425,10 @@
     .topbar-count{font-size:12px;letter-spacing:-.02em}
     .today2{padding:4px 0 0}
     .today2-head h2{font-size:22px}
-    .today2-stats{gap:16px 22px}
-    .tstat-num{font-size:34px}
-    .tstat-label{font-size:14.5px}
+    .today2-stats{gap:14px 20px}
+    .tstat{gap:8px}
+    .tstat-num{font-size:40px}
+    .tstat-label{font-size:15px}
     .today2-list .s-name{width:22%;min-width:62px}
     html[lang="en"] .today2-list .s-name{width:30%;min-width:88px}
     .overview-stats{gap:14px 20px}
@@ -414,8 +444,8 @@
     .topbar-actions{gap:4px}
     .section-head h2{font-size:22px}
     .today2{padding:4px 0 0}
-    .today2-stats{gap:14px 16px}
-    .tstat-num{font-size:33px}
+    .today2-stats{gap:12px 16px}
+    .tstat-num{font-size:38px}
     .tstat-label{font-size:14px}
     .today2-list .s-name{font-size:18px}
     .today2-list .s-val{font-size:18px}
@@ -473,15 +503,15 @@
 
   <!-- Today 12.06 (first block, screenshot design) -->
   <section class="section" aria-labelledby="today-h">
-    <div class="today2">
+    <div class="today2" data-today-date="2026-12-06" data-today-week="2">
       <div class="today2-head">
         <span class="date-badge">Dec.6</span>
         <h2 id="today-h" data-zh="今日打卡" data-en="Today's Check-in">今日打卡</h2>
       </div>
       <div class="today2-stats">
-        <div class="tstat"><span class="tstat-label" data-zh="今日打卡" data-en="Checked In Today">今日打卡</span><span class="tstat-num orange">5</span></div>
-        <div class="tstat"><span class="tstat-label gray" data-zh="未完成打卡项" data-en="Incomplete Items">未完成打卡项</span><span class="tstat-num gray">1</span></div>
-        <div class="tstat"><span class="tstat-label bright" data-zh="连续打卡" data-en="Day Streak">连续打卡</span><span class="tstat-num bright">14</span></div>
+        <div class="tstat"><span class="tstat-label" data-zh-html="今日<br>打卡" data-en-html="Today<br>Check-in">今日<br>打卡</span><span class="tstat-num orange">5</span></div>
+        <div class="tstat"><span class="tstat-label gray" data-zh-html="未完成<br>打卡项" data-en-html="Incomplete<br>Items">未完成<br>打卡项</span><span class="tstat-num gray">1</span></div>
+        <div class="tstat"><span class="tstat-label bright" data-zh-html="连续<br>打卡" data-en-html="Day<br>Streak">连续<br>打卡</span><span class="tstat-num bright">14</span></div>
       </div>
       <ul class="today2-list">
         <li><span class="s-name" data-zh="听写" data-en="Dictation">听写</span><span class="s-val" data-zh-html="86、87" data-en-html="86, 87">86、87</span></li>
@@ -864,6 +894,7 @@
   }
   function applyWeek(w){
     week = (w === '1' || w === '3') ? w : '2';
+    root.setAttribute('data-overview-week', week);
     document.querySelectorAll('[data-week-chunk]').forEach(function(el){
       if (el.getAttribute('data-week-chunk') === week) { el.removeAttribute('hidden'); }
       else { el.setAttribute('hidden', ''); }
@@ -876,6 +907,20 @@
   weekBtns.forEach(function(btn){
     btn.addEventListener('click', function(){ applyWeek(btn.getAttribute('data-week-btn')); });
   });
+
+  /* ----- today card theme: colour follows the week its date belongs to -----
+     Rule: 2026-11-23–11-29 → Week 1 (mint) · 11-30–12-06 → Week 2 (amber) ·
+     12-07 onwards → Week 3 (ocean). Only data-today-date on .today2 needs to
+     change when the card moves to a new day; the palette follows. */
+  var todayEl = document.querySelector('.today2');
+  if (todayEl) {
+    var td = todayEl.getAttribute('data-today-date') || '2026-12-06';
+    var todayWeek = '2';
+    if (td >= '2026-12-07') { todayWeek = '3'; }
+    else if (td >= '2026-11-30') { todayWeek = '2'; }
+    else { todayWeek = '1'; }
+    todayEl.setAttribute('data-today-week', todayWeek);
+  }
 
   /* ----- language ----- */
   var langBtn = document.getElementById('langBtn');
