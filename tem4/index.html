@@ -83,8 +83,8 @@
     --w1-num:#0a7a55;--w1-title:#0a6e4c;--w1-label:#0b6e4c;--w1-value:#0d5f46;--w1-bright:#087a57;--w1-badge-bg:#0e8a62;--w1-badge-text:#ffffff;--w1-bar:#10a674;
     --w2-num:#c26d00;--w2-title:#a5660a;--w2-label:#8a5a17;--w2-value:#96600a;--w2-bright:#b25f00;--w2-badge-bg:#bd7a22;--w2-badge-text:#221503;--w2-bar:#d9820b;
     --w3-num:#0a6ebd;--w3-title:#0a5a9e;--w3-label:#0a5a9e;--w3-value:#0a5596;--w3-bright:#095e9e;--w3-badge-bg:#0a6ebd;--w3-badge-text:#ffffff;--w3-bar:#1a8ad4;
-    /* bottom bar — light mode: dark-grey frosted glass (same .52 alpha as the top bar), light text, cream pill */
-    --bb-bg:rgba(38,38,42,.52);--bb-text:#f5f5f7;--bb-border:rgba(255,255,255,.16);--bb-pill-bg:#f7f2e7;--bb-pill-text:#1d1d1f;
+    /* bottom bar — light mode: dark-grey frosted glass (lower .40 alpha so the blur reads through), light text, cream pill */
+    --bb-bg:rgba(38,38,42,.40);--bb-text:#f5f5f7;--bb-text-shadow:0 1px 3px rgba(0,0,0,.38);--bb-border:rgba(255,255,255,.16);--bb-pill-bg:#f7f2e7;--bb-pill-text:#1d1d1f;
   }
   :root[data-theme="dark"]{
     color-scheme: dark;
@@ -119,8 +119,8 @@
     --w1-num:#7fe3bb;--w1-title:#8fe8c2;--w1-label:#5ecfa3;--w1-value:#a9efd2;--w1-bright:#c8f7e3;--w1-badge-bg:#a7ebcb;--w1-badge-text:#06281b;--w1-bar:#4fd6a4;
     --w2-num:#e08a2d;--w2-title:#d18a2e;--w2-label:#b57e35;--w2-value:#edb95e;--w2-bright:#f2c078;--w2-badge-bg:#a8641c;--w2-badge-text:#140d02;--w2-bar:#e08a2d;
     --w3-num:#4fb3ff;--w3-title:#6fc2ff;--w3-label:#2e8bd6;--w3-value:#7cc7ff;--w3-bright:#a8dcff;--w3-badge-bg:#2a93d4;--w3-badge-text:#041a2a;--w3-bar:#3fa9e0;
-    /* bottom bar — dark mode: cream frosted glass (same .52 alpha as the top bar), dark text, dark-grey pill */
-    --bb-bg:rgba(247,242,231,.52);--bb-text:#1d1d1f;--bb-border:rgba(0,0,0,.08);--bb-pill-bg:#26262a;--bb-pill-text:#f7f2e7;
+    /* bottom bar — dark mode: cream frosted glass (lower .45 alpha so the blur reads through), dark text, dark-grey pill */
+    --bb-bg:rgba(247,242,231,.45);--bb-text:#1d1d1f;--bb-text-shadow:0 1px 3px rgba(255,255,255,.5);--bb-border:rgba(0,0,0,.08);--bb-pill-bg:#26262a;--bb-pill-text:#f7f2e7;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -522,8 +522,8 @@
   /* ---------- fixed bottom bar ---------- */
   .bottombar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 16px 14px;pointer-events:none}
   html[data-hatch-view="widget"] .bottombar-wrap{display:none}
-  .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid var(--bb-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
+  .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);text-shadow:var(--bb-text-shadow);border:1px solid var(--bb-border);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   @media (max-width:720px){
     .week-nav-wrap{top:98px}
     .view-switch{padding:4px;gap:3px}
