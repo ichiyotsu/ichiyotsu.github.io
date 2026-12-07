@@ -64,7 +64,7 @@
     --green:#12805c;
     --green-bar:#1db954;
     --bar-track:rgba(0,0,0,.08);
-    --topbar-bg:rgba(251,251,253,.66);
+    --topbar-bg:rgba(251,251,253,.52);
     --topbar-border:rgba(0,0,0,.08);
     --pill-bg:#e8f6ee;
     --pill-text:#0c6b43;
@@ -84,7 +84,7 @@
     --w2-num:#c26d00;--w2-title:#a5660a;--w2-label:#8a5a17;--w2-value:#96600a;--w2-bright:#b25f00;--w2-badge-bg:#bd7a22;--w2-badge-text:#221503;--w2-bar:#d9820b;
     --w3-num:#0a6ebd;--w3-title:#0a5a9e;--w3-label:#0a5a9e;--w3-value:#0a5596;--w3-bright:#095e9e;--w3-badge-bg:#0a6ebd;--w3-badge-text:#ffffff;--w3-bar:#1a8ad4;
     /* bottom bar — light mode: dark-grey bar, light text, cream pill */
-    --bb-bg:#26262a;--bb-text:#f5f5f7;--bb-border:rgba(255,255,255,.14);--bb-pill-bg:#f7f2e7;--bb-pill-text:#1d1d1f;
+    --bb-bg:rgba(38,38,42,.68);--bb-text:#f5f5f7;--bb-border:rgba(255,255,255,.16);--bb-pill-bg:#f7f2e7;--bb-pill-text:#1d1d1f;
   }
   :root[data-theme="dark"]{
     color-scheme: dark;
@@ -100,7 +100,7 @@
     --green:#3dd68c;
     --green-bar:#30d158;
     --bar-track:rgba(255,255,255,.14);
-    --topbar-bg:rgba(22,22,23,.66);
+    --topbar-bg:rgba(22,22,23,.52);
     --topbar-border:rgba(255,255,255,.12);
     --pill-bg:#0e2e20;
     --pill-text:#5eeaa0;
@@ -120,7 +120,7 @@
     --w2-num:#e08a2d;--w2-title:#d18a2e;--w2-label:#b57e35;--w2-value:#edb95e;--w2-bright:#f2c078;--w2-badge-bg:#a8641c;--w2-badge-text:#140d02;--w2-bar:#e08a2d;
     --w3-num:#4fb3ff;--w3-title:#6fc2ff;--w3-label:#2e8bd6;--w3-value:#7cc7ff;--w3-bright:#a8dcff;--w3-badge-bg:#2a93d4;--w3-badge-text:#041a2a;--w3-bar:#3fa9e0;
     /* bottom bar — dark mode: cream bar, dark text, dark-grey pill */
-    --bb-bg:#f7f2e7;--bb-text:#1d1d1f;--bb-border:rgba(0,0,0,.08);--bb-pill-bg:#26262a;--bb-pill-text:#f7f2e7;
+    --bb-bg:rgba(247,242,231,.74);--bb-text:#1d1d1f;--bb-border:rgba(0,0,0,.08);--bb-pill-bg:#26262a;--bb-pill-text:#f7f2e7;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -162,8 +162,8 @@
     display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
     padding:10px 14px 10px 28px;border-radius:999px;
     background:var(--topbar-bg);border:1px solid var(--topbar-border);
-    -webkit-backdrop-filter:blur(14px) saturate(1.7);
-    backdrop-filter:blur(14px) saturate(1.7);
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);
+    backdrop-filter:blur(18px) saturate(1.6);
     box-shadow:0 8px 28px rgba(0,0,0,.08);
   }
   .topbar-brand{display:flex;align-items:center;gap:8px;min-width:0;justify-self:start;flex-shrink:1;overflow:hidden}
@@ -239,7 +239,7 @@
   .today2[data-today-week="2"]{--theme-num:var(--w2-num);--theme-label:var(--w2-label);--theme-bright:var(--w2-bright);--badge-bg:var(--w2-badge-bg);--badge-text:var(--w2-badge-text);--amber-title:var(--w2-title);--amber-name:var(--w2-label);--amber-val:var(--w2-value);--amber-num:var(--w2-num)}
   .today2[data-today-week="3"]{--theme-num:var(--w3-num);--theme-label:var(--w3-label);--theme-bright:var(--w3-bright);--badge-bg:var(--w3-badge-bg);--badge-text:var(--w3-badge-text);--amber-title:var(--w3-title);--amber-name:var(--w3-label);--amber-val:var(--w3-value);--amber-num:var(--w3-num)}
   [data-week-chunk][hidden]{display:none !important}
-  .m-cell .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em;vertical-align:super}
+  .m-cell .m-flag,.subject .detail .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em;vertical-align:super}
   .day-counts b.pending{color:var(--empty)}
 
   /* ---------- today card (11.30, screenshot design) ----------
@@ -483,7 +483,7 @@
   /* ---------- week / month navigator capsule ---------- */
   .week-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px}
   .month-nav-wrap{display:flex;justify-content:center;margin-bottom:14px}
-  .week-nav{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+  .week-nav{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.08)}
   .wnav-btn{appearance:none;-webkit-appearance:none;width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background-color .2s ease,opacity .2s ease,transform .12s ease}
   .wnav-btn:hover:not(:disabled){background:var(--btn-bg-hover)}
   .wnav-btn:active:not(:disabled){transform:scale(.94)}
@@ -522,7 +522,7 @@
   /* ---------- fixed bottom bar ---------- */
   .bottombar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 16px 14px;pointer-events:none}
   html[data-hatch-view="widget"] .bottombar-wrap{display:none}
-  .bottombar{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--bb-bg);color:var(--bb-text);border:1px solid var(--bb-border);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .bottombar{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--bb-bg);color:var(--bb-text);border:1px solid var(--bb-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   @media (max-width:720px){
     .week-nav-wrap{top:98px}
@@ -1269,7 +1269,7 @@
     '2026-12-01': 5, '2026-12-02': 5, '2026-12-03': 5, '2026-12-04': 5,
     '2026-12-05': 5, '2026-12-06': 5
   };
-  /* per-subject dots for database dates (2026-12-07 onward): date -> [6 x bool] */
+  /* per-subject dots for database dates: date -> [6 x bool] */
   var DAY_SUBJ = {};
   var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var rawMonthIdx = (nowD.getFullYear() - 2026) * 12 + (nowD.getMonth() - 10);
@@ -1378,10 +1378,15 @@
   /* ----- live data: checkins database (read-only) -----
      Same Supabase project the upload page (/tem4/log) writes to; the key
      below is the public anon client key, read access only from here.
-     Split rule: 2026-12-06 and earlier always come from the written
-     content above; database records apply from 2026-12-07 onward, latest
-     record per date wins. Any fetch failure leaves the written board
-     untouched — no error, no blank page. */
+     All dates are database-driven: once a week holds any database
+     record, that whole week (overview, matrix, subject progress, month
+     cells, streaks) is computed from the records, latest record per
+     date wins. Weeks with no records yet, a failed fetch, or an empty
+     result keep the written board above as the fallback — no error,
+     no blank page. Two historical annotations stay written in stone
+     regardless of edits: grammar 1998 on 2026-11-25 is underlined
+     (backfilled) and reading numbers on 2026-11-23..28 carry the
+     to-annotate star. */
   var initialWeek = week;
   if (window.fetch) {
     var SB_URL = 'https://roopwvflwvjgwyjycwgg.supabase.co';
@@ -1398,6 +1403,33 @@
     var MON_DOT = ['Jan.','Feb.','Mar.','Apr.','May.','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
     var MON_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var dbCountMap = {};
+    /* weeks that hold at least one database record: computed from the
+       database as a whole; other weeks keep the written data */
+    var authWeeks = {};
+    var BAKED_DAY_DATA = {};
+    Object.keys(DAY_DATA).forEach(function(k){ BAKED_DAY_DATA[k] = DAY_DATA[k]; });
+    /* offset_subjects: jsonb array of subject keys marked as offset
+       （抵消） items for that date, e.g. ["cloze","reading"] */
+    function offsetsOf(rec){
+      if (!rec) return [];
+      var v = rec.offset_subjects;
+      if (!v) return [];
+      if (typeof v === 'string') {
+        try { v = JSON.parse(v); } catch(e) { v = v.split(','); }
+      }
+      if (!Array.isArray(v)) return [];
+      return v.map(function(x){ return String(x).trim(); }).filter(function(x){ return SUBJ_KEYS.indexOf(x) >= 0; });
+    }
+    /* written-in-stone annotations, keyed by date + subject */
+    var ANNOTATE_READING = {
+      '2026-11-23': 1, '2026-11-24': 1, '2026-11-25': 1,
+      '2026-11-26': 1, '2026-11-27': 1, '2026-11-28': 1
+    };
+    function markNum(n, dateKey, subjKey){
+      if (subjKey === 'grammar' && dateKey === '2026-11-25') return '<u>' + n + '</u>';
+      if (subjKey === 'reading' && ANNOTATE_READING[dateKey]) return n + '*';
+      return String(n);
+    }
     function parseKey(s){ var p = String(s).split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
     function fmtKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
     function fmtDot(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
@@ -1407,7 +1439,10 @@
     function nonEmpty(v){ return v !== null && v !== undefined && String(v).trim() !== ''; }
     function countSubj(rec){ var c = 0; SUBJ_KEYS.forEach(function(k){ if (nonEmpty(rec[k])) c++; }); return c; }
     function extractNums(text){ var m = String(text).match(/\d+(?:\.\d+)?/g); return m ? m.map(Number) : []; }
-    function isCheckinDay(key){ return dbCountMap[key] > 0 || !!DAY_DATA[key]; }
+    function isCheckinDay(key){
+      if (authWeeks[weekOfDate(parseKey(key))]) return dbCountMap[key] > 0;
+      return dbCountMap[key] > 0 || !!BAKED_DAY_DATA[key];
+    }
 
     /* --- daily card: show the newest database date --- */
     function updateDaily(dateStr, rec){
@@ -1450,23 +1485,29 @@
         if (rec && c > 0) daysWith++;
         if (rec) totalItems += c;
       }
-      var sundayKey = fmtKey(addDays(s, 6));
-      var cum = 14; /* written history: 2026-11-23 .. 2026-12-06 = 14 check-in days */
-      Object.keys(dbCountMap).forEach(function(k){ if (k <= sundayKey && dbCountMap[k] > 0) cum++; });
+      var cum = 0;
+      for (var cd = startDate; cd <= addDays(s, 6); cd = addDays(cd, 1)) {
+        if (isCheckinDay(fmtKey(cd))) cum++;
+      }
       var subjects = SUBJ_META.map(function(meta){
-        var sd = 0, nums = [], texts = [];
+        var sd = 0, nums = [], texts = [], entries = [], offDates = [];
         days.forEach(function(day){
           if (!day.rec) return;
           var v = day.rec[meta.key];
           if (nonEmpty(v)) {
             sd++;
-            var ex = extractNums(v);
+            /* guide values are item names, not numbers: keep them as text
+               and count items by day, like the written Week 1 card */
+            var ex = (meta.key === 'guide') ? [] : extractNums(v);
             nums = nums.concat(ex);
+            ex.forEach(function(n){ entries.push({ n: n, date: day.key }); });
             if (!ex.length) texts.push(String(v).trim());
+            if (offsetsOf(day.rec).indexOf(meta.key) >= 0) offDates.push(day.key);
           }
         });
         nums.sort(function(a, b){ return a - b; });
-        return { days: sd, nums: nums, texts: texts, count: nums.length };
+        entries.sort(function(a, b){ return a.n - b.n; });
+        return { days: sd, nums: nums, texts: texts, count: (meta.key === 'guide' ? sd : nums.length), entries: entries, hasOffset: offDates.length > 0, offsetDates: offDates };
       });
       return { start: s, days: days, daysWith: daysWith, totalItems: totalItems, cumulative: cum, subjects: subjects };
     }
@@ -1475,13 +1516,57 @@
       if (/^[\d\s、,，·.]+$/.test(text)) return e.replace(/[、,，]/g, '<br>');
       return e;
     }
-    function fillMatrix(sec, W){
+    function offsetFootLines(W){
+      var zhLines = [], enLines = [];
+      W.days.forEach(function(day){
+        if (!day.rec) return;
+        var offs = offsetsOf(day.rec).filter(function(k){ return nonEmpty(day.rec[k]); });
+        if (!offs.length) return;
+        if (day.key === '2026-12-01') {
+          /* Dec 1 keeps its full written footnote, word for word */
+          zhLines.push('12.01 完型、阅读原暂抵《英语阅读 2》书上完型/阅读 (U3)，现已抵消，按 10 显示。');
+          enLines.push('Dec 1 cloze & reading were substitutes from English Reading 2 (U3); now offset and shown as 10.');
+          return;
+        }
+        var d = parseKey(day.key);
+        var md = pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+        var zhNames = offs.map(function(k){ return SUBJ_META[SUBJ_KEYS.indexOf(k)].zh; });
+        var enNames = offs.map(function(k){ return SUBJ_META[SUBJ_KEYS.indexOf(k)].en.toLowerCase(); });
+        zhLines.push(md + ' ' + zhNames.join('、') + '为抵消项');
+        enLines.push(MON_SHORT[d.getMonth()] + ' ' + d.getDate() + ' ' + enNames.join(' & ') + ' marked as offset');
+      });
+      return { zh: zhLines.join(' · '), en: enLines.join(' · ') };
+    }
+    function updateOffsetFoot(footEl, W, weekNum){
+      if (!footEl) return;
+      var lines = offsetFootLines(W);
+      var span = footEl.querySelector('.offset-foot');
+      if (!lines.zh) { if (span) span.remove(); return; }
+      if (!span && weekNum === 2) {
+        /* Week 2's written second footnote span already IS the Dec 1
+           offset note: adopt it and let the generator keep it current */
+        var spans = footEl.querySelectorAll('span');
+        if (spans.length > 1) span = spans[spans.length - 1];
+      }
+      if (!span) { span = document.createElement('span'); footEl.appendChild(span); }
+      span.classList.add('offset-foot');
+      span.setAttribute('data-zh', lines.zh); span.setAttribute('data-en', lines.en);
+      span.textContent = (lang === 'en') ? lines.en : lines.zh;
+    }
+    function fillMatrix(sec, W, weekNum){
       var cells = sec.querySelectorAll('.m-cell');
       SUBJ_META.forEach(function(meta, si){
         W.days.forEach(function(day, di){
           var cell = cells[si * 7 + di]; if (!cell) return;
           var v = day.rec ? day.rec[meta.key] : null;
-          if (nonEmpty(v)) { cell.className = 'm-cell'; cell.innerHTML = cellHTML(String(v).trim()); }
+          if (nonEmpty(v)) {
+            var html = cellHTML(String(v).trim());
+            if (meta.key === 'grammar' && day.key === '2026-11-25') html = html.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
+            if (meta.key === 'reading' && ANNOTATE_READING[day.key]) html = html.replace(/\d+(?:\.\d+)?/g, '$&*');
+            if (day.rec && offsetsOf(day.rec).indexOf(meta.key) >= 0) html += '<span class="m-flag">抵</span>';
+            cell.className = 'm-cell' + (meta.key === 'guide' ? ' guide' : '');
+            cell.innerHTML = html;
+          }
           else { cell.className = 'm-cell empty'; cell.textContent = '—'; }
         });
       });
@@ -1491,13 +1576,18 @@
         if (day.rec) { box.className = day.count === 6 ? 'full' : ''; box.innerHTML = '<b>' + day.count + '/6</b>'; }
         else { box.className = ''; box.innerHTML = '<b class="pending">—</b>'; }
       });
-      var foot = sec.querySelector('.matrix-foot span');
-      if (foot) {
-        var zh = '本周打卡 ' + W.daysWith + ' 天 · 共 ' + W.totalItems + ' 项 · 听力为 Test 编号 · 完型为 Passage 编号';
-        var en = W.daysWith + ' check-in days · ' + W.totalItems + ' items this week · Listening uses Test numbers · Cloze uses Passage numbers';
-        foot.setAttribute('data-zh', zh); foot.setAttribute('data-en', en);
-        foot.textContent = (lang === 'en') ? en : zh;
+      /* Weeks 1-2 keep their written first footnote line (editorial);
+         generated weeks get the factual summary line */
+      if (weekNum > 2) {
+        var foot = sec.querySelector('.matrix-foot span');
+        if (foot) {
+          var zh = '本周打卡 ' + W.daysWith + ' 天 · 共 ' + W.totalItems + ' 项 · 听力为 Test 编号 · 完型为 Passage 编号';
+          var en = W.daysWith + ' check-in days · ' + W.totalItems + ' items this week · Listening uses Test numbers · Cloze uses Passage numbers';
+          foot.setAttribute('data-zh', zh); foot.setAttribute('data-en', en);
+          foot.textContent = (lang === 'en') ? en : zh;
+        }
       }
+      updateOffsetFoot(sec.querySelector('.matrix-foot'), W, weekNum);
     }
     function detailHTML(meta, sd, W){
       var line;
@@ -1513,6 +1603,7 @@
       } else {
         line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
       }
+      if (sd.hasOffset) line += '<span class="m-flag">抵</span>';
       var zhS, enS;
       if (sd.days > 0 && sd.count > 0) {
         zhS = '本周 ' + sd.days + ' 天打卡，共 ' + sd.count + ' ' + meta.unitZh + '。';
@@ -1530,16 +1621,51 @@
         zhS = '本周暂无记录。';
         enS = 'No records this week yet.';
       }
+      if (sd.hasOffset) {
+        var zhLabels = sd.offsetDates.map(function(k){ var d = parseKey(k); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); });
+        var enLabels = sd.offsetDates.map(function(k){ var d = parseKey(k); return MON_SHORT[d.getMonth()] + ' ' + d.getDate(); });
+        zhS += zhLabels.join('、') + ' 为抵消项。';
+        enS += ' ' + enLabels.join(', ') + ' marked as offset.';
+      }
       return line + '<br><span class="dim" data-zh="' + zhS + '" data-en="' + enS + '">' + ((lang === 'en') ? enS : zhS) + '</span>';
     }
-    function fillSubjects(sec, W){
+    /* Weeks 1-2: only the number line is computed (with the written-in-stone
+       annotations); the editorial summary sentence stays as written */
+    function detailLineHTML(meta, sd){
+      var line;
+      if (sd.nums.length) {
+        var joined = sd.entries.map(function(e){ return markNum(e.n, e.date, meta.key); }).join(' · ');
+        if (meta.prefix === 'READING') {
+          line = '<span data-zh="阅读" data-en="Reading">' + (lang === 'en' ? 'Reading' : '阅读') + '</span> ' + joined;
+        } else {
+          line = (meta.prefix || '') + joined;
+        }
+      } else if (sd.texts.length) {
+        line = escHtml(sd.texts.join(' · '));
+      } else {
+        line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
+      }
+      return line;
+    }
+    function fillSubjects(sec, W, weekNum){
       var arts = sec.querySelectorAll('.subject');
       W.subjects.forEach(function(sd, si){
         var art = arts[si]; if (!art) return;
         var fb = art.querySelector('.frac b'); if (fb) fb.textContent = sd.days;
         var bar = art.querySelector('.bar i'); if (bar) bar.style.width = Math.round(sd.days / 7 * 100) + '%';
         var mb = art.querySelector('.meta b'); if (mb) mb.textContent = sd.count;
-        var det = art.querySelector('.detail'); if (det) det.innerHTML = detailHTML(SUBJ_META[si], sd, W);
+        var det = art.querySelector('.detail');
+        if (det) {
+          if (weekNum <= 2) {
+            /* Weeks 1-2: recompute the number line only; the written
+               editorial summary sentence is kept verbatim */
+            var dim = det.querySelector('.dim');
+            var dimHTML = dim ? dim.outerHTML : '';
+            det.innerHTML = detailLineHTML(SUBJ_META[si], sd) + (dimHTML ? '<br>' + dimHTML : '');
+          } else {
+            det.innerHTML = detailHTML(SUBJ_META[si], sd, W);
+          }
+        }
       });
       if (W.totalItems > 0) {
         var sub = sec.querySelector('.section-head p');
@@ -1552,6 +1678,9 @@
       }
     }
     function fillWeek(n, dbByDate){
+      /* Weeks 1-2 stay exactly as written until their records are in
+         the database; Week 3 onward are database-native shells */
+      if (n <= 2 && !authWeeks[n]) return;
       var W = computeWeek(n, dbByDate);
       var ov = document.querySelector('.overview-stats[data-week-chunk="' + n + '"]');
       if (ov) {
@@ -1561,8 +1690,8 @@
         if (ovNums[2]) ovNums[2].textContent = W.cumulative;
       }
       document.querySelectorAll('section[data-week-chunk="' + n + '"]').forEach(function(sec){
-        if (sec.querySelector('.matrix')) fillMatrix(sec, W);
-        if (sec.querySelector('.subjects')) fillSubjects(sec, W);
+        if (sec.querySelector('.matrix')) fillMatrix(sec, W, n);
+        if (sec.querySelector('.subjects')) fillSubjects(sec, W, n);
       });
     }
 
@@ -1656,26 +1785,45 @@
     function applyDbRows(rows){
       var dbByDate = {};
       (rows || []).forEach(function(r){
-        if (!r || !r.date || r.date < '2026-12-07') return;
+        if (!r || !r.date) return;
         dbByDate[r.date] = r; /* rows arrive date/created_at ascending: latest per date wins */
       });
+      /* an empty result is indistinguishable from a permissions hiccup:
+         keep the written board rather than zeroing it out */
+      if (!Object.keys(dbByDate).length) return;
       dbCountMap = {};
       Object.keys(dbByDate).forEach(function(k){ dbCountMap[k] = countSubj(dbByDate[k]); });
+      authWeeks = {};
+      Object.keys(dbByDate).forEach(function(k){ authWeeks[weekOfDate(parseKey(k))] = true; });
       var dates = Object.keys(dbByDate).sort();
 
-      /* daily card: newest database date */
-      if (dates.length) updateDaily(dates[dates.length - 1], dbByDate[dates[dates.length - 1]]);
+      /* daily card: newest database date; edits to the written date
+         refresh it in place, and it never moves backwards */
+      var bakedDaily = todayEl ? (todayEl.getAttribute('data-today-date') || '2026-12-06') : '2026-12-06';
+      var newest = dates[dates.length - 1];
+      if (newest >= bakedDaily) updateDaily(newest, dbByDate[newest]);
+      else if (dbByDate[bakedDaily]) updateDaily(bakedDaily, dbByDate[bakedDaily]);
 
-      /* month view: per-subject dots from 2026-12-07 onward */
+      /* month view: database weeks are rebuilt from their records
+         (dates without a record are empty); other weeks keep the
+         written counts */
       dates.forEach(function(k){
         DAY_DATA[k] = dbCountMap[k];
         DAY_SUBJ[k] = SUBJ_KEYS.map(function(sk){ return nonEmpty(dbByDate[k][sk]); });
       });
+      Object.keys(authWeeks).forEach(function(w){
+        var ws = addDays(startDate, (parseInt(w, 10) - 1) * 7);
+        for (var i = 0; i < 7; i++) {
+          var key = fmtKey(addDays(ws, i));
+          if (!dbByDate[key]) { delete DAY_DATA[key]; delete DAY_SUBJ[key]; }
+        }
+      });
       renderMonths();
       if (view === 'month') requestAnimationFrame(scrollToCurrentMonth);
 
-      /* week view: fill Week 3, generate shells for later weeks that are
-         unlocked or hold records, then widen the navigation range */
+      /* week view: fill every week from Week 1, generate shells for
+         later weeks that are unlocked or hold records, then widen
+         the navigation range */
       var dbMaxWeek = 3;
       dates.forEach(function(k){ var w = weekOfDate(parseKey(k)); if (w > dbMaxWeek) dbMaxWeek = w; });
       var targetMax = Math.max(3, unlockedWeek, dbMaxWeek);
@@ -1684,7 +1832,7 @@
         if (!document.querySelector('[data-week-chunk="' + n + '"]')) buildWeekChunk(n);
       }
       maxWeek = targetMax;
-      for (var m = 3; m <= targetMax; m++) fillWeek(m, dbByDate);
+      for (var m = 1; m <= targetMax; m++) fillWeek(m, dbByDate);
       applyWeek(week === initialWeek ? String(Math.min(curWeekNum, maxWeek)) : week);
     }
     var ctrl = window.AbortController ? new AbortController() : null;
