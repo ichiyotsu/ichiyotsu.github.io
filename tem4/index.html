@@ -241,6 +241,8 @@
   .today2[data-today-week="3"]{--theme-num:var(--w3-num);--theme-label:var(--w3-label);--theme-bright:var(--w3-bright);--badge-bg:var(--w3-badge-bg);--badge-text:var(--w3-badge-text);--amber-title:var(--w3-title);--amber-name:var(--w3-label);--amber-val:var(--w3-value);--amber-num:var(--w3-num)}
   [data-week-chunk][hidden]{display:none !important}
   .m-cell .m-flag,.subject .detail .m-flag{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:3px;letter-spacing:.02em;vertical-align:super}
+  .today2-list .s-val .m-flag{font-size:12px;font-weight:600;opacity:.65;margin-left:3px;vertical-align:super}
+  .today2-list .s-val u{text-decoration-thickness:1.5px;text-underline-offset:3px}
   .day-counts b.pending{color:var(--empty)}
 
   /* ---------- today card (11.30, screenshot design) ----------
@@ -1384,10 +1386,10 @@
      cells, streaks) is computed from the records, latest record per
      date wins. Weeks with no records yet, a failed fetch, or an empty
      result keep the written board above as the fallback — no error,
-     no blank page. Two historical annotations stay written in stone
-     regardless of edits: grammar 1998 on 2026-11-25 is underlined
-     (backfilled) and reading numbers on 2026-11-23..28 carry the
-     to-annotate star. */
+     no blank page. Annotations are data: offset_subjects （抵）,
+     makeup_subjects （补， underlined), pending_subjects （注， star)
+     and substitutes (what stood in for an offset item) all come from
+     the records; the historical ones were seeded into the records. */
   var initialWeek = week;
   if (window.fetch) {
     var SB_URL = 'https://roopwvflwvjgwyjycwgg.supabase.co';
@@ -1421,15 +1423,43 @@
       if (!Array.isArray(v)) return [];
       return v.map(function(x){ return String(x).trim(); }).filter(function(x){ return SUBJ_KEYS.indexOf(x) >= 0; });
     }
-    /* written-in-stone annotations, keyed by date + subject */
+    /* pending_subjects / makeup_subjects: same jsonb-array shape as
+       offset_subjects. substitutes: jsonb object subject -> text of
+       what stood in for it. The two historical annotations (grammar
+       1998 underlined, reading 2026-11-23..28 starred) now live in the
+       records themselves; the written-in-stone fallbacks below only
+       apply when a record predates those fields entirely. */
+    function marksOf(rec, field){
+      if (!rec) return [];
+      var v = rec[field];
+      if (!v) return [];
+      if (typeof v === 'string') {
+        try { v = JSON.parse(v); } catch(e) { v = v.split(','); }
+      }
+      if (!Array.isArray(v)) return [];
+      return v.map(function(x){ return String(x).trim(); }).filter(function(x){ return SUBJ_KEYS.indexOf(x) >= 0; });
+    }
+    function subsOf(rec){
+      if (!rec || !rec.substitutes) return {};
+      var v = rec.substitutes;
+      if (typeof v === 'string') { try { v = JSON.parse(v); } catch(e) { v = {}; } }
+      return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+    }
     var ANNOTATE_READING = {
       '2026-11-23': 1, '2026-11-24': 1, '2026-11-25': 1,
       '2026-11-26': 1, '2026-11-27': 1, '2026-11-28': 1
     };
-    function markNum(n, dateKey, subjKey){
-      if (subjKey === 'grammar' && dateKey === '2026-11-25') return '<u>' + n + '</u>';
-      if (subjKey === 'reading' && ANNOTATE_READING[dateKey]) return n + '*';
-      return String(n);
+    function hasMark(rec, field, key, dateKey){
+      if (rec && rec[field] !== undefined && rec[field] !== null) return marksOf(rec, field).indexOf(key) >= 0;
+      if (field === 'makeup_subjects') return key === 'grammar' && dateKey === '2026-11-25';
+      if (field === 'pending_subjects') return key === 'reading' && !!ANNOTATE_READING[dateKey];
+      return false;
+    }
+    function markNum(e){
+      var s = String(e.n);
+      if (e.makeup) s = '<u>' + s + '</u>';
+      if (e.pending) s += '*';
+      return s;
     }
     function parseKey(s){ var p = String(s).split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
     function fmtKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -1469,7 +1499,13 @@
         var valEl = li.querySelector('.s-val'); if (!valEl) return;
         valEl.removeAttribute('data-zh'); valEl.removeAttribute('data-en');
         valEl.removeAttribute('data-zh-html'); valEl.removeAttribute('data-en-html');
-        if (nonEmpty(rec[k])) { valEl.textContent = String(rec[k]).trim(); valEl.classList.remove('dash'); }
+        if (nonEmpty(rec[k])) {
+          var vh = escHtml(String(rec[k]).trim());
+          if (hasMark(rec, 'makeup_subjects', k, dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
+          if (hasMark(rec, 'pending_subjects', k, dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '$&*');
+          if (offsetsOf(rec).indexOf(k) >= 0) vh += '<span class="m-flag">抵</span>';
+          valEl.innerHTML = vh; valEl.classList.remove('dash');
+        }
         else { valEl.textContent = '—'; valEl.classList.add('dash'); }
       });
     }
@@ -1491,7 +1527,7 @@
         if (isCheckinDay(fmtKey(cd))) cum++;
       }
       var subjects = SUBJ_META.map(function(meta){
-        var sd = 0, nums = [], texts = [], entries = [], offDates = [];
+        var sd = 0, nums = [], texts = [], entries = [], offDates = [], mkDates = [], pendDates = [];
         days.forEach(function(day){
           if (!day.rec) return;
           var v = day.rec[meta.key];
@@ -1501,14 +1537,18 @@
                and count items by day, like the written Week 1 card */
             var ex = (meta.key === 'guide') ? [] : extractNums(v);
             nums = nums.concat(ex);
-            ex.forEach(function(n){ entries.push({ n: n, date: day.key }); });
+            var mk = hasMark(day.rec, 'makeup_subjects', meta.key, day.key);
+            var pd = hasMark(day.rec, 'pending_subjects', meta.key, day.key);
+            ex.forEach(function(n){ entries.push({ n: n, date: day.key, makeup: mk, pending: pd }); });
             if (!ex.length) texts.push(String(v).trim());
             if (offsetsOf(day.rec).indexOf(meta.key) >= 0) offDates.push(day.key);
+            if (mk) mkDates.push(day.key);
+            if (pd) pendDates.push(day.key);
           }
         });
         nums.sort(function(a, b){ return a - b; });
         entries.sort(function(a, b){ return a.n - b.n; });
-        return { days: sd, nums: nums, texts: texts, count: (meta.key === 'guide' ? sd : nums.length), entries: entries, hasOffset: offDates.length > 0, offsetDates: offDates };
+        return { days: sd, nums: nums, texts: texts, count: (meta.key === 'guide' ? sd : nums.length), entries: entries, hasOffset: offDates.length > 0, offsetDates: offDates, makeupDates: mkDates, pendingDates: pendDates };
       });
       return { start: s, days: days, daysWith: daysWith, totalItems: totalItems, cumulative: cum, subjects: subjects };
     }
@@ -1531,10 +1571,16 @@
         }
         var d = parseKey(day.key);
         var md = pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
-        var zhNames = offs.map(function(k){ return SUBJ_META[SUBJ_KEYS.indexOf(k)].zh; });
-        var enNames = offs.map(function(k){ return SUBJ_META[SUBJ_KEYS.indexOf(k)].en.toLowerCase(); });
-        zhLines.push(md + ' ' + zhNames.join('、') + '为抵消项');
-        enLines.push(MON_SHORT[d.getMonth()] + ' ' + d.getDate() + ' ' + enNames.join(' & ') + ' marked as offset');
+        var subs = subsOf(day.rec);
+        var zhParts = [], enParts = [], anySub = false;
+        offs.forEach(function(k){
+          var meta = SUBJ_META[SUBJ_KEYS.indexOf(k)];
+          var st = subs[k] ? String(subs[k]).trim() : '';
+          if (st) { anySub = true; zhParts.push(meta.zh + '原暂抵「' + st + '」'); enParts.push(meta.en.toLowerCase() + ' substituted with "' + st + '"'); }
+          else { zhParts.push(meta.zh); enParts.push(meta.en.toLowerCase()); }
+        });
+        zhLines.push(md + ' ' + zhParts.join('、') + (anySub ? '，现已抵消' : '为抵消项'));
+        enLines.push(MON_SHORT[d.getMonth()] + ' ' + d.getDate() + ' ' + enParts.join(' & ') + (anySub ? ', now offset' : ' marked as offset'));
       });
       return { zh: zhLines.join(' · '), en: enLines.join(' · ') };
     }
@@ -1562,8 +1608,8 @@
           var v = day.rec ? day.rec[meta.key] : null;
           if (nonEmpty(v)) {
             var html = cellHTML(String(v).trim());
-            if (meta.key === 'grammar' && day.key === '2026-11-25') html = html.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
-            if (meta.key === 'reading' && ANNOTATE_READING[day.key]) html = html.replace(/\d+(?:\.\d+)?/g, '$&*');
+            if (hasMark(day.rec, 'makeup_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
+            if (hasMark(day.rec, 'pending_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '$&*');
             if (day.rec && offsetsOf(day.rec).indexOf(meta.key) >= 0) html += '<span class="m-flag">抵</span>';
             cell.className = 'm-cell' + (meta.key === 'guide' ? ' guide' : '');
             cell.innerHTML = html;
@@ -1593,7 +1639,7 @@
     function detailHTML(meta, sd, W){
       var line;
       if (sd.nums.length) {
-        var joined = sd.nums.join(' · ');
+        var joined = sd.entries.map(function(e){ return markNum(e); }).join(' · ');
         if (meta.prefix === 'READING') {
           line = '<span data-zh="阅读" data-en="Reading">' + (lang === 'en' ? 'Reading' : '阅读') + '</span> ' + joined;
         } else {
@@ -1628,6 +1674,18 @@
         zhS += zhLabels.join('、') + ' 为抵消项。';
         enS += ' ' + enLabels.join(', ') + ' marked as offset.';
       }
+      if (sd.makeupDates && sd.makeupDates.length) {
+        var mkZh = sd.makeupDates.map(function(k){ var d = parseKey(k); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); });
+        var mkEn = sd.makeupDates.map(function(k){ var d = parseKey(k); return MON_SHORT[d.getMonth()] + ' ' + d.getDate(); });
+        zhS += mkZh.join('、') + ' 为补档（后面补的）。';
+        enS += ' ' + mkEn.join(', ') + ' backfilled later.';
+      }
+      if (sd.pendingDates && sd.pendingDates.length) {
+        var pdZh = sd.pendingDates.map(function(k){ var d = parseKey(k); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); });
+        var pdEn = sd.pendingDates.map(function(k){ var d = parseKey(k); return MON_SHORT[d.getMonth()] + ' ' + d.getDate(); });
+        zhS += pdZh.join('、') + ' 待批注。';
+        enS += ' ' + pdEn.join(', ') + ' to annotate.';
+      }
       return line + '<br><span class="dim" data-zh="' + zhS + '" data-en="' + enS + '">' + ((lang === 'en') ? enS : zhS) + '</span>';
     }
     /* Weeks 1-2: only the number line is computed (with the written-in-stone
@@ -1635,7 +1693,7 @@
     function detailLineHTML(meta, sd){
       var line;
       if (sd.nums.length) {
-        var joined = sd.entries.map(function(e){ return markNum(e.n, e.date, meta.key); }).join(' · ');
+        var joined = sd.entries.map(function(e){ return markNum(e); }).join(' · ');
         if (meta.prefix === 'READING') {
           line = '<span data-zh="阅读" data-en="Reading">' + (lang === 'en' ? 'Reading' : '阅读') + '</span> ' + joined;
         } else {
