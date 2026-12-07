@@ -75,9 +75,33 @@
   .tabs button.on{ background:var(--text); color:var(--bg); border-color:transparent; }
   .frow{ display:flex; justify-content:space-between; align-items:center; margin:0 0 6px 2px; }
   .frow .f{ margin:0; }
-  .off-toggle{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; cursor:pointer; }
-  .off-toggle.on{ background:var(--accent); border-color:transparent; color:#fff; }
+  .mark-btns{ display:flex; gap:6px; }
+  .mark-toggle{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; cursor:pointer; }
+  .mark-toggle.on{ background:var(--accent); border-color:transparent; color:#fff; }
   .off-badge{ color:var(--muted); font-size:11px; margin-left:3px; vertical-align:super; }
+  .sub-row{ margin-top:8px; }
+  .sub-row input{ font-size:14px; padding:9px 12px; }
+  .date-btn{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; border:1.5px solid var(--line); border-radius:16px; background:var(--surface); color:var(--text); font-size:16px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .date-btn:active{ border-color:var(--accent); }
+  .dp-overlay{ position:fixed; inset:0; background:rgba(10,10,15,.45); z-index:80; display:flex; align-items:flex-end; justify-content:center; }
+  .dp-sheet{ background:var(--surface); width:100%; max-width:430px; border-radius:28px 28px 0 0; padding:10px 22px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -12px 40px rgba(0,0,0,.25); animation:dp-up .28s cubic-bezier(.2,.9,.25,1); }
+  @keyframes dp-up{ from{ transform:translateY(40px); opacity:.4; } to{ transform:none; opacity:1; } }
+  @media (min-width:560px){ .dp-overlay{ align-items:center; } .dp-sheet{ border-radius:28px; } }
+  .dp-grab{ width:36px; height:4px; border-radius:99px; background:var(--line); margin:2px auto 10px; }
+  .dp-sel{ font-size:13px; color:var(--muted); font-weight:600; }
+  .dp-big{ font-size:26px; font-weight:700; letter-spacing:-.01em; margin:2px 0 10px; }
+  .dp-nav{ display:flex; align-items:center; justify-content:space-between; margin:2px 0 6px; }
+  .dp-title{ font-size:16px; font-weight:700; }
+  .dp-arrow{ width:40px; height:40px; border:none; border-radius:50%; background:var(--surface2); color:var(--text); font-size:19px; cursor:pointer; line-height:1; }
+  .dp-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .dp-wd{ text-align:center; font-size:12px; color:var(--muted); font-weight:600; padding:6px 0; }
+  .dp-day{ position:relative; height:44px; border:none; background:none; color:var(--text); font-size:15px; font-weight:500; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; }
+  .dp-day.dim{ color:var(--muted); opacity:.45; }
+  .dp-day .n{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .dp-day.today .n{ border:1.5px solid var(--accent); color:var(--accent); font-weight:700; }
+  .dp-day.sel .n{ background:var(--accent); color:#fff; font-weight:700; border-color:transparent; }
+  .dp-foot{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+  .dp-foot button{ border:none; background:none; color:var(--accent); font-size:15px; font-weight:700; padding:10px 14px; cursor:pointer; font-family:inherit; }
   .toast{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:var(--text); color:var(--bg); font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,.25); }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
@@ -115,18 +139,12 @@
     <div class="card">
       <h2 id="form-title">新记录</h2>
       <div class="field">
-        <label class="f" for="f-date">日期</label>
-        <input type="date" id="f-date">
+        <label class="f">日期</label>
+        <button type="button" class="date-btn" id="f-date-btn"><span id="f-date-label">选择日期</span><span aria-hidden="true">📅</span></button>
+        <input type="hidden" id="f-date">
       </div>
-      <div class="grid2">
-        <div class="field"><div class="frow"><label class="f" for="f-dictation">听写</label><button type="button" class="off-toggle" data-sub="dictation" title="标记为抵消项">抵</button></div><input type="text" id="f-dictation" placeholder="如 86、87"></div>
-        <div class="field"><div class="frow"><label class="f" for="f-listening">听力</label><button type="button" class="off-toggle" data-sub="listening" title="标记为抵消项">抵</button></div><input type="text" id="f-listening" placeholder="如 Test 37"></div>
-        <div class="field"><div class="frow"><label class="f" for="f-grammar">语法</label><button type="button" class="off-toggle" data-sub="grammar" title="标记为抵消项">抵</button></div><input type="text" id="f-grammar" placeholder="如 2005 语法专项批订"></div>
-        <div class="field"><div class="frow"><label class="f" for="f-cloze">完型</label><button type="button" class="off-toggle" data-sub="cloze" title="标记为抵消项">抵</button></div><input type="text" id="f-cloze" placeholder="如 14"></div>
-        <div class="field"><div class="frow"><label class="f" for="f-reading">阅读</label><button type="button" class="off-toggle" data-sub="reading" title="标记为抵消项">抵</button></div><input type="text" id="f-reading" placeholder="如 14"></div>
-        <div class="field"><div class="frow"><label class="f" for="f-guide">指南</label><button type="button" class="off-toggle" data-sub="guide" title="标记为抵消项">抵</button></div><input type="text" id="f-guide" placeholder="没有可留空"></div>
-      </div>
-      <p style="font-size:12.5px;color:var(--muted);margin:-4px 2px 12px">某科是抵消项时，点亮它右边的「抵」，大板上会带抵字标记。</p>
+      <div class="grid2" id="subject-grid"></div>
+      <p style="font-size:12.5px;color:var(--muted);margin:-4px 2px 12px">每科右上角三个标记：<b>抵</b>=这项被替代过（点亮后在下面填替代内容），<b>补</b>=后面补回来的（大板上下划线），<b>注</b>=待批注（大板上星号）。</p>
       <div class="field">
         <label class="f">配图（最多 3 张）</label>
         <div class="thumbs" id="f-thumbs"></div>
@@ -166,6 +184,26 @@
 <div id="lightbox" class="lightbox hidden"><img id="lightbox-img" alt="配图"></div>
 <div id="toast" class="toast"></div>
 
+<div id="dp-overlay" class="dp-overlay hidden">
+  <div class="dp-sheet">
+    <div class="dp-grab"></div>
+    <div class="dp-sel">选择日期</div>
+    <div class="dp-big" id="dp-big">选择日期</div>
+    <div class="dp-nav">
+      <div class="dp-title" id="dp-title"></div>
+      <div>
+        <button type="button" class="dp-arrow" id="dp-prev" aria-label="上个月">‹</button>
+        <button type="button" class="dp-arrow" id="dp-next" aria-label="下个月">›</button>
+      </div>
+    </div>
+    <div class="dp-grid" id="dp-grid"></div>
+    <div class="dp-foot">
+      <button type="button" id="dp-today">今天</button>
+      <button type="button" id="dp-cancel">取消</button>
+    </div>
+  </div>
+</div>
+
 <script>
 var SB_URL = "https://roopwvflwvjgwyjycwgg.supabase.co";
 var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvb3B3dmZsd3ZqZ3d5anljd2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTgzNDUsImV4cCI6MjExMjEzNDM0NX0.gecG_Kf0wtqHjX0wCA7-ZHHDTeYGpAVCaU42_kBe4G4";
@@ -179,6 +217,119 @@ var editingId = null;
 var formImages = [];
 
 function $(id){ return document.getElementById(id); }
+
+/* ---------- subject fields + marks （抵/补/注） ---------- */
+var PLACEHOLDERS = { dictation: "如 86、87", listening: "如 Test 37", grammar: "如 2005 语法专项批订", cloze: "如 14", reading: "如 14", guide: "没有可留空" };
+var MARKS = [ ["offset", "抵", "替代过：先做了别的顶替这一项"], ["makeup", "补", "后面补回来的"], ["pending", "注", "待批注"] ];
+var formMarks = { offset: {}, makeup: {}, pending: {} };
+(function buildSubjectFields(){
+  var grid = $("subject-grid");
+  SUBJECTS.forEach(function(s){
+    var key = s[0];
+    var field = document.createElement("div");
+    field.className = "field";
+    var frow = document.createElement("div");
+    frow.className = "frow";
+    var lab = document.createElement("label");
+    lab.className = "f"; lab.setAttribute("for", "f-" + key); lab.textContent = s[1];
+    var btns = document.createElement("div");
+    btns.className = "mark-btns";
+    MARKS.forEach(function(m){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "mark-toggle"; b.textContent = m[1]; b.title = m[2];
+      b.setAttribute("data-mark", m[0]); b.setAttribute("data-sub", key);
+      b.addEventListener("click", function(){
+        var mk = m[0];
+        if (formMarks[mk][key]) { delete formMarks[mk][key]; b.classList.remove("on"); }
+        else { formMarks[mk][key] = true; b.classList.add("on"); }
+        if (mk === "offset") $("subrow-" + key).classList.toggle("hidden", !formMarks.offset[key]);
+      });
+      btns.appendChild(b);
+    });
+    frow.appendChild(lab); frow.appendChild(btns);
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.id = "f-" + key; inp.placeholder = PLACEHOLDERS[key] || "";
+    var sub = document.createElement("div");
+    sub.className = "sub-row hidden"; sub.id = "subrow-" + key;
+    var sinp = document.createElement("input");
+    sinp.type = "text"; sinp.id = "f-sub-" + key; sinp.placeholder = "替代内容：当初拿什么顶替的";
+    sub.appendChild(sinp);
+    field.appendChild(frow); field.appendChild(inp); field.appendChild(sub);
+    grid.appendChild(field);
+  });
+})();
+function setMarks(rec){
+  formMarks = { offset: {}, makeup: {}, pending: {} };
+  if (rec){
+    (rec.offset_subjects || []).forEach(function(k){ formMarks.offset[k] = true; });
+    (rec.makeup_subjects || []).forEach(function(k){ formMarks.makeup[k] = true; });
+    (rec.pending_subjects || []).forEach(function(k){ formMarks.pending[k] = true; });
+  }
+  document.querySelectorAll(".mark-toggle").forEach(function(b){
+    b.classList.toggle("on", !!formMarks[b.getAttribute("data-mark")][b.getAttribute("data-sub")]);
+  });
+  SUBJECTS.forEach(function(s){
+    var key = s[0];
+    $("subrow-" + key).classList.toggle("hidden", !formMarks.offset[key]);
+    $("f-sub-" + key).value = (rec && rec.substitutes && rec.substitutes[key]) || "";
+  });
+}
+
+/* ---------- Android-style date picker ---------- */
+var WD = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+function fmtDateLabel(v){
+  if (!v) return "选择日期";
+  var p = v.split("-");
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日 · " + WD[d.getDay()];
+}
+function setFormDate(v){
+  $("f-date").value = v || "";
+  $("f-date-label").textContent = fmtDateLabel(v);
+}
+var dpView = null;
+function dpRender(){
+  var grid = $("dp-grid");
+  grid.innerHTML = "";
+  ["一", "二", "三", "四", "五", "六", "日"].forEach(function(w){
+    var e = document.createElement("div"); e.className = "dp-wd"; e.textContent = w; grid.appendChild(e);
+  });
+  var y = dpView.getFullYear(), mo = dpView.getMonth();
+  $("dp-title").textContent = y + "年" + (mo + 1) + "月";
+  var sel = $("f-date").value;
+  var today = todayStr();
+  var first = new Date(y, mo, 1);
+  var lead = (first.getDay() + 6) % 7;
+  var start = new Date(y, mo, 1 - lead);
+  for (var i = 0; i < 42; i++){
+    (function(d){
+      var ds = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "dp-day" + (d.getMonth() !== mo ? " dim" : "") + (ds === today ? " today" : "") + (ds === sel ? " sel" : "");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = d.getDate();
+      b.appendChild(n);
+      b.addEventListener("click", function(){ setFormDate(ds); dpClose(); });
+      grid.appendChild(b);
+    })(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+  }
+  var cur = sel ? sel.split("-") : null;
+  $("dp-big").textContent = cur ? fmtDateLabel(sel) : "选择日期";
+}
+function dpOpen(){
+  var v = $("f-date").value;
+  var p = v ? v.split("-") : null;
+  dpView = p ? new Date(+p[0], +p[1] - 1, 1) : new Date();
+  dpView.setDate(1);
+  $("dp-overlay").classList.remove("hidden");
+  dpRender();
+}
+function dpClose(){ $("dp-overlay").classList.add("hidden"); }
+$("f-date-btn").addEventListener("click", dpOpen);
+$("dp-cancel").addEventListener("click", dpClose);
+$("dp-overlay").addEventListener("click", function(e){ if (e.target === $("dp-overlay")) dpClose(); });
+$("dp-prev").addEventListener("click", function(){ dpView.setMonth(dpView.getMonth() - 1); dpRender(); });
+$("dp-next").addEventListener("click", function(){ dpView.setMonth(dpView.getMonth() + 1); dpRender(); });
+$("dp-today").addEventListener("click", function(){ setFormDate(todayStr()); dpClose(); });
 var toastTimer = null;
 function showToast(text){
   var t = $("toast");
@@ -262,12 +413,12 @@ function resetForm(){
   $("form-title").textContent = "新记录";
   $("save-btn").textContent = "提交";
   $("cancel-edit").classList.add("hidden");
-  $("f-date").value = todayStr();
+  setFormDate(todayStr());
   SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = ""; });
   $("f-note").value = "";
   $("form-msg").textContent = "";
   $("form-msg").className = "msg";
-  setOffsetToggles([]);
+  setMarks(null);
   renderThumbs();
 }
 function renderThumbs(){
@@ -318,23 +469,19 @@ function compressImage(file, done){
   img.onerror = function(){ URL.revokeObjectURL(url); };
   img.src = url;
 }
-var formOffsets = {};
-document.querySelectorAll(".off-toggle").forEach(function(b){
-  b.addEventListener("click", function(){
-    var k = b.getAttribute("data-sub");
-    if (formOffsets[k]) { delete formOffsets[k]; b.classList.remove("on"); }
-    else { formOffsets[k] = true; b.classList.add("on"); }
-  });
-});
-function setOffsetToggles(keys){
-  formOffsets = {};
-  (keys || []).forEach(function(k){ formOffsets[k] = true; });
-  document.querySelectorAll(".off-toggle").forEach(function(b){
-    b.classList.toggle("on", !!formOffsets[b.getAttribute("data-sub")]);
-  });
-}
 function collectForm(){
-  var data = { date: $("f-date").value, images: formImages, note: $("f-note").value.trim() || null, offset_subjects: Object.keys(formOffsets) };
+  var substitutes = {};
+  Object.keys(formMarks.offset).forEach(function(k){
+    var t = $("f-sub-" + k).value.trim();
+    if (t) substitutes[k] = t;
+  });
+  var data = {
+    date: $("f-date").value, images: formImages, note: $("f-note").value.trim() || null,
+    offset_subjects: Object.keys(formMarks.offset),
+    makeup_subjects: Object.keys(formMarks.makeup),
+    pending_subjects: Object.keys(formMarks.pending),
+    substitutes: substitutes
+  };
   SUBJECTS.forEach(function(s){
     var v = $("f-" + s[0]).value.trim();
     data[s[0]] = v || null;
@@ -390,7 +537,13 @@ function renderRecord(r){
   SUBJECTS.forEach(function(s){
     var dt = document.createElement("dt"); dt.textContent = s[1];
     var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
-    if ((r.offset_subjects || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = "抵"; dd.appendChild(bd); }
+    [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
+      if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
+    });
+    if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
+      var sn = document.createElement("div"); sn.className = "note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
+      dd.appendChild(sn);
+    }
     dl.appendChild(dt); dl.appendChild(dd);
   });
   div.appendChild(dl);
@@ -444,9 +597,9 @@ function startEdit(r){
   $("form-title").textContent = "编辑记录";
   $("save-btn").textContent = "保存修改";
   $("cancel-edit").classList.remove("hidden");
-  $("f-date").value = r.date;
+  setFormDate(r.date);
   SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = r[s[0]] || ""; });
-  setOffsetToggles(r.offset_subjects || []);
+  setMarks(r);
   $("f-note").value = r.note || "";
   $("form-msg").textContent = "";
   renderThumbs();
