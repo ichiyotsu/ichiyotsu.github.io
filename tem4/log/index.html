@@ -73,6 +73,11 @@
   .tabs{ display:flex; gap:8px; margin-bottom:16px; }
   .tabs button{ flex:1; padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:15px; font-weight:600; cursor:pointer; }
   .tabs button.on{ background:var(--text); color:var(--bg); border-color:transparent; }
+  .frow{ display:flex; justify-content:space-between; align-items:center; margin:0 0 6px 2px; }
+  .frow .f{ margin:0; }
+  .off-toggle{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; cursor:pointer; }
+  .off-toggle.on{ background:var(--accent); border-color:transparent; color:#fff; }
+  .off-badge{ color:var(--muted); font-size:11px; margin-left:3px; vertical-align:super; }
   .toast{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:var(--text); color:var(--bg); font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,.25); }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
@@ -114,13 +119,14 @@
         <input type="date" id="f-date">
       </div>
       <div class="grid2">
-        <div class="field"><label class="f" for="f-dictation">听写</label><input type="text" id="f-dictation" placeholder="如 86、87"></div>
-        <div class="field"><label class="f" for="f-listening">听力</label><input type="text" id="f-listening" placeholder="如 Test 37"></div>
-        <div class="field"><label class="f" for="f-grammar">语法</label><input type="text" id="f-grammar" placeholder="如 2005 语法专项批订"></div>
-        <div class="field"><label class="f" for="f-cloze">完型</label><input type="text" id="f-cloze" placeholder="如 14"></div>
-        <div class="field"><label class="f" for="f-reading">阅读</label><input type="text" id="f-reading" placeholder="如 14"></div>
-        <div class="field"><label class="f" for="f-guide">指南</label><input type="text" id="f-guide" placeholder="没有可留空"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-dictation">听写</label><button type="button" class="off-toggle" data-sub="dictation" title="标记为抵消项">抵</button></div><input type="text" id="f-dictation" placeholder="如 86、87"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-listening">听力</label><button type="button" class="off-toggle" data-sub="listening" title="标记为抵消项">抵</button></div><input type="text" id="f-listening" placeholder="如 Test 37"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-grammar">语法</label><button type="button" class="off-toggle" data-sub="grammar" title="标记为抵消项">抵</button></div><input type="text" id="f-grammar" placeholder="如 2005 语法专项批订"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-cloze">完型</label><button type="button" class="off-toggle" data-sub="cloze" title="标记为抵消项">抵</button></div><input type="text" id="f-cloze" placeholder="如 14"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-reading">阅读</label><button type="button" class="off-toggle" data-sub="reading" title="标记为抵消项">抵</button></div><input type="text" id="f-reading" placeholder="如 14"></div>
+        <div class="field"><div class="frow"><label class="f" for="f-guide">指南</label><button type="button" class="off-toggle" data-sub="guide" title="标记为抵消项">抵</button></div><input type="text" id="f-guide" placeholder="没有可留空"></div>
       </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:-4px 2px 12px">某科是抵消项时，点亮它右边的「抵」，大板上会带抵字标记。</p>
       <div class="field">
         <label class="f">配图（最多 3 张）</label>
         <div class="thumbs" id="f-thumbs"></div>
@@ -261,6 +267,7 @@ function resetForm(){
   $("f-note").value = "";
   $("form-msg").textContent = "";
   $("form-msg").className = "msg";
+  setOffsetToggles([]);
   renderThumbs();
 }
 function renderThumbs(){
@@ -311,8 +318,23 @@ function compressImage(file, done){
   img.onerror = function(){ URL.revokeObjectURL(url); };
   img.src = url;
 }
+var formOffsets = {};
+document.querySelectorAll(".off-toggle").forEach(function(b){
+  b.addEventListener("click", function(){
+    var k = b.getAttribute("data-sub");
+    if (formOffsets[k]) { delete formOffsets[k]; b.classList.remove("on"); }
+    else { formOffsets[k] = true; b.classList.add("on"); }
+  });
+});
+function setOffsetToggles(keys){
+  formOffsets = {};
+  (keys || []).forEach(function(k){ formOffsets[k] = true; });
+  document.querySelectorAll(".off-toggle").forEach(function(b){
+    b.classList.toggle("on", !!formOffsets[b.getAttribute("data-sub")]);
+  });
+}
 function collectForm(){
-  var data = { date: $("f-date").value, images: formImages, note: $("f-note").value.trim() || null };
+  var data = { date: $("f-date").value, images: formImages, note: $("f-note").value.trim() || null, offset_subjects: Object.keys(formOffsets) };
   SUBJECTS.forEach(function(s){
     var v = $("f-" + s[0]).value.trim();
     data[s[0]] = v || null;
@@ -368,6 +390,7 @@ function renderRecord(r){
   SUBJECTS.forEach(function(s){
     var dt = document.createElement("dt"); dt.textContent = s[1];
     var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
+    if ((r.offset_subjects || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = "抵"; dd.appendChild(bd); }
     dl.appendChild(dt); dl.appendChild(dd);
   });
   div.appendChild(dl);
@@ -423,6 +446,7 @@ function startEdit(r){
   $("cancel-edit").classList.remove("hidden");
   $("f-date").value = r.date;
   SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = r[s[0]] || ""; });
+  setOffsetToggles(r.offset_subjects || []);
   $("f-note").value = r.note || "";
   $("form-msg").textContent = "";
   renderThumbs();
