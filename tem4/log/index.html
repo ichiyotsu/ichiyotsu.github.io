@@ -293,7 +293,7 @@ function splitVal(key, val){
   }
   if (key === "grammar"){
     var g = v.match(/^(\d+)[\s.]*(.*)$/);
-    if (g) return { tag: g[2].trim(), main: g[1] };
+    if (g) return { tag: g[2].trim() || (/^\d{4}$/.test(g[1]) ? '语法专项批订' : ''), main: g[1] };
     return { tag: "", main: v };
   }
   return { tag: "", main: v };
