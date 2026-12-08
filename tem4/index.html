@@ -1841,7 +1841,7 @@
     if (tbActions.parentNode !== tbPop) tbPop.appendChild(tbActions);
     var r = topbarEl.getBoundingClientRect();
     tbPop.style.top = Math.max(r.bottom - 10, 8) + 'px';
-    tbPop.style.right = Math.max(window.innerWidth - r.right, 8) + 'px';
+    tbPop.style.right = Math.max(document.documentElement.clientWidth - r.right, 8) + 'px';
     tbPop.hidden = false;
     requestAnimationFrame(function(){ tbPop.classList.add('open'); });
   }
@@ -1873,7 +1873,7 @@
     var sheet = ptsOverlay.querySelector('.pts-sheet');
     if (sheet && topbarEl) {
       var r = topbarEl.getBoundingClientRect();
-      sheet.style.right = Math.max(window.innerWidth - r.right, 8) + 'px';
+      sheet.style.right = Math.max(document.documentElement.clientWidth - r.right, 8) + 'px';
       var top = null, navs = document.querySelectorAll('.week-nav');
       for (var i = 0; i < navs.length; i++) { var nr = navs[i].getBoundingClientRect(); if (nr.height > 0) { top = nr.top; break; } }
       if (top === null) top = window.innerWidth <= 720 ? 98 : 110;
