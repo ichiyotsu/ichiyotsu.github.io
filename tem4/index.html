@@ -1629,15 +1629,19 @@
       cells += '<div class="' + cls + '"' + (jumpable ? ' data-date="' + key + '"' : '') + '><span class="cal-d">' + d + '</span>';
       if (n) {
         var rec = (typeof DB_LATEST !== 'undefined' && DB_LATEST) ? DB_LATEST[key] : null;
-        var offs = [], mks = [];
-        if (rec && typeof SUBJ_KEYS !== 'undefined' && SUBJ_KEYS) { offs = offsetsOf(rec); mks = marksOf(rec, 'makeup_subjects'); }
-        else { if (key === '2026-12-01') offs = ['cloze', 'reading']; if (key === '2026-11-25') mks = ['grammar']; }
+        var offs = [];
+        if (rec && typeof SUBJ_KEYS !== 'undefined' && SUBJ_KEYS) offs = offsetsOf(rec);
+        else if (key === '2026-12-01') offs = ['cloze', 'reading'];
         var SKS = ['dictation', 'listening', 'grammar', 'cloze', 'reading', 'guide'];
         var dots = '';
         for (i = 0; i < 6; i++) {
           var doneI = subjBools ? subjBools[i] : i < n;
           var dcls = '';
-          if (doneI) dcls = offs.indexOf(SKS[i]) >= 0 ? (mks.indexOf(SKS[i]) >= 0 ? 'sd-done' : 'sd-sub') : 'sd-ok';
+          /* an offset subject that carries its real item is the made-up
+             (blue) case — the same signal the points engine pays +3 on;
+             offset with no item yet is yellow */
+          if (doneI) dcls = offs.indexOf(SKS[i]) >= 0 ? 'sd-done' : 'sd-ok';
+          else if (offs.indexOf(SKS[i]) >= 0) dcls = 'sd-sub';
           dots += '<i class="' + dcls + '"></i>';
         }
         cells += '<span class="cal-line"><span class="cal-count">' + n + '/6</span>'
