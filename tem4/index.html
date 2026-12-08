@@ -697,7 +697,7 @@
   .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   /* ----- day switcher (Daily view) ----- */
-  .day-nav-wrap{display:flex;justify-content:center;margin:2px 0 12px;width:100vw;margin-left:calc(50% - 50vw)}
+  .day-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 12px;width:100vw;margin-left:calc(50% - 50vw)}
   /* ----- month cells jump to Daily ----- */
   .cal-cell.clickable{cursor:pointer;transition:transform .1s ease}
   .cal-cell.clickable:active{transform:scale(.96)}
@@ -762,6 +762,7 @@
     .tb-pop .points-chip{height:44px;padding:0 16px 0 12px;gap:10px;border-radius:999px;margin:0}
     .tb-pop .points-chip svg{width:20px;height:20px}
     .week-nav-wrap{top:98px}
+    .day-nav-wrap{top:98px}
     .view-switch{padding:4px;gap:3px}
     .view-switch button{padding:9px 19px;font-size:15.5px}
     .points-chip{padding:9px 11px;font-size:15.5px}
@@ -2090,7 +2091,8 @@
       }
       if (key === 'grammar'){
         var g = v.replace(/^[\d\s、,，.·]+/, '').trim();
-        return g ? '#' + g : '';
+        if (g) return '#' + g;
+        return /^\d{4}$/.test(v) ? '#语法专项批订' : '';
       }
       return '';
     }
@@ -2110,7 +2112,7 @@
       }
       if (key === 'grammar'){
         var g = v.match(/^(\d+)[\s.]*(.*)$/);
-        if (g) return { tag: g[2].trim(), main: g[1] };
+        if (g) return { tag: g[2].trim() || (/^\d{4}$/.test(g[1]) ? '语法专项批订' : ''), main: g[1] };
         return { tag: '', main: v };
       }
       return { tag: '', main: v };
@@ -3018,7 +3020,7 @@ function ciSplitVal(key, val){
   }
   if (key === "grammar"){
     var g = v.match(/^(\d+)[\s.]*(.*)$/);
-    if (g) return { tag: g[2].trim(), main: g[1] };
+    if (g) return { tag: g[2].trim() || (/^\d{4}$/.test(g[1]) ? '语法专项批订' : ''), main: g[1] };
     return { tag: "", main: v };
   }
   return { tag: "", main: v };
