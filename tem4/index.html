@@ -487,8 +487,8 @@
   /* ---------- month view: continuous vertical stack of months ---------- */
   .month-block{margin-bottom:36px;scroll-margin-top:118px}
   .month-block:last-child{margin-bottom:4px}
-  .month-block-title{font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:left}
-  .month-block .month-summary{text-align:left;margin:0 0 14px}
+  .month-block-title{font-size:28px;line-height:1.15;font-weight:700;margin:0;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:left}
+  .month-block .month-summary{text-align:left;margin:6px 0 14px}
 
   .section.month-view{margin-top:10px}
 
@@ -506,7 +506,7 @@
   .month-title{font-size:17px;font-weight:700;min-width:158px;text-align:center;margin:0;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 
   /* ---------- month calendar ---------- */
-  .month-summary{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .month-summary{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
   .month-summary b{color:var(--text);font-weight:700}
   .cal-wrap{background:var(--card);border-radius:24px;padding:20px 22px;overflow:hidden}
   .cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -705,10 +705,10 @@
   .points-chip{cursor:pointer}
   .pts-wrap{max-width:760px;margin:0 auto;padding:4px 0 12px}
   .pts-head{text-align:center;padding:20px 0 6px}
-  .pts-total-label{font-size:15px;font-weight:600;color:var(--muted)}
+  .pts-total-label{font-size:14px;line-height:1.5;font-weight:600;color:var(--muted)}
   .pts-total{font-family:'SF Display','SF Pro Display','SF Pro Rounded','Toki Han',Inter,sans-serif;font-size:66px;font-weight:700;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .pts-card{background:var(--btn-bg);border:1px solid var(--hairline);border-radius:22px;padding:18px 20px;margin-top:16px}
-  .pts-h{font-size:19px;font-weight:700;margin:0 0 10px}
+  .pts-h{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
   .pts-svg{width:100%;height:auto;display:block}
   .pts-line{fill:none;stroke:#0066cc;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
   .pts-area{fill:url(#ptsGrad)}
@@ -830,6 +830,8 @@
     .tbtn svg{width:20px;height:20px}
     .section{margin-top:44px}
     .section-head h2{font-size:24px}
+    .month-block-title{font-size:24px}
+    .pts-h{font-size:24px}
     /* today card at the screenshot's own proportions (measured from the
        780px-wide app capture, ÷2 to CSS px): side padding ≈7% of card
        width, badge/title one size, numbers ≈2.3× labels, name column
@@ -905,6 +907,8 @@
     .topbar{gap:3px}
     .topbar-actions{gap:4px}
     .section-head h2{font-size:22px}
+    .month-block-title{font-size:22px}
+    .pts-h{font-size:22px}
     .today2{padding:4px 0 0}
     .today2-stats{gap:12px 16px}
     .tstat-num{font-size:38px}
