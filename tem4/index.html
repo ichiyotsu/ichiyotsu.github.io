@@ -185,7 +185,7 @@
   .topbar-right{justify-self:end;display:flex;align-items:center;gap:10px;min-width:0}
   .topbar-date{border-left:1px solid var(--hairline);padding-left:14px;padding-right:2px;font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .topbar-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
-  .tb-menu-btn{display:none}
+  .topbar .tb-menu-btn{display:none}
   .tb-row-label{display:none}
   /* tokipage .icon-button: pure icon — no border, no background in any state;
      the glyph sits straight on the frosted bar, press feedback is scale only */
@@ -697,7 +697,7 @@
   .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   @media (max-width:720px){
-    .tb-menu-btn{display:inline-flex}
+    .topbar .tb-menu-btn{display:inline-flex}
     .tb-row-label{display:inline;font-size:15px;font-weight:600;color:var(--text)}
     .topbar-actions{position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border-radius:18px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 14px 34px rgba(0,0,0,.16);width:max-content;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:70}
     .topbar.menu-open .topbar-actions{opacity:1;visibility:visible;transform:none}
