@@ -306,7 +306,7 @@
   .matrix-scroll::-webkit-scrollbar{height:6px}
   .matrix-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
   .matrix-scroll::-webkit-scrollbar-track{background:transparent}
-  .matrix{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr))}
+  .matrix{display:grid;grid-template-columns:56px repeat(7,minmax(min-content,1fr))}
   .m-head,.m-subject,.m-cell{padding:11px 6px 11px 0;text-align:left}
   .m-head{font-size:16px;font-weight:700;border-bottom:1px solid var(--line);line-height:20px}
   .m-head.month{color:var(--accent);font-size:15px}
@@ -317,14 +317,14 @@
   .m-cell.empty{color:var(--empty)}
   .m-cell u{text-decoration-thickness:1.5px;text-underline-offset:3px}
   .m-cell.guide{font-size:13px;line-height:1.5}
-  .day-counts{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr));margin-top:12px}
+  .day-counts{display:grid;grid-template-columns:56px repeat(7,minmax(min-content,1fr));margin-top:12px}
   .day-counts div{text-align:left;font-size:12px;color:var(--muted);padding-left:0}
   .day-counts div:first-child{color:var(--faint)}
   .day-counts b{display:block;font-size:15px;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
   .day-counts .full b{color:var(--green)}
   .matrix-foot{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 24px;padding:14px 0 4px;color:var(--faint);font-size:13px;text-align:left;border-top:1px solid var(--hairline);margin-top:14px}
-  html[lang="en"] .matrix{grid-template-columns:76px repeat(7,minmax(0,1fr))}
-  html[lang="en"] .day-counts{grid-template-columns:76px repeat(7,minmax(0,1fr))}
+  html[lang="en"] .matrix{grid-template-columns:76px repeat(7,minmax(min-content,1fr))}
+  html[lang="en"] .day-counts{grid-template-columns:76px repeat(7,minmax(min-content,1fr))}
 
   /* ---------- subjects ---------- */
   .subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -696,13 +696,59 @@
   html[data-hatch-view="widget"] .bottombar-wrap{display:none}
   .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
+  /* ----- day switcher (Daily view) ----- */
+  .day-nav-wrap{display:flex;justify-content:center;margin:2px 0 12px;width:100vw;margin-left:calc(50% - 50vw)}
+  /* ----- month cells jump to Daily ----- */
+  .cal-cell.clickable{cursor:pointer;transition:transform .1s ease}
+  .cal-cell.clickable:active{transform:scale(.96)}
+  /* ----- points page ----- */
+  .points-chip{cursor:pointer}
+  .pts-wrap{max-width:760px;margin:0 auto;padding:4px 0 12px}
+  .pts-head{text-align:center;padding:20px 0 6px}
+  .pts-total-label{font-size:15px;font-weight:600;color:var(--muted)}
+  .pts-total{font-family:'SF Display','SF Pro Display','SF Pro Rounded','Toki Han',Inter,sans-serif;font-size:66px;font-weight:700;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .pts-card{background:var(--btn-bg);border:1px solid var(--hairline);border-radius:22px;padding:18px 20px;margin-top:16px}
+  .pts-h{font-size:19px;font-weight:700;margin:0 0 10px}
+  .pts-svg{width:100%;height:auto;display:block}
+  .pts-line{fill:none;stroke:#0066cc;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .pts-area{fill:url(#ptsGrad)}
+  .pts-stop-a{stop-color:#0066cc;stop-opacity:.26}
+  .pts-stop-b{stop-color:#0066cc;stop-opacity:0}
+  .pts-dot{fill:#0066cc}
+  .pts-zero{stroke:var(--hairline);stroke-width:1;stroke-dasharray:4 4}
+  .pts-axis{fill:var(--muted);font-size:12.5px}
+  .pts-end-val{fill:var(--text);font-size:15px;font-weight:700}
+  :root[data-theme="dark"] .pts-line{stroke:#0a84ff}
+  :root[data-theme="dark"] .pts-dot{fill:#0a84ff}
+  :root[data-theme="dark"] .pts-stop-a{stop-color:#0a84ff}
+  :root[data-theme="dark"] .pts-stop-b{stop-color:#0a84ff}
+  .pts-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--hairline)}
+  .pts-row:last-child{border-bottom:none}
+  .pts-date{font-size:16.5px;font-weight:600}
+  .pts-wd{color:var(--muted);font-weight:500;font-size:14px}
+  .pts-break{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .pts-row-r{text-align:right;flex-shrink:0}
+  .pts-delta{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .pts-delta.pos{color:#248a3d}
+  .pts-delta.neg{color:#d70015}
+  .pts-delta.zero{color:var(--muted)}
+  :root[data-theme="dark"] .pts-delta.pos{color:#30d158}
+  :root[data-theme="dark"] .pts-delta.neg{color:#ff453a}
+  .pts-cum{font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .pts-empty{color:var(--muted);font-size:15px;padding:6px 0}
+  /* ----- matrix: values up to 15 chars stay on one line ----- */
+  .m-cell.nowrap{white-space:nowrap;max-width:none}
   @media (max-width:720px){
     .topbar .tb-menu-btn{display:inline-flex}
-    .tb-row-label{display:inline;font-size:15px;font-weight:600;color:var(--text)}
-    .topbar-actions{position:absolute;top:calc(100% + 8px);right:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border-radius:18px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 14px 34px rgba(0,0,0,.16);width:max-content;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:70}
-    .topbar.menu-open .topbar-actions{opacity:1;visibility:visible;transform:none}
-    .topbar-actions .tbtn{width:100%;height:42px;justify-content:flex-start;padding:0 12px;gap:10px;border-radius:12px}
-    .topbar-actions .points-chip{margin:0 0 4px;padding:11px 12px}
+    .tb-row-label{display:inline;font-family:Inter,'Toki Han',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
+    .tb-pop{position:fixed;z-index:90;padding:8px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 16px 38px rgba(0,0,0,.20);width:max-content;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity .16s ease,transform .16s ease}
+    .tb-pop.open{opacity:1;transform:none}
+    .tb-pop[hidden]{display:none}
+    .tb-pop .topbar-actions{position:static;flex-direction:column;align-items:stretch;gap:2px;padding:0;background:none;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:auto;opacity:1;visibility:visible;transform:none}
+    .tb-pop .tbtn{width:100%;height:44px;justify-content:flex-start;padding:0 16px 0 12px;gap:10px;border-radius:999px}
+    .tb-pop .tbtn svg{width:20px;height:20px;flex-shrink:0}
+    .tb-pop .points-chip{height:44px;padding:0 16px 0 12px;gap:10px;border-radius:999px;margin:0}
+    .tb-pop .points-chip svg{width:20px;height:20px}
     .week-nav-wrap{top:98px}
     .view-switch{padding:4px;gap:3px}
     .view-switch button{padding:9px 19px;font-size:15.5px}
@@ -927,6 +973,13 @@
 
   <!-- Today 12.06 (first block, screenshot design) -->
   <section class="section" aria-labelledby="today-h" data-view="daily" hidden>
+    <div class="day-nav-wrap">
+      <div class="week-nav">
+        <button type="button" class="wnav-btn" id="dayPrev" aria-label="上一天 · Previous day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <span class="week-nav-label" id="dayNavLabel">Dec.6</span>
+        <button type="button" class="wnav-btn" id="dayNext" aria-label="下一天 · Next day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      </div>
+    </div>
     <div class="today2" data-today-date="2026-12-06" data-today-week="2">
      <div class="daily2"><div class="daily2-in">
       <div class="d-head">
@@ -1267,6 +1320,32 @@
   <section class="section month-view" aria-labelledby="month-h" data-view="month" hidden>
     <h2 id="month-h" class="visually-hidden" data-zh="月历" data-en="Calendar">月历</h2>
     <div id="monthList"></div>
+  </section>
+
+  <!-- ===== Points page ===== -->
+  <section class="section" data-view="points" hidden id="pointsSection">
+    <div class="pts-wrap">
+      <div class="pts-head">
+        <div class="pts-total-label" data-zh="当前积分" data-en="Current points">当前积分</div>
+        <div class="pts-total" id="ptsTotal">—</div>
+      </div>
+      <div class="pts-card">
+        <h3 class="pts-h" data-zh="积分走势" data-en="Points trend">积分走势</h3>
+        <div id="ptsChart"></div>
+      </div>
+      <div class="pts-card">
+        <h3 class="pts-h" data-zh="每日明细" data-en="Daily detail">每日明细</h3>
+        <div id="ptsDaily"></div>
+      </div>
+      <div class="pts-card">
+        <h3 class="pts-h" data-zh="每周明细" data-en="Weekly detail">每周明细</h3>
+        <div id="ptsWeekly"></div>
+      </div>
+      <div class="pts-card">
+        <h3 class="pts-h" data-zh="每月明细" data-en="Monthly detail">每月明细</h3>
+        <div id="ptsMonthly"></div>
+      </div>
+    </div>
     <p class="cal-note" data-zh="格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。" data-en="The fraction is how many of the 6 subjects were done that day; the dots below stand for the six subjects, lit ones are done.">格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。</p>
   </section>
 
@@ -1276,6 +1355,7 @@
 <div class="bottombar-wrap">
   <div class="bottombar" id="bottomBar"></div>
 </div>
+<div class="tb-pop" id="tbPop" hidden></div>
 <button type="button" class="ci-open-btn" id="ci-open-btn" aria-label="打卡"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5"/></svg><span data-zh="打卡" data-en="Check in">打卡</span></button>
 
 
@@ -1417,7 +1497,7 @@
     if (instant) { void viewThumb.offsetWidth; viewThumb.style.transition = ''; }
   }
   function applyView(v){
-    view = (v === 'daily' || v === 'month') ? v : 'week';
+    view = (v === 'daily' || v === 'month' || v === 'points') ? v : 'week';
     root.setAttribute('data-view', view);
     viewBtns.forEach(function(btn){
       btn.setAttribute('aria-pressed', btn.getAttribute('data-view-btn') === view ? 'true' : 'false');
@@ -1428,6 +1508,8 @@
     }
     refreshVisibility();
     renderWeekTexts();
+    if (viewThumb) viewThumb.style.opacity = (view === 'points') ? '0' : '';
+    if (view === 'points') renderPointsPage();
     if (view === 'month') {
       /* every entry into Month view lands on the current month */
       requestAnimationFrame(scrollToCurrentMonth);
@@ -1470,6 +1552,8 @@
   /* daily points deltas, filled by the database script (points engine);
      a day with an entry shows +N / −N in its month cell */
   var DAY_POINTS = {};
+  /* per-day points breakdown {items, streak, time, adj, bonus, miss}, same writer */
+  var DAY_POINTS_DETAIL = {};
   function fmtPts(v){ return v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '0'); }
   var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var rawMonthIdx = (nowD.getFullYear() - 2026) * 12 + (nowD.getMonth() - 10);
@@ -1504,7 +1588,9 @@
         cls += rate > 0.85 ? ' rate-hi' : rate >= 0.60 ? ' rate-mid' : rate >= 0.45 ? ' rate-low' : ' rate-min';
       }
       if (dt.getTime() === todayD.getTime()) cls += ' is-today';
-      cells += '<div class="' + cls + '"><span class="cal-d">' + d + '</span>';
+      var jumpable = (key >= '2026-11-23' && dt.getTime() <= todayD.getTime());
+      if (jumpable) cls += ' clickable';
+      cells += '<div class="' + cls + '"' + (jumpable ? ' data-date="' + key + '"' : '') + '><span class="cal-d">' + d + '</span>';
       if (n) {
         var dots = '';
         for (i = 0; i < 6; i++) dots += '<i class="' + ((subjBools ? subjBools[i] : i < n) ? 'on' : '') + '"></i>';
@@ -1544,6 +1630,133 @@
     var el = document.getElementById('monthBlock-' + monthIdx);
     if (el) el.scrollIntoView({ block: 'start' });
   }
+  /* clicking a month cell jumps to that day in Daily view */
+  if (monthList) monthList.addEventListener('click', function(e){
+    var cell = (e.target && e.target.closest) ? e.target.closest('.cal-cell[data-date]') : null;
+    if (!cell || !window.__jumpDaily) return;
+    window.__jumpDaily(cell.getAttribute('data-date'));
+    applyView('daily');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ----- points page: total, cumulative trend chart, day/week/month detail ----- */
+  function ptsKeyDate(k){ var p = k.split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+  function ptsDateLabel(k){
+    var d = ptsKeyDate(k);
+    return (lang === 'en') ? (MONTH_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear())
+                           : (d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日');
+  }
+  function ptsBreakText(k){
+    var d = DAY_POINTS_DETAIL[k]; if (!d) return '';
+    var parts = [];
+    function add(v, zh, en){ if (v) parts.push((lang === 'en' ? en : zh) + ' ' + fmtPts(v)); }
+    add(d.items, '项数', 'Items'); add(d.streak, '连续', 'Streak'); add(d.time, '时间', 'Time');
+    add(d.adj, '科目', 'Subjects'); add(d.bonus, '鼓励', 'Bonus'); add(d.miss, '缺卡', 'Missed');
+    return parts.join(' · ');
+  }
+  function ptsDeltaCls(v){ return v > 0 ? 'pos' : (v < 0 ? 'neg' : 'zero'); }
+  function renderPointsPage(){
+    var totalEl = document.getElementById('ptsTotal');
+    if (!totalEl) return;
+    var chartEl = document.getElementById('ptsChart');
+    var dailyEl = document.getElementById('ptsDaily');
+    var weeklyEl = document.getElementById('ptsWeekly');
+    var monthlyEl = document.getElementById('ptsMonthly');
+    var keys = Object.keys(DAY_POINTS).sort();
+    if (!keys.length) {
+      totalEl.textContent = '—';
+      if (chartEl) chartEl.innerHTML = '<p class="pts-empty">' + (lang === 'en' ? 'No points data yet' : '暂无积分数据') + '</p>';
+      if (dailyEl) dailyEl.innerHTML = '';
+      if (weeklyEl) weeklyEl.innerHTML = '';
+      if (monthlyEl) monthlyEl.innerHTML = '';
+      return;
+    }
+    var cum = [], run = 0;
+    keys.forEach(function(k){ run += DAY_POINTS[k]; cum.push(run); });
+    totalEl.textContent = String(run);
+    /* smooth cumulative line chart (catmull-rom -> bezier), pure SVG */
+    if (chartEl) {
+      var W = 720, H = 232, PL = 8, PR = 8, PT = 18, PB = 26, iw = W - PL - PR, ih = H - PT - PB;
+      var minV = Math.min(0, Math.min.apply(null, cum)), maxV = Math.max.apply(null, cum);
+      if (maxV <= minV) maxV = minV + 1;
+      var X = function(i){ return keys.length === 1 ? PL + iw / 2 : PL + iw * i / (keys.length - 1); };
+      var Y = function(v){ return PT + ih - (v - minV) / (maxV - minV) * ih; };
+      var P = cum.map(function(v, i){ return [X(i), Y(v)]; });
+      var dAttr = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
+      for (var i2 = 0; i2 < P.length - 1; i2++) {
+        var p0 = P[Math.max(0, i2 - 1)], p1 = P[i2], p2 = P[i2 + 1], p3 = P[Math.min(P.length - 1, i2 + 2)];
+        dAttr += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)
+               + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)
+               + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+      }
+      var area = dAttr + 'L' + P[P.length - 1][0].toFixed(1) + ',' + (PT + ih) + 'L' + P[0][0].toFixed(1) + ',' + (PT + ih) + 'Z';
+      var dots = '';
+      P.forEach(function(p, i3){ dots += '<circle class="pts-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i3 === P.length - 1 ? 4 : 2.4) + '"/>'; });
+      var zero = (minV < 0) ? '<line class="pts-zero" x1="' + PL + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(0).toFixed(1) + '"/>' : '';
+      var last = P[P.length - 1];
+      chartEl.innerHTML = '<svg class="pts-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="points trend">'
+        + '<defs><linearGradient id="ptsGrad" x1="0" y1="0" x2="0" y2="1">'
+        + '<stop class="pts-stop-a" offset="0"/><stop class="pts-stop-b" offset="1"/></linearGradient></defs>'
+        + '<path class="pts-area" d="' + area + '"/>' + zero
+        + '<path class="pts-line" d="' + dAttr + '"/>' + dots
+        + '<text class="pts-end-val" x="' + Math.min(last[0], W - 34) + '" y="' + Math.max(last[1] - 10, 12) + '">' + run + '</text>'
+        + '<text class="pts-axis" x="' + PL + '" y="' + (H - 6) + '">' + ptsDateLabel(keys[0]) + '</text>'
+        + '<text class="pts-axis" text-anchor="end" x="' + (W - PR) + '" y="' + (H - 6) + '">' + ptsDateLabel(keys[keys.length - 1]) + '</text>'
+        + '</svg>';
+    }
+    /* daily detail, newest first */
+    if (dailyEl) {
+      var rows = '';
+      for (var i = keys.length - 1; i >= 0; i--) {
+        var k = keys[i], dd = ptsKeyDate(k), v = DAY_POINTS[k], br = ptsBreakText(k);
+        rows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">' + ptsDateLabel(k)
+          + ' <span class="pts-wd">' + WEEKDAYS[lang][(dd.getDay() + 6) % 7] + '</span></div>'
+          + (br ? '<div class="pts-break">' + br + '</div>' : '')
+          + '</div><div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(v) + '">' + fmtPts(v) + '</div>'
+          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + cum[i] + '</div></div></div>';
+      }
+      dailyEl.innerHTML = rows;
+    }
+    /* weekly aggregates */
+    if (weeklyEl) {
+      var wkMap = {}, wkOrder = [];
+      keys.forEach(function(k, i){
+        var wn = Math.floor((ptsKeyDate(k) - startDate) / 604800000) + 1; if (wn < 1) wn = 1;
+        if (!wkMap[wn]) { wkMap[wn] = { sum: 0, first: k, last: k, cumEnd: 0 }; wkOrder.push(wn); }
+        wkMap[wn].sum += DAY_POINTS[k]; wkMap[wn].last = k; wkMap[wn].cumEnd = cum[i];
+      });
+      var wrows = '';
+      wkOrder.slice().reverse().forEach(function(wn){
+        var w = wkMap[wn];
+        wrows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">Week ' + wn + '</div>'
+          + '<div class="pts-break">' + ptsDateLabel(w.first) + ' – ' + ptsDateLabel(w.last) + '</div></div>'
+          + '<div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(w.sum) + '">' + fmtPts(w.sum) + '</div>'
+          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + w.cumEnd + '</div></div></div>';
+      });
+      weeklyEl.innerHTML = wrows;
+    }
+    /* monthly aggregates */
+    if (monthlyEl) {
+      var moMap = {}, moOrder = [];
+      keys.forEach(function(k, i){
+        var mk = k.slice(0, 7);
+        if (!moMap[mk]) { moMap[mk] = { sum: 0, cumEnd: 0 }; moOrder.push(mk); }
+        moMap[mk].sum += DAY_POINTS[k]; moMap[mk].cumEnd = cum[i];
+      });
+      var mrows = '';
+      moOrder.slice().reverse().forEach(function(mk){
+        var p = mk.split('-');
+        var lbl = (lang === 'en') ? (MONTH_EN[(+p[1]) - 1] + ' ' + p[0]) : (p[0] + ' 年 ' + (+p[1]) + ' 月');
+        var m = moMap[mk];
+        mrows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">' + lbl + '</div></div>'
+          + '<div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(m.sum) + '">' + fmtPts(m.sum) + '</div>'
+          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + m.cumEnd + '</div></div></div>';
+      });
+      monthlyEl.innerHTML = mrows;
+    }
+  }
+
+  window.__renderPointsPage = renderPointsPage;
 
   /* ----- fixed bottom bar countdown ----- */
   var bottomBar = document.getElementById('bottomBar');
@@ -1567,6 +1780,8 @@
     });
     renderWeekTexts();
     renderMonths();
+    renderPointsPage();
+    if (window.__refreshDailyNav) window.__refreshDailyNav();
     if (window.__renderDailyText) window.__renderDailyText();
     if (view === 'month') requestAnimationFrame(scrollToCurrentMonth);
     renderBottom();
@@ -1586,21 +1801,49 @@
     applyLang(lang);
   });
 
-  /* ----- mobile topbar: right-side actions collapse into a dropdown ----- */
+  /* ----- mobile topbar: right-side actions collapse into a dropdown -----
+     The actions node is portaled into a body-level pop when the menu opens:
+     as a child of the (itself backdrop-filtered) topbar its own blur sampled
+     the wrong backdrop on mobile; as a sibling it gets the same glass. */
   var tbMenuBtn = document.getElementById('tbMenuBtn');
   var topbarEl = document.querySelector('.topbar');
-  if (tbMenuBtn && topbarEl) {
+  var tbPop = document.getElementById('tbPop');
+  var tbActions = document.querySelector('.topbar-actions');
+  var tbHome = tbActions ? tbActions.parentNode : null;
+  var tbMq = window.matchMedia('(max-width: 720px)');
+  function tbClose(){ if (tbPop) { tbPop.classList.remove('open'); tbPop.hidden = true; } }
+  function tbOpen(){
+    if (!tbPop || !tbActions || !topbarEl) return;
+    if (tbActions.parentNode !== tbPop) tbPop.appendChild(tbActions);
+    var r = topbarEl.getBoundingClientRect();
+    tbPop.style.top = Math.max(r.bottom - 10, 8) + 'px';
+    tbPop.style.right = Math.max(window.innerWidth - r.right, 8) + 'px';
+    tbPop.hidden = false;
+    requestAnimationFrame(function(){ tbPop.classList.add('open'); });
+  }
+  if (tbMenuBtn && topbarEl && tbPop && tbActions) {
     tbMenuBtn.addEventListener('click', function(e){
       e.stopPropagation();
-      topbarEl.classList.toggle('menu-open');
+      if (tbPop.hidden) tbOpen(); else tbClose();
     });
     document.addEventListener('click', function(e){
-      if (!topbarEl.contains(e.target)) topbarEl.classList.remove('menu-open');
+      if (!tbPop.hidden && !tbPop.contains(e.target) && !tbMenuBtn.contains(e.target)) tbClose();
     });
     [langBtn, themeBtn].forEach(function(b){
-      if (b) b.addEventListener('click', function(){ topbarEl.classList.remove('menu-open'); });
+      if (b) b.addEventListener('click', tbClose);
     });
+    var tbRestore = function(){
+      if (!tbMq.matches && tbActions.parentNode !== tbHome) {
+        tbClose();
+        tbHome.insertBefore(tbActions, tbMenuBtn);
+      }
+    };
+    if (tbMq.addEventListener) tbMq.addEventListener('change', tbRestore);
+    window.addEventListener('resize', tbRestore);
   }
+  /* the points chip opens the points page, on any viewport */
+  var pointsChip = document.querySelector('.points-chip');
+  if (pointsChip) pointsChip.addEventListener('click', function(){ tbClose(); applyView('points'); });
 
   /* ----- live data: checkins database (read-only) -----
      Same Supabase project the upload page (/tem4/log) writes to; the key
@@ -1707,6 +1950,10 @@
 
     /* --- daily card: show the newest database date --- */
     var DAILY_STATE = null;
+    /* daily browsing: DB_LATEST maps date -> newest record; DAILY_PIN is a
+       date the user chose (day switcher / month-cell jump) — while pinned,
+       database reloads re-render that date instead of following the newest */
+    var DB_LATEST = {}, DB_READY = false, DAILY_PIN = null, DAILY_HOME = '2026-12-06';
     var CHEERS = [
       ['慢慢来，比较快。', 'Slow and steady wins the race.'],
       ['坚持的每一天，都在悄悄变强。', 'Every day you show up, you are quietly getting stronger.'],
@@ -1721,8 +1968,8 @@
       var en = isEn(), s = DAILY_STATE;
       var sum = document.getElementById('dailySummary');
       if (sum) sum.innerHTML = en
-        ? ('<span class="ph1"><b>' + s.done + '</b> done today</span>, <span class="ph2"><b>' + s.undone + '</b> to go</span>, <span class="ph3">on a <b>' + s.streak + '</b>-day streak</span>.')
-        : ('<span class="ph1">今日打卡 <b>' + s.done + '</b> 项</span>，<span class="ph2">未完成打卡 <b>' + s.undone + '</b> 项</span>，<span class="ph3">已连续打卡 <b>' + s.streak + '</b> 天</span>。');
+        ? ('<span class="ph1"><b>' + s.done + '</b> done' + (s.isHome ? ' today' : '') + '</span>, <span class="ph2"><b>' + s.undone + '</b> to go</span>, <span class="ph3">on a <b>' + s.streak + '</b>-day streak</span>.')
+        : ('<span class="ph1">' + (s.isHome ? '今日打卡' : '当日打卡') + ' <b>' + s.done + '</b> 项</span>，<span class="ph2">未完成打卡 <b>' + s.undone + '</b> 项</span>，<span class="ph3">已连续打卡 <b>' + s.streak + '</b> 天</span>。');
       var items = todayEl.querySelectorAll('#dailyList li');
       SUBJ_KEYS.forEach(function(k, i){
         var li = items[i]; if (!li) return;
@@ -1762,12 +2009,36 @@
       if (lbl) lbl.textContent = 'Week ' + wn;
       var badge = document.getElementById('todayDateLabel');
       if (badge) badge.textContent = MON_DOT[d.getMonth()] + d.getDate();
+      var navLbl = document.getElementById('dayNavLabel');
+      if (navLbl) navLbl.textContent = isEn() ? (MON_DOT[d.getMonth()] + d.getDate()) : ((d.getMonth() + 1) + '月' + d.getDate() + '日');
+      var dpBtn = document.getElementById('dayPrev'), dnBtn = document.getElementById('dayNext');
+      if (dpBtn) dpBtn.disabled = (dateStr <= '2026-11-23');
+      if (dnBtn) dnBtn.disabled = (dateStr >= fmtKey(new Date()));
       var done = countSubj(rec);
       var streak = 0, cur = d;
       while (isCheckinDay(fmtKey(cur))) { streak++; cur = addDays(cur, -1); }
-      DAILY_STATE = { dateStr: dateStr, rec: rec, done: done, undone: 6 - done, streak: streak };
+      DAILY_STATE = { dateStr: dateStr, rec: rec, done: done, undone: 6 - done, streak: streak, isHome: (dateStr === DAILY_HOME) };
       renderDailyText();
     }
+
+    /* --- daily browsing: step a day, or jump to a date (month cells) --- */
+    function jumpDaily(key){
+      if (!DB_READY || !key) return;
+      if (key < '2026-11-23') key = '2026-11-23';
+      var tk = fmtKey(new Date());
+      if (key > tk) key = tk;
+      DAILY_PIN = key;
+      updateDaily(key, DB_LATEST[key] || {});
+    }
+    function stepDaily(n){
+      if (!DAILY_STATE) return;
+      jumpDaily(fmtKey(addDays(parseKey(DAILY_STATE.dateStr), n)));
+    }
+    var dayPrevEl = document.getElementById('dayPrev'), dayNextEl = document.getElementById('dayNext');
+    if (dayPrevEl) dayPrevEl.addEventListener('click', function(){ stepDaily(-1); });
+    if (dayNextEl) dayNextEl.addEventListener('click', function(){ stepDaily(1); });
+    window.__jumpDaily = jumpDaily;
+    window.__refreshDailyNav = function(){ if (DAILY_STATE) updateDaily(DAILY_STATE.dateStr, DAILY_STATE.rec); };
 
     /* --- check-in tags, derived from the value itself ---
        listening / cloze: the leading series word (#Test, #ModelTest,
@@ -1926,11 +2197,12 @@
           var cell = cells[si * 7 + di]; if (!cell) return;
           var v = day.rec ? day.rec[meta.key] : null;
           if (nonEmpty(v)) {
-            var html = cellHTML(fmtVal(meta.key, String(v).trim()));
+            var disp = fmtVal(meta.key, String(v).trim());
+            var html = cellHTML(disp);
             if (hasMark(day.rec, 'makeup_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
             if (hasMark(day.rec, 'pending_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '$&*');
             if (day.rec && offsetsOf(day.rec).indexOf(meta.key) >= 0) html += '<span class="m-flag">抵</span>';
-            cell.className = 'm-cell' + (meta.key === 'guide' ? ' guide' : '');
+            cell.className = 'm-cell' + (meta.key === 'guide' ? ' guide' : '') + (disp.length <= 15 ? ' nowrap' : '');
             cell.innerHTML = html;
           }
           else { cell.className = 'm-cell empty'; cell.textContent = '—'; }
@@ -2229,7 +2501,7 @@
         if (bw !== null && cw !== null) v += Math.max(-3, Math.min(3, Math.round(bw - cw)));
         return Math.max(-30, Math.min(30, v));
       }
-      var out = {};
+      var out = {}, det = {};
       var day = parseKey(POINTS_START), endD = parseKey(todayKey), missRun = 0;
       while (day <= endD){
         var k = fmtKey(day);
@@ -2239,7 +2511,8 @@
           if (now >= ptsSettleTime(k)){
             var items = 0;
             rs.slice(0, 2).forEach(function(r){ items = Math.max(items, countSubj(r)); });
-            var delta = items * 3 + ptsRamp(streakOf[k] || 1) + timeScore(k);
+            var pItems = items * 3, pStreak = ptsRamp(streakOf[k] || 1), pTime = timeScore(k), pAdj = 0;
+            var delta = pItems + pStreak + pTime;
             var line36 = ptsLine36(k);
             SUBJ_KEYS.forEach(function(s){
               var present = false, presentEarly = false, presentLate = false, off = false, seedMakeup = false;
@@ -2262,19 +2535,21 @@
                 if ((r.offset_subjects || []).indexOf(s) >= 0) off = true;
               });
               if (off){
-                delta -= 6;
-                if (present) delta += 3;
+                pAdj -= 6;
+                if (present) pAdj += 3;
               } else if (!present){
-                if (now > line36) delta -= 8;
+                if (now > line36) pAdj -= 8;
               } else if (seedMakeup || !presentEarly){
-                delta -= 6; /* −8 at the line, +2 when completed after it */
+                pAdj -= 6; /* −8 at the line, +2 when completed after it */
               }
             });
+            delta += pAdj;
             out[k] = delta;
+            det[k] = { items: pItems, streak: pStreak, time: pTime, adj: pAdj };
           }
         } else {
           missRun++;
-          if (k < todayKey && now >= ptsSettleTime(k)) out[k] = ptsMiss(missRun);
+          if (k < todayKey && now >= ptsSettleTime(k)) { out[k] = ptsMiss(missRun); det[k] = { miss: ptsMiss(missRun) }; }
         }
         day = addDays(day, 1);
       }
@@ -2302,14 +2577,21 @@
         if (full6 >= 3) bonusPts++;
         if (noteDays >= 2) bonusPts++;
         if (guideDays >= 2) bonusPts++;
-        if (bonusPts) out[sunKey] = (out[sunKey] || 0) + bonusPts;
+        if (bonusPts) {
+          out[sunKey] = (out[sunKey] || 0) + bonusPts;
+          det[sunKey] = det[sunKey] || {};
+          det[sunKey].bonus = (det[sunKey].bonus || 0) + bonusPts;
+        }
         wk = addDays(wk, 7);
       }
       Object.keys(DAY_POINTS).forEach(function(k2){ delete DAY_POINTS[k2]; });
+      Object.keys(DAY_POINTS_DETAIL).forEach(function(k2){ delete DAY_POINTS_DETAIL[k2]; });
       var total = 0;
       Object.keys(out).forEach(function(k2){ DAY_POINTS[k2] = out[k2]; total += out[k2]; });
+      Object.keys(det).forEach(function(k2){ DAY_POINTS_DETAIL[k2] = det[k2]; });
       var pv = document.getElementById('pointsVal');
       if (pv) pv.textContent = String(total);
+      if (window.__renderPointsPage) window.__renderPointsPage();
     }
 
     function applyDbRows(rows){
@@ -2332,10 +2614,14 @@
          refresh it in place, and it never moves backwards */
       var bakedDaily = todayEl ? (todayEl.getAttribute('data-today-date') || '2026-12-06') : '2026-12-06';
       var newest = dates[dates.length - 1];
+      DB_LATEST = dbByDate; DB_READY = true;
+      if (dailyFromDb || newest >= bakedDaily) DAILY_HOME = newest;
+      else if (dbByDate[bakedDaily]) DAILY_HOME = bakedDaily;
       /* once the daily card shows a database record it always follows
          the newest record — including moving back when that record is
          deleted through the in-board check-in page */
-      if (dailyFromDb || newest >= bakedDaily) updateDaily(newest, dbByDate[newest]);
+      if (DAILY_PIN) updateDaily(DAILY_PIN, dbByDate[DAILY_PIN] || {});
+      else if (dailyFromDb || newest >= bakedDaily) updateDaily(newest, dbByDate[newest]);
       else if (dbByDate[bakedDaily]) updateDaily(bakedDaily, dbByDate[bakedDaily]);
 
       /* month view: database weeks are rebuilt from their records
