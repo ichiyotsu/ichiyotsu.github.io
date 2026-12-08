@@ -172,7 +172,12 @@
     font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--text);
     white-space:nowrap;line-height:1.2;
   }
-  .topbar-center{justify-self:center;text-align:center;white-space:nowrap;min-width:0}
+  /* the view switcher is centred on the bar's own axis, independent of
+     the brand / actions widths on either side */
+  .topbar-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;min-width:0}
+  .points-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 7px;color:var(--text);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .points-chip svg{width:19px;height:19px;fill:#e8a13a;flex-shrink:0}
+  @media (max-width:430px){ .points-chip .points-val{display:none} }
   .topbar-count{color:var(--text);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
   .topbar-count b{font-size:inherit;font-weight:600;letter-spacing:-.01em;color:inherit}
   .topbar-right{justify-self:end;display:flex;align-items:center;gap:10px;min-width:0}
@@ -511,19 +516,64 @@
   .cal-count{display:block;font-size:17px;font-weight:700;color:var(--theme-num,var(--accent));margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.15}
   .cal-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
   .cal-line .cal-count{display:inline}
-  .cal-bonus{font-size:13.5px;font-weight:700;color:var(--rate,var(--theme-num,var(--accent)));font-variant-numeric:tabular-nums}
+  .cal-bonus{font-size:17px;font-weight:700;color:var(--rate,var(--theme-num,var(--accent)));font-variant-numeric:tabular-nums}
+  /* ---------- daily view: text layout (redesign) ---------- */
+  /* content edges align with the topbar capsule: same 980px column,
+     same side insets as .topbar-wrap at every breakpoint */
+  .daily2{width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box}
+  .daily2-in{max-width:1012px;margin:0 auto;padding:6px 16px 0;box-sizing:border-box}
+  @media (max-width:720px){ .daily2-in{max-width:1004px;padding:4px 12px 0} }
+  @media (max-width:430px){ .daily2-in{max-width:1000px;padding:2px 10px 0} }
+  .d-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .d-logo{width:30px;height:30px;flex-shrink:0;fill:var(--p-num,var(--theme-num,#fff))}
+  .d-week{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
+  .d-date{font-size:24px;font-weight:700;color:var(--p-num,var(--theme-num,#fff));letter-spacing:-.01em}
+  .d-summary{margin:26px 0 0;font-size:clamp(24px,4.6vw,36px);font-weight:700;line-height:1.5;letter-spacing:-.01em;color:#fff;max-width:22em}
+  .d-summary b{color:var(--p-num,var(--theme-num,#fff));font-weight:800;font-variant-numeric:tabular-nums}
+  .d-summary b.streak{color:var(--p-bright,var(--theme-bright,#fff))}
+  .d-done-label{margin:34px 0 14px;font-size:19px;font-weight:700;color:#fff}
+  .d-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+  .d-list li{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;min-width:0}
+  .d-chip{flex-shrink:0;background:var(--p-badge-bg,var(--badge-bg,#2f7fd0));color:var(--p-badge-text,var(--badge-text,#fff));font-size:16.5px;font-weight:700;padding:5px 13px;border-radius:9px;line-height:1.35;margin-top:1px}
+  .d-chip.off{background:rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
+  .d-val{font-size:20px;font-weight:600;color:var(--p-val,#fff);line-height:1.45;overflow-wrap:anywhere;min-width:0}
+  .d-val u{text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .d-val .m-flag{font-size:12px;font-weight:600;opacity:.65;margin-left:3px;vertical-align:super}
+  .d-val.dash{color:rgba(255,255,255,.55);font-weight:500}
+  .d-note{display:block;font-size:13px;font-weight:400;color:rgba(255,255,255,.72);margin-top:2px;line-height:1.5}
+  .d-cheer{margin:36px 0 4px;font-size:17px;font-weight:600;line-height:1.6;color:var(--p-bright,var(--theme-bright,#fff))}
+  @media (max-width:720px){
+    .d-week{font-size:29px}
+    .d-date{font-size:21px}
+    .d-logo{width:26px;height:26px}
+    .d-val{font-size:18.5px}
+    .d-chip{font-size:15.5px}
+  }
+
   /* ---------- in-board check-in page (ported from /tem4/log) ---------- */
-  .ci-open-btn{display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:61;padding:11px 30px;border:1px solid transparent;border-radius:999px;background:var(--bb-bg);color:var(--bb-text);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-  :root[data-view="daily"] .ci-open-btn{display:block}
+  .ci-open-btn{display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:61;width:54px;height:54px;padding:0;border:1px solid transparent;border-radius:18px;background:var(--bb-bg);color:var(--bb-text);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22);align-items:center;justify-content:center}
+  .ci-open-btn svg{width:27px;height:27px;display:block}
+  :root[data-view="daily"] .ci-open-btn{display:flex}
   .ci-open-btn:active{transform:translateX(-50%) scale(.96)}
   #ci-overlay{position:fixed;left:0;right:0;top:100px;bottom:64px;background:rgba(8,8,12,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:120;display:flex;justify-content:center;padding:0 12px}
   #ci-overlay[hidden]{display:none}
   @media (max-width:430px){ #ci-overlay{top:94px} }
   .ci-sheet{background:var(--bg);width:100%;max-width:620px;height:100%;display:flex;flex-direction:column;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;animation:ci-up .3s cubic-bezier(.2,.9,.25,1)}
   @keyframes ci-up{ from{ transform:translateY(36px); opacity:.5; } to{ transform:none; opacity:1; } }
-  .ci-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;background:var(--bg);flex-shrink:0}
+  .ci-head{display:flex;align-items:center;gap:8px;padding:16px 18px 8px;background:var(--bg);flex-shrink:0}
+  .ci-back{appearance:none;border:none;background:var(--btn-bg);color:var(--text);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;font-family:inherit;flex-shrink:0}
+  .ci-key-btn{appearance:none;border:1px solid var(--line);background:var(--bg-soft);color:var(--text);font-size:13.5px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;font-family:inherit;flex-shrink:0;margin-left:auto}
+  .ci-rec-sum{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--hairline);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--card);cursor:pointer;font-family:inherit;color:var(--text)}
+  .ci-rec-sum-main{flex:1;min-width:0}
+  .ci-rec-sum-date{font-size:16px;font-weight:700}
+  .ci-rec-sum-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+  .ci-rec-sum-chev{color:var(--faint);font-size:20px;flex-shrink:0}
+  .ci-note-small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
   .ci-close{appearance:none;border:none;width:34px;height:34px;border-radius:50%;background:var(--btn-bg);color:var(--text);font-size:15px;cursor:pointer;line-height:1;font-family:inherit;flex-shrink:0}
-  .ci-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
+  .ci-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+  .ci-scroll.has-top{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 100%)}
+  .ci-scroll.has-bot{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%)}
+  .ci-scroll.has-top.has-bot{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   .ci-title{font-size:20px;font-weight:800;letter-spacing:-.01em}
   .ci-inner{padding:2px 16px 40px}
   .ci-card{background:var(--card);border:1px solid var(--hairline);border-radius:20px;padding:20px;margin-bottom:16px}
@@ -625,9 +675,9 @@
   .frac .frac-of{font-size:17px;font-weight:600;color:var(--faint)}
 
   /* ---------- fixed bottom bar ---------- */
-  .bottombar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 16px 14px;pointer-events:none}
+  .bottombar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0;pointer-events:none}
   html[data-hatch-view="widget"] .bottombar-wrap{display:none}
-  .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:999px;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   @media (max-width:720px){
     .week-nav-wrap{top:98px}
@@ -643,11 +693,12 @@
     .cal-wrap{padding:14px 10px;border-radius:20px}
     .cal-cell{min-height:60px;padding:6px 7px;border-radius:10px}
     .cal-count{font-size:14px}
+    .cal-bonus{font-size:14px}
     .cal-dots i{width:5px;height:5px}
     .cal-dots{gap:2px;margin-top:4px}
     .month-title{min-width:132px;font-size:16px}
     .frac b{font-size:30px}
-    .bottombar{font-size:13px;padding:10px 15px;gap:5px}
+    .bottombar{font-size:13px;padding:11px 15px calc(11px + env(safe-area-inset-bottom));gap:5px}
     .bb-pill{font-size:13px;padding:2px 10px}
   }
 
@@ -832,6 +883,7 @@
     </div>
     <div class="topbar-right">
       <span class="topbar-actions">
+        <span class="points-chip" title="积分 · Points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg><span class="points-val" id="pointsVal">–</span></span>
         <button type="button" class="tbtn lang" id="langBtn" aria-label="中英切换 · Switch language" title="中英切换 · Language">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
         </button>
@@ -850,24 +902,25 @@
   <!-- Today 12.06 (first block, screenshot design) -->
   <section class="section" aria-labelledby="today-h" data-view="daily" hidden>
     <div class="today2" data-today-date="2026-12-06" data-today-week="2">
-      <div class="today2-head">
-        <span class="today2-week" id="todayWeekLabel">Week 2</span>
-        <span class="date-badge">Dec.6</span>
+     <div class="daily2"><div class="daily2-in">
+      <div class="d-head">
+        <svg class="d-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.309 17.708C22.196 15.66 22.006 13.03 22 13V5a1 1 0 0 0-1-1h-6c-1.103 0-2 .897-2 2v7a1 1 0 0 0 1 1h3.078a2.89 2.89 0 0 1-.429 1.396c-.508.801-1.465 1.348-2.846 1.624l-.803.16V20h1c2.783 0 4.906-.771 6.309-2.292zm-11.007 0C11.19 15.66 10.999 13.03 10.993 13V5a1 1 0 0 0-1-1h-6c-1.103 0-2 .897-2 2v7a1 1 0 0 0 1 1h3.078a2.89 2.89 0 0 1-.429 1.396c-.508.801-1.465 1.348-2.846 1.624l-.803.16V20h1c2.783 0 4.906-.771 6.309-2.292z"/></svg>
+        <span class="d-week" id="todayWeekLabel">Week 2</span>
+        <span class="d-date" id="todayDateLabel">Dec.6</span>
         <h2 id="today-h" class="visually-hidden" data-zh="今日打卡" data-en="Today's Check-in">今日打卡</h2>
       </div>
-      <div class="today2-stats">
-        <div class="tstat"><span class="tstat-label" data-zh-html="今日<br>打卡" data-en-html="Today<br>Check-in">今日<br>打卡</span><span class="tstat-num orange">5</span></div>
-        <div class="tstat"><span class="tstat-label gray" data-zh-html="未完成<br>打卡项" data-en-html="Incomplete<br>Items">未完成<br>打卡项</span><span class="tstat-num gray">1</span></div>
-        <div class="tstat"><span class="tstat-label bright" data-zh-html="连续<br>打卡" data-en-html="Day<br>Streak">连续<br>打卡</span><span class="tstat-num bright">14</span></div>
-      </div>
-      <ul class="today2-list">
-        <li><span class="s-name" data-zh="听写" data-en="Dictation">听写</span><span class="s-val" data-zh-html="86、87" data-en-html="86, 87">86、87</span></li>
-        <li><span class="s-name" data-zh="听力" data-en="Listening">听力</span><span class="s-val">Test 37</span></li>
-        <li><span class="s-name" data-zh="语法" data-en="Grammar">语法</span><span class="s-val" data-zh-html="2005 语法专项批订" data-en-html="2005 Grammar Review">2005 语法专项批订</span></li>
-        <li><span class="s-name" data-zh="完型" data-en="Cloze">完型</span><span class="s-val">14</span></li>
-        <li><span class="s-name" data-zh="阅读" data-en="Reading">阅读</span><span class="s-val">14</span></li>
-        <li><span class="s-name" data-zh="指南" data-en="Guide">指南</span><span class="s-val dash">—</span></li>
+      <p class="d-summary" id="dailySummary">今日打卡 <b>5</b> 项，未完成打卡项 <b>1</b> 项，已连续打卡 <b class="streak">14</b> 天。</p>
+      <div class="d-done-label" data-zh="已完成打卡内容" data-en="Completed check-ins">已完成打卡内容</div>
+      <ul class="d-list" id="dailyList">
+        <li><span class="d-chip" data-zh="听写" data-en="Dictation">听写</span><span class="d-val">86、87</span></li>
+        <li><span class="d-chip" data-zh="听力" data-en="Listening">听力</span><span class="d-val">Test 37</span></li>
+        <li><span class="d-chip" data-zh="语法" data-en="Grammar">语法</span><span class="d-val">2005 语法专项批订</span></li>
+        <li><span class="d-chip" data-zh="完型" data-en="Cloze">完型</span><span class="d-val">14</span></li>
+        <li><span class="d-chip" data-zh="阅读" data-en="Reading">阅读</span><span class="d-val">14</span></li>
+        <li><span class="d-chip off" data-zh="指南" data-en="Guide">指南</span><span class="d-val dash">暂无</span></li>
       </ul>
+      <p class="d-cheer" id="dailyCheer">慢慢来，比较快。</p>
+     </div></div>
     </div>
   </section>
 
@@ -1197,7 +1250,7 @@
 <div class="bottombar-wrap">
   <div class="bottombar" id="bottomBar"></div>
 </div>
-<button type="button" class="ci-open-btn" id="ci-open-btn">打卡</button>
+<button type="button" class="ci-open-btn" id="ci-open-btn" aria-label="打卡"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.5 17 4 11.5"/></svg></button>
 
 
 <script>
@@ -1388,6 +1441,10 @@
      backfilled (+1); 12-01 cloze + reading were substitutes (+2).
      Database dates get theirs computed from the records. */
   var DAY_BONUS = { '2026-11-25': 1, '2026-12-01': 2 };
+  /* daily points deltas, filled by the database script (points engine);
+     a day with an entry shows +N / −N in its month cell */
+  var DAY_POINTS = {};
+  function fmtPts(v){ return v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '0'); }
   var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var rawMonthIdx = (nowD.getFullYear() - 2026) * 12 + (nowD.getMonth() - 10);
   var monthIdx = rawMonthIdx < 0 ? 0 : rawMonthIdx;
@@ -1425,10 +1482,13 @@
       if (n) {
         var dots = '';
         for (i = 0; i < 6; i++) dots += '<i class="' + ((subjBools ? subjBools[i] : i < n) ? 'on' : '') + '"></i>';
-        var bonus = DAY_BONUS[key] || 0;
+        var pts = DAY_POINTS[key];
         cells += '<span class="cal-line"><span class="cal-count">' + n + '/6</span>'
-          + (bonus ? '<span class="cal-bonus">+' + bonus + '</span>' : '')
+          + (pts !== undefined ? '<span class="cal-bonus">' + fmtPts(pts) + '</span>' : '')
           + '</span><span class="cal-dots">' + dots + '</span>';
+      } else if (DAY_POINTS[key] !== undefined) {
+        /* a scored day with no check-in: the missed-day penalty */
+        cells += '<span class="cal-line"><span></span><span class="cal-bonus">' + fmtPts(DAY_POINTS[key]) + '</span></span>';
       }
       cells += '</div>';
     }
@@ -1481,6 +1541,7 @@
     });
     renderWeekTexts();
     renderMonths();
+    if (window.__renderDailyText) window.__renderDailyText();
     if (view === 'month') requestAnimationFrame(scrollToCurrentMonth);
     renderBottom();
     langBtn.setAttribute('data-lang', lang);
@@ -1598,6 +1659,51 @@
     }
 
     /* --- daily card: show the newest database date --- */
+    var DAILY_STATE = null;
+    var CHEERS = [
+      ['慢慢来，比较快。', 'Slow and steady wins the race.'],
+      ['坚持的每一天，都在悄悄变强。', 'Every day you show up, you are quietly getting stronger.'],
+      ['今天的努力，是考场上的底气。', "Today's effort is tomorrow's confidence."],
+      ['别小看这几项，攒起来就是质变。', 'Small steps, stacked daily, become a leap.'],
+      ['你已经坚持很久了，别在这里停下。', "You've come this far, don't stop here."],
+      ['把今天过好，剩下的交给时间。', 'Take care of today, and let time do the rest.']
+    ];
+    function isEn(){ return document.documentElement.getAttribute('lang') === 'en'; }
+    function renderDailyText(){
+      if (!DAILY_STATE || !todayEl) return;
+      var en = isEn(), s = DAILY_STATE;
+      var sum = document.getElementById('dailySummary');
+      if (sum) sum.innerHTML = en
+        ? ('<b>' + s.done + '</b> done today, <b>' + s.undone + '</b> to go, on a <b class="streak">' + s.streak + '</b>-day streak.')
+        : ('今日打卡 <b>' + s.done + '</b> 项，未完成打卡项 <b>' + s.undone + '</b> 项，已连续打卡 <b class="streak">' + s.streak + '</b> 天。');
+      var items = todayEl.querySelectorAll('#dailyList li');
+      SUBJ_KEYS.forEach(function(k, i){
+        var li = items[i]; if (!li) return;
+        var valEl = li.querySelector('.d-val'); if (!valEl) return;
+        var chip = li.querySelector('.d-chip');
+        if (nonEmpty(s.rec[k])) {
+          var vh = escHtml(String(s.rec[k]).trim());
+          if (hasMark(s.rec, 'makeup_subjects', k, s.dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
+          if (hasMark(s.rec, 'pending_subjects', k, s.dateStr)) {
+            vh = vh.replace(/\d+(?:\.\d+)?/g, '$&*');
+            if (nonEmpty(s.rec.note)) vh += '<span class="d-note">' + escHtml(String(s.rec.note).trim()) + '</span>';
+          }
+          if (offsetsOf(s.rec).indexOf(k) >= 0) vh += '<span class="m-flag">抵</span>';
+          valEl.innerHTML = vh; valEl.classList.remove('dash');
+          if (chip) chip.classList.remove('off');
+        } else {
+          valEl.textContent = en ? 'None' : '暂无'; valEl.classList.add('dash');
+          if (chip) chip.classList.add('off');
+        }
+      });
+      var cheer = document.getElementById('dailyCheer');
+      if (cheer) {
+        var ord = Math.floor(ptsMidnight(s.dateStr).getTime() / 86400000);
+        var c = CHEERS[((ord % CHEERS.length) + CHEERS.length) % CHEERS.length];
+        cheer.textContent = en ? c[1] : c[0];
+      }
+    }
+    window.__renderDailyText = renderDailyText;
     function updateDaily(dateStr, rec){
       if (!todayEl) return;
       dailyFromDb = true;
@@ -1607,30 +1713,13 @@
       todayEl.setAttribute('data-today-week', String(wn));
       var lbl = document.getElementById('todayWeekLabel');
       if (lbl) lbl.textContent = 'Week ' + wn;
-      var badge = todayEl.querySelector('.date-badge');
+      var badge = document.getElementById('todayDateLabel');
       if (badge) badge.textContent = MON_DOT[d.getMonth()] + d.getDate();
       var done = countSubj(rec);
       var streak = 0, cur = d;
       while (isCheckinDay(fmtKey(cur))) { streak++; cur = addDays(cur, -1); }
-      var nums = todayEl.querySelectorAll('.tstat-num');
-      if (nums[0]) nums[0].textContent = done;
-      if (nums[1]) nums[1].textContent = 6 - done;
-      if (nums[2]) nums[2].textContent = streak;
-      var items = todayEl.querySelectorAll('.today2-list li');
-      SUBJ_KEYS.forEach(function(k, i){
-        var li = items[i]; if (!li) return;
-        var valEl = li.querySelector('.s-val'); if (!valEl) return;
-        valEl.removeAttribute('data-zh'); valEl.removeAttribute('data-en');
-        valEl.removeAttribute('data-zh-html'); valEl.removeAttribute('data-en-html');
-        if (nonEmpty(rec[k])) {
-          var vh = escHtml(String(rec[k]).trim());
-          if (hasMark(rec, 'makeup_subjects', k, dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
-          if (hasMark(rec, 'pending_subjects', k, dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '$&*');
-          if (offsetsOf(rec).indexOf(k) >= 0) vh += '<span class="m-flag">抵</span>';
-          valEl.innerHTML = vh; valEl.classList.remove('dash');
-        }
-        else { valEl.textContent = '—'; valEl.classList.add('dash'); }
-      });
+      DAILY_STATE = { dateStr: dateStr, rec: rec, done: done, undone: 6 - done, streak: streak };
+      renderDailyText();
     }
 
     /* --- week computation from database records --- */
@@ -1964,6 +2053,156 @@
     }
 
     /* --- fetch & apply --- */
+    /* ================= points engine =================
+       Settled rules (2026-12-08): time ±30 / items 18 / streak 15 /
+       encouragement 5, per-subject state adjustments, escalating
+       missed-day penalties. A day's score posts at 00:25 the next
+       day; the not-done −8 lands at the 36-hour line. Computed live
+       from every submission row. Seed rows (bulk-imported Week 1–2)
+       carry one shared created_at and never count as real
+       submissions for the time score. */
+    var POINTS_START = '2026-11-23';
+    var SEED_TS = '2026-12-07T00:04:13.065125+00:00';
+    function ptsMidnight(key){ var d = parseKey(key); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function ptsSettleTime(key){ return ptsMidnight(key).getTime() + 86400000 + 25 * 60000; }
+    function ptsLine36(key){ return ptsMidnight(key).getTime() + 36 * 3600000; }
+    function ptsRamp(streakDay){
+      if (streakDay < 8) return 0;
+      var t = { 8: 1, 9: 2, 10: 4, 11: 6, 12: 9, 13: 12 };
+      return t[streakDay] !== undefined ? t[streakDay] : 15;
+    }
+    function ptsMiss(runLen){
+      if (runLen <= 2) return -12;
+      if (runLen === 3) return -24;
+      if (runLen === 4) return -36;
+      if (runLen === 5) return -48;
+      return -60;
+    }
+    function computePoints(rows){
+      var byDate = {};
+      (rows || []).forEach(function(r){
+        if (!r || !r.date) return;
+        (byDate[r.date] = byDate[r.date] || []).push(r);
+      });
+      if (!Object.keys(byDate).length) return;
+      var now = Date.now();
+      var todayKey = fmtKey(new Date());
+      var streakOf = {};
+      Object.keys(byDate).sort().forEach(function(k){
+        var prev = fmtKey(addDays(parseKey(k), -1));
+        streakOf[k] = byDate[prev] ? (streakOf[prev] || 0) + 1 : 1;
+      });
+      function firstRealHour(k){
+        var rs = byDate[k]; if (!rs) return null;
+        for (var i = 0; i < rs.length; i++){
+          if (rs[i].created_at !== SEED_TS)
+            return (new Date(rs[i].created_at).getTime() - ptsMidnight(k).getTime()) / 3600000;
+        }
+        return null;
+      }
+      function weekAvgHour(anyKey){
+        var d = parseKey(anyKey);
+        var mon = addDays(d, -((d.getDay() + 6) % 7));
+        var sum = 0, cnt = 0;
+        for (var i = 0; i < 7; i++){
+          var h = firstRealHour(fmtKey(addDays(mon, i)));
+          if (h !== null){ sum += h; cnt++; }
+        }
+        return cnt ? sum / cnt : null;
+      }
+      function timeScore(k){
+        if (k < '2026-12-07') return 0; /* time counts from Week 3 */
+        var cur = firstRealHour(k); if (cur === null) return 0;
+        var baseKey = fmtKey(addDays(parseKey(k), -7));
+        var base = firstRealHour(baseKey); if (base === null) return 0;
+        var v = Math.round((base - cur) * 4);
+        var bw = weekAvgHour(baseKey), cw = weekAvgHour(k);
+        if (bw !== null && cw !== null) v += Math.max(-3, Math.min(3, Math.round(bw - cw)));
+        return Math.max(-30, Math.min(30, v));
+      }
+      var out = {};
+      var day = parseKey(POINTS_START), endD = parseKey(todayKey), missRun = 0;
+      while (day <= endD){
+        var k = fmtKey(day);
+        var rs = byDate[k];
+        if (rs && rs.length){
+          missRun = 0;
+          if (now >= ptsSettleTime(k)){
+            var items = 0;
+            rs.slice(0, 2).forEach(function(r){ items = Math.max(items, countSubj(r)); });
+            var delta = items * 3 + ptsRamp(streakOf[k] || 1) + timeScore(k);
+            var line36 = ptsLine36(k);
+            SUBJ_KEYS.forEach(function(s){
+              var present = false, presentEarly = false, presentLate = false, off = false, seedMakeup = false;
+              rs.forEach(function(r){
+                var has = nonEmpty(r[s]);
+                var seed = (r.created_at === SEED_TS);
+                var ts = new Date(r.created_at).getTime();
+                if (has){
+                  present = true;
+                  /* seed rows carry the import timestamp, not a real
+                     submission time: their contents count as on-time,
+                     except makeup-flagged subjects, which are late
+                     completions by definition */
+                  if (seed){
+                    presentEarly = true;
+                    if ((r.makeup_subjects || []).indexOf(s) >= 0) seedMakeup = true;
+                  } else if (ts <= line36) presentEarly = true;
+                  else presentLate = true;
+                }
+                if ((r.offset_subjects || []).indexOf(s) >= 0) off = true;
+              });
+              if (off){
+                delta -= 6;
+                if (present) delta += 3;
+              } else if (!present){
+                if (now > line36) delta -= 8;
+              } else if (seedMakeup || !presentEarly){
+                delta -= 6; /* −8 at the line, +2 when completed after it */
+              }
+            });
+            out[k] = delta;
+          }
+        } else {
+          missRun++;
+          if (k < todayKey && now >= ptsSettleTime(k)) out[k] = ptsMiss(missRun);
+        }
+        day = addDays(day, 1);
+      }
+      /* encouragement, per completed week, credited to its Sunday */
+      var wk = parseKey(POINTS_START);
+      while (true){
+        var sun = addDays(wk, 6), sunKey = fmtKey(sun);
+        if (now < ptsSettleTime(sunKey)) break;
+        var bonusPts = 0, daysWith = 0, full6 = 0, noteDays = 0, guideDays = 0;
+        for (var i = 0; i < 7; i++){
+          var dk = fmtKey(addDays(wk, i)), drs = byDate[dk];
+          if (!drs) continue;
+          daysWith++;
+          var unionC = 0;
+          SUBJ_KEYS.forEach(function(s){
+            if (drs.some(function(r){ return nonEmpty(r[s]); })) unionC++;
+          });
+          if (unionC >= 6) full6++;
+          if (drs.some(function(r){ return nonEmpty(r.note) || (r.images && r.images.length); })) noteDays++;
+          if (drs.some(function(r){ return nonEmpty(r.guide); })) guideDays++;
+        }
+        if (daysWith === 7) bonusPts++;
+        var thisAvg = weekAvgHour(sunKey), lastAvg = weekAvgHour(fmtKey(addDays(wk, -1)));
+        if (thisAvg !== null && lastAvg !== null && thisAvg < lastAvg) bonusPts++;
+        if (full6 >= 3) bonusPts++;
+        if (noteDays >= 2) bonusPts++;
+        if (guideDays >= 2) bonusPts++;
+        if (bonusPts) out[sunKey] = (out[sunKey] || 0) + bonusPts;
+        wk = addDays(wk, 7);
+      }
+      Object.keys(DAY_POINTS).forEach(function(k2){ delete DAY_POINTS[k2]; });
+      var total = 0;
+      Object.keys(out).forEach(function(k2){ DAY_POINTS[k2] = out[k2]; total += out[k2]; });
+      var pv = document.getElementById('pointsVal');
+      if (pv) pv.textContent = String(total);
+    }
+
     function applyDbRows(rows){
       var dbByDate = {};
       (rows || []).forEach(function(r){
@@ -1973,6 +2212,7 @@
       /* an empty result is indistinguishable from a permissions hiccup:
          keep the written board rather than zeroing it out */
       if (!Object.keys(dbByDate).length) return;
+      computePoints(rows);
       dbCountMap = {};
       Object.keys(dbByDate).forEach(function(k){ dbCountMap[k] = countSubj(dbByDate[k]); });
       authWeeks = {};
@@ -2050,6 +2290,8 @@
  <div class="ci-sheet" id="ci-sheet">
   <div class="ci-head">
     <span class="ci-title">打卡</span>
+    <button type="button" class="ci-back ci-hidden" id="ci-back">‹ 返回</button>
+    <button type="button" class="ci-key-btn" id="ci-key-btn">修改口令</button>
     <button type="button" class="ci-close" id="ci-close" aria-label="关闭">✕</button>
   </div>
   <div class="ci-scroll" id="ci-scroll">
@@ -2095,7 +2337,20 @@
           </div>
           <div class="ci-msg" id="ci-form-msg"></div>
         </div>
+      </section>
 
+      <section id="ci-view-list" class="ci-hidden">
+        <div class="ci-row" style="margin-bottom:12px">
+          <button type="button" class="ci-btn secondary" id="ci-refresh-btn" style="padding:9px 16px;font-size:14px">刷新</button>
+        </div>
+        <div id="ci-records"></div>
+      </section>
+
+      <section id="ci-view-detail" class="ci-hidden">
+        <div id="ci-detail-box"></div>
+      </section>
+
+      <section id="ci-view-key" class="ci-hidden">
         <div class="ci-card">
           <h2>修改口令</h2>
           <div class="ci-field">
@@ -2109,13 +2364,6 @@
           <button type="button" class="ci-btn secondary" id="ci-k-save">保存新口令</button>
           <div class="ci-msg" id="ci-key-msg"></div>
         </div>
-      </section>
-
-      <section id="ci-view-list" class="ci-hidden">
-        <div class="ci-row" style="margin-bottom:12px">
-          <button type="button" class="ci-btn secondary" id="ci-refresh-btn" style="padding:9px 16px;font-size:14px">刷新</button>
-        </div>
-        <div id="ci-records"></div>
       </section>
     </div>
   </div>
@@ -2202,6 +2450,7 @@ function openCheckin(){
   $("ci-scroll").scrollTop = 0;
   if (sessionStorage.getItem("tem4log_ok") === "1") { showMain(); }
   else { $("ci-gate").classList.remove("ci-hidden"); $("ci-main").classList.add("ci-hidden"); }
+  requestAnimationFrame(ciMaskUpdate);
 }
 function closeCheckin(){
   $("ci-overlay").hidden = true;
@@ -2236,16 +2485,40 @@ function tryGate(){
 $("ci-gate-btn").addEventListener("click", tryGate);
 $("ci-gate-input").addEventListener("keydown", function(e){ if (e.key === "Enter") tryGate(); });
 
-/* ---------- tabs ---------- */
+/* ---------- tabs / views ---------- */
+var ciView = "form";
+var ciReturnTo = "form";
 function showView(which){
+  ciView = which;
   $("ci-tab-form").classList.toggle("on", which === "form");
   $("ci-tab-list").classList.toggle("on", which === "list");
   $("ci-view-form").classList.toggle("ci-hidden", which !== "form");
   $("ci-view-list").classList.toggle("ci-hidden", which !== "list");
+  $("ci-view-detail").classList.toggle("ci-hidden", which !== "detail");
+  $("ci-view-key").classList.toggle("ci-hidden", which !== "key");
+  $("ci-back").classList.toggle("ci-hidden", which !== "detail" && which !== "key");
+  var tabs = document.querySelector("#ci-main .ci-tabs");
+  if (tabs) tabs.classList.toggle("ci-hidden", which === "detail" || which === "key");
   if (which === "list") loadRecords();
+  requestAnimationFrame(ciMaskUpdate);
 }
 $("ci-tab-form").addEventListener("click", function(){ showView("form"); });
 $("ci-tab-list").addEventListener("click", function(){ showView("list"); });
+$("ci-back").addEventListener("click", function(){
+  showView(ciView === "key" ? ciReturnTo : "list");
+});
+$("ci-key-btn").addEventListener("click", function(){
+  if (ciView !== "key") ciReturnTo = (ciView === "detail") ? "list" : ciView;
+  showView("key");
+});
+
+/* fade masks only while the sheet content is actually scrolled */
+function ciMaskUpdate(){
+  var sc = $("ci-scroll"); if (!sc) return;
+  sc.classList.toggle("has-top", sc.scrollTop > 4);
+  sc.classList.toggle("has-bot", sc.scrollTop < sc.scrollHeight - sc.clientHeight - 4);
+}
+$("ci-scroll").addEventListener("scroll", ciMaskUpdate, { passive: true });
 
 /* ---------- subject fields + marks ---------- */
 (function buildSubjectFields(){
@@ -2474,10 +2747,33 @@ function loadRecords(){
     recordsCache = rows || [];
     if (!recordsCache.length){ box.innerHTML = '<div class="ci-empty">还没有记录，从「填写」页交第一条吧</div>'; return; }
     box.innerHTML = "";
-    recordsCache.forEach(function(r){ box.appendChild(renderRecord(r)); });
+    recordsCache.forEach(function(r){ box.appendChild(renderSummary(r)); });
+    requestAnimationFrame(ciMaskUpdate);
   }).catch(function(){
     box.innerHTML = '<div class="ci-empty">加载失败，检查网络后再打开这一页</div>';
   });
+}
+function renderSummary(r){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "ci-rec-sum";
+  var main = document.createElement("span"); main.className = "ci-rec-sum-main";
+  var d = document.createElement("span"); d.className = "ci-rec-sum-date"; d.textContent = fmtDate(r.date);
+  var sub = document.createElement("span"); sub.className = "ci-rec-sum-sub";
+  var parts = [];
+  SUBJECTS.forEach(function(s){ if (r[s[0]]) parts.push(s[1] + " " + r[s[0]]); });
+  sub.textContent = parts.length ? parts.join(" · ") : "（无科目内容）";
+  main.appendChild(d); main.appendChild(document.createElement("br")); main.appendChild(sub);
+  var chev = document.createElement("span"); chev.className = "ci-rec-sum-chev"; chev.textContent = "›";
+  b.appendChild(main); b.appendChild(chev);
+  b.addEventListener("click", function(){ openDetail(r); });
+  return b;
+}
+function openDetail(r){
+  var box = $("ci-detail-box");
+  box.innerHTML = "";
+  box.appendChild(renderRecord(r));
+  showView("detail");
+  $("ci-scroll").scrollTo({ top: 0 });
 }
 function renderRecord(r){
   var div = document.createElement("div");
@@ -2498,6 +2794,10 @@ function renderRecord(r){
     if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
       var sn = document.createElement("div"); sn.className = "ci-note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
       dd.appendChild(sn);
+    }
+    if ((r.pending_subjects || []).indexOf(s[0]) >= 0 && r.note){
+      var nn = document.createElement("span"); nn.className = "ci-note-small"; nn.textContent = r.note;
+      dd.appendChild(nn);
     }
     dl.appendChild(dt); dl.appendChild(dd);
   });
@@ -2530,7 +2830,7 @@ function renderRecord(r){
       api("checkins?id=eq." + r.id, { method: "DELETE" }).then(function(){
         showToast("已删除");
         boardReload();
-        loadRecords();
+        if (ciView === "detail") showView("list"); else loadRecords();
       }).catch(function(){ showToast("删除失败，再试一次"); });
     } else {
       db.setAttribute("data-arm", "1");
