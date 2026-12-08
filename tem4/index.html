@@ -580,6 +580,8 @@
   .ci-rec-sum-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
   .ci-rec-sum-chev{color:var(--faint);font-size:20px;flex-shrink:0}
   .ci-note-small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .ci-split{display:flex;gap:8px}
+  .ci-split input{flex:1;min-width:0}
   .ci-tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--btn-bg);padding:2.5px 9px;border-radius:999px}
   .ci-tag.inline{margin:0 0 0 7px;vertical-align:middle}
   .ci-close{appearance:none;border:none;width:34px;height:34px;border-radius:50%;background:var(--btn-bg);color:var(--text);font-size:15px;cursor:pointer;line-height:1;font-family:inherit;flex-shrink:0}
@@ -1659,6 +1661,11 @@
       if (e.pending) s += '*';
       return s;
     }
+    function entryText(meta, e){
+      var t = markNum(e);
+      if ((meta.key === 'listening' || meta.key === 'cloze') && e.tag) return e.tag + '.' + t;
+      return t;
+    }
     function parseKey(s){ var p = String(s).split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
     function fmtKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
     function fmtDot(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
@@ -1697,14 +1704,13 @@
         var valEl = li.querySelector('.d-val'); if (!valEl) return;
         var chip = li.querySelector('.d-chip');
         if (nonEmpty(s.rec[k])) {
-          var vh = escHtml(String(s.rec[k]).trim());
+          var vh = escHtml(fmtVal(k, String(s.rec[k]).trim()));
           if (hasMark(s.rec, 'makeup_subjects', k, s.dateStr)) vh = vh.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
           if (hasMark(s.rec, 'pending_subjects', k, s.dateStr)) {
             vh = vh.replace(/\d+(?:\.\d+)?/g, '$&*');
             if (nonEmpty(s.rec.note)) vh += '<span class="d-note">' + escHtml(String(s.rec.note).trim()) + '</span>';
           }
           if (offsetsOf(s.rec).indexOf(k) >= 0) vh += '<span class="m-flag">抵</span>';
-          var tg = tagOf(k, s.rec[k]); if (tg) vh += '<span class="d-tag">' + escHtml(tg) + '</span>';
           valEl.innerHTML = vh; valEl.classList.remove('dash');
           if (chip) chip.classList.remove('off');
         } else {
@@ -1758,6 +1764,46 @@
       }
       return '';
     }
+    function normWord(w){
+      var known = { test: 'Test', modeltest: 'ModelTest', passage: 'Passage' };
+      return known[String(w).toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1));
+    }
+    function wordOf(key, val){ var t = tagOf(key, val); return t ? t.slice(1) : ''; }
+    /* split a stored value into its tag word and its main part */
+    function splitVal(key, val){
+      var v = (val === null || val === undefined) ? '' : String(val).trim();
+      if (!v) return { tag: '', main: '' };
+      if (key === 'listening' || key === 'cloze'){
+        var m = v.match(/^([A-Za-z]+)[\s.]*(.*)$/);
+        if (m) return { tag: normWord(m[1]), main: m[2].trim() };
+        return { tag: '', main: v };
+      }
+      if (key === 'grammar'){
+        var g = v.match(/^(\d+)[\s.]*(.*)$/);
+        if (g) return { tag: g[2].trim(), main: g[1] };
+        return { tag: '', main: v };
+      }
+      return { tag: '', main: v };
+    }
+    /* canonical display form: Test.31 / ModelTest.1 / 2005.语法专项批订 /
+       120.121 — multi-number values join with dots, never line breaks */
+    function fmtVal(key, val){
+      var v = (val === null || val === undefined) ? '' : String(val).trim();
+      if (!v) return '';
+      if (key === 'listening' || key === 'cloze'){
+        var s = splitVal(key, v);
+        var nums = /^[\d\s、,，.]+$/.test(s.main) ? s.main.split(/[\s、,，.]+/).filter(Boolean).join('.') : s.main;
+        if (s.tag) return nums ? s.tag + '.' + nums : s.tag;
+        return nums || v;
+      }
+      if (key === 'grammar'){
+        var s2 = splitVal(key, v);
+        return s2.tag ? s2.main + '.' + s2.tag : s2.main;
+      }
+      if (key === 'guide') return v;
+      if (/^[\d\s、,，.]+$/.test(v)) return v.split(/[\s、,，.]+/).filter(Boolean).join('.');
+      return v;
+    }
 
     /* --- week computation from database records --- */
     function computeWeek(n, dbByDate){
@@ -1789,7 +1835,7 @@
             nums = nums.concat(ex);
             var mk = hasMark(day.rec, 'makeup_subjects', meta.key, day.key);
             var pd = hasMark(day.rec, 'pending_subjects', meta.key, day.key);
-            ex.forEach(function(n){ entries.push({ n: n, date: day.key, makeup: mk, pending: pd }); });
+            ex.forEach(function(n){ entries.push({ n: n, date: day.key, makeup: mk, pending: pd, tag: wordOf(meta.key, v) }); });
             if (!ex.length) texts.push(String(v).trim());
             if (offsetsOf(day.rec).indexOf(meta.key) >= 0) offDates.push(day.key);
             if (mk) mkDates.push(day.key);
@@ -1803,9 +1849,7 @@
       return { start: s, days: days, daysWith: daysWith, totalItems: totalItems, cumulative: cum, subjects: subjects };
     }
     function cellHTML(text){
-      var e = escHtml(text);
-      if (/^[\d\s、,，·.]+$/.test(text)) return e.replace(/[、,，]/g, '<br>');
-      return e;
+      return escHtml(text);
     }
     function offsetFootLines(W){
       var zhLines = [], enLines = [];
@@ -1857,7 +1901,7 @@
           var cell = cells[si * 7 + di]; if (!cell) return;
           var v = day.rec ? day.rec[meta.key] : null;
           if (nonEmpty(v)) {
-            var html = cellHTML(String(v).trim());
+            var html = cellHTML(fmtVal(meta.key, String(v).trim()));
             if (hasMark(day.rec, 'makeup_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '<u>$&</u>');
             if (hasMark(day.rec, 'pending_subjects', meta.key, day.key)) html = html.replace(/\d+(?:\.\d+)?/g, '$&*');
             if (day.rec && offsetsOf(day.rec).indexOf(meta.key) >= 0) html += '<span class="m-flag">抵</span>';
@@ -1889,11 +1933,11 @@
     function detailHTML(meta, sd, W){
       var line;
       if (sd.nums.length) {
-        var joined = sd.entries.map(function(e){ return markNum(e); }).join(' · ');
+        var joined = sd.entries.map(function(e){ return entryText(meta, e); }).join(' · ');
         if (meta.prefix === 'READING') {
           line = '<span data-zh="阅读" data-en="Reading">' + (lang === 'en' ? 'Reading' : '阅读') + '</span> ' + joined;
         } else {
-          line = (meta.prefix || '') + joined;
+          line = ((meta.key === 'listening' || meta.key === 'cloze') ? '' : (meta.prefix || '')) + joined;
         }
       } else if (sd.texts.length) {
         line = escHtml(sd.texts.join(' · '));
@@ -1901,7 +1945,7 @@
         line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
       }
       if (sd.hasOffset) line += '<span class="m-flag">抵</span>';
-      if (sd.tag) line += '<span class="tag-chip">' + escHtml(sd.tag) + '</span>';
+      if (meta.key === 'grammar' && sd.tag) line += '.' + escHtml(sd.tag.slice(1));
       var zhS, enS;
       if (sd.days > 0 && sd.count > 0) {
         zhS = '本周 ' + sd.days + ' 天打卡，共 ' + sd.count + ' ' + meta.unitZh + '。';
@@ -1944,18 +1988,18 @@
     function detailLineHTML(meta, sd){
       var line;
       if (sd.nums.length) {
-        var joined = sd.entries.map(function(e){ return markNum(e); }).join(' · ');
+        var joined = sd.entries.map(function(e){ return entryText(meta, e); }).join(' · ');
         if (meta.prefix === 'READING') {
           line = '<span data-zh="阅读" data-en="Reading">' + (lang === 'en' ? 'Reading' : '阅读') + '</span> ' + joined;
         } else {
-          line = (meta.prefix || '') + joined;
+          line = ((meta.key === 'listening' || meta.key === 'cloze') ? '' : (meta.prefix || '')) + joined;
         }
       } else if (sd.texts.length) {
         line = escHtml(sd.texts.join(' · '));
       } else {
         line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
       }
-      if (sd.tag) line += '<span class="tag-chip">' + escHtml(sd.tag) + '</span>';
+      if (meta.key === 'grammar' && sd.tag) line += '.' + escHtml(sd.tag.slice(1));
       return line;
     }
     function fillSubjects(sec, W, weekNum){
@@ -2443,6 +2487,9 @@ var SUBJECTS = [
   ["cloze", "完型"], ["reading", "阅读"], ["guide", "指南"]
 ];
 var PLACEHOLDERS = { dictation: "如 86、87", listening: "如 Test 37", grammar: "如 2005 语法专项批订", cloze: "如 14", reading: "如 14", guide: "没有可留空" };
+var SPLIT_KEYS = { listening: 1, cloze: 1, grammar: 1 };
+var TAG_PLACEHOLDERS = { listening: "#Test", cloze: "#Passage", grammar: "#语法专项批订" };
+var NUM_PLACEHOLDERS = { listening: "编号，如 37", cloze: "编号，如 14", grammar: "年份，如 2005" };
 var MARKS = [ ["offset", "抵", "替代过：先做了别的顶替这一项"], ["makeup", "补", "后面补回来的"], ["pending", "注", "待批注"] ];
 var editingId = null;
 var formImages = [];
@@ -2587,43 +2634,90 @@ $("ci-scroll").addEventListener("scroll", ciMaskUpdate, { passive: true });
     });
     frow.appendChild(lab); frow.appendChild(btns);
     var inp = document.createElement("input");
-    inp.type = "text"; inp.id = "ci-f-" + key; inp.placeholder = PLACEHOLDERS[key] || "";
-    inp.addEventListener("input", function(){ refreshTag(key); });
-    var tag = document.createElement("span");
-    tag.className = "ci-tag ci-hidden"; tag.id = "ci-tag-" + key;
+    inp.type = "text"; inp.id = "ci-f-" + key;
+    var holder;
+    if (SPLIT_KEYS[key]) {
+      var split = document.createElement("div"); split.className = "ci-split";
+      var tinp = document.createElement("input");
+      tinp.type = "text"; tinp.id = "ci-ftag-" + key; tinp.placeholder = TAG_PLACEHOLDERS[key] || "";
+      inp.placeholder = NUM_PLACEHOLDERS[key] || "";
+      if (key === "grammar") { split.appendChild(inp); split.appendChild(tinp); }
+      else { split.appendChild(tinp); split.appendChild(inp); }
+      holder = split;
+    } else {
+      inp.placeholder = PLACEHOLDERS[key] || "";
+      holder = inp;
+    }
     var sub = document.createElement("div");
     sub.className = "ci-sub-row ci-hidden"; sub.id = "ci-subrow-" + key;
     var sinp = document.createElement("input");
     sinp.type = "text"; sinp.id = "ci-f-sub-" + key; sinp.placeholder = "替代内容：当初拿什么顶替的";
     sub.appendChild(sinp);
-    field.appendChild(frow); field.appendChild(inp); field.appendChild(tag); field.appendChild(sub);
+    field.appendChild(frow); field.appendChild(holder); field.appendChild(sub);
     grid.appendChild(field);
   });
 })();
-/* check-in tags, derived from the value itself (same rules as the board) */
-function ciTagOf(key, val){
-  if (val === null || val === undefined) return "";
-  var v = String(val).trim();
-  if (!v) return "";
+/* split values: tag word + main part, joined with a dot (Test.31) */
+function ciNormWord(w){
+  var known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
+  return known[String(w).toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1));
+}
+function ciSplitVal(key, val){
+  var v = (val === null || val === undefined) ? "" : String(val).trim();
+  if (!v) return { tag: "", main: "" };
   if (key === "listening" || key === "cloze"){
-    var m = v.match(/^[A-Za-z]+/);
-    if (!m) return "";
-    var w = m[0], known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
-    return "#" + (known[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)));
+    var m = v.match(/^([A-Za-z]+)[\s.]*(.*)$/);
+    if (m) return { tag: ciNormWord(m[1]), main: m[2].trim() };
+    return { tag: "", main: v };
   }
   if (key === "grammar"){
-    var g = v.replace(/^[\d\s、,，.·]+/, "").trim();
-    return g ? "#" + g : "";
+    var g = v.match(/^(\d+)[\s.]*(.*)$/);
+    if (g) return { tag: g[2].trim(), main: g[1] };
+    return { tag: "", main: v };
   }
-  return "";
+  return { tag: "", main: v };
 }
-function refreshTag(key){
-  var chip = $("ci-tag-" + key); if (!chip) return;
-  var t = ciTagOf(key, $("ci-f-" + key).value);
-  chip.textContent = t;
-  chip.classList.toggle("ci-hidden", !t);
+function ciFmtVal(key, val){
+  var v = (val === null || val === undefined) ? "" : String(val).trim();
+  if (!v) return "";
+  if (key === "listening" || key === "cloze"){
+    var s = ciSplitVal(key, v);
+    var nums = /^[\d\s、,，.]+$/.test(s.main) ? s.main.split(/[\s、,，.]+/).filter(Boolean).join(".") : s.main;
+    if (s.tag) return nums ? s.tag + "." + nums : s.tag;
+    return nums || v;
+  }
+  if (key === "grammar"){
+    var s2 = ciSplitVal(key, v);
+    return s2.tag ? s2.main + "." + s2.tag : s2.main;
+  }
+  if (key === "guide") return v;
+  if (/^[\d\s、,，.]+$/.test(v)) return v.split(/[\s、,，.]+/).filter(Boolean).join(".");
+  return v;
 }
-function refreshTags(){ SUBJECTS.forEach(function(s){ refreshTag(s[0]); }); }
+function ciCombineVal(key){
+  if (!SPLIT_KEYS[key]) return $("ci-f-" + key).value.trim();
+  var tag = $("ci-ftag-" + key).value.trim().replace(/^#+/, "");
+  if ((key === "listening" || key === "cloze") && tag) tag = ciNormWord(tag);
+  var main = $("ci-f-" + key).value.trim();
+  if (key === "grammar") return (main && tag) ? main + "." + tag : (main || tag);
+  return (tag && main) ? tag + "." + main : (tag || main);
+}
+function ciSetSplit(key, val){
+  if (!SPLIT_KEYS[key]) { $("ci-f-" + key).value = val || ""; return; }
+  var s = ciSplitVal(key, val);
+  $("ci-f-" + key).value = s.main || "";
+  $("ci-ftag-" + key).value = s.tag ? "#" + s.tag : "";
+}
+function prefillTags(){
+  if (!recordsCache || !recordsCache.length) return;
+  Object.keys(SPLIT_KEYS).forEach(function(key){
+    if ($("ci-ftag-" + key).value.trim()) return;
+    for (var i = 0; i < recordsCache.length; i++){
+      var t = ciSplitVal(key, recordsCache[i][key]).tag;
+      if (t) { $("ci-ftag-" + key).value = "#" + t; break; }
+    }
+  });
+}
 function setMarks(rec){
   formMarks = { offset: {}, makeup: {}, pending: {} };
   if (rec){
@@ -2752,12 +2846,12 @@ function resetForm(){
   $("ci-save-btn").textContent = "提交";
   $("ci-cancel-edit").classList.add("ci-hidden");
   setFormDate(todayStr());
-  SUBJECTS.forEach(function(s){ $("ci-f-" + s[0]).value = ""; });
+  SUBJECTS.forEach(function(s){ ciSetSplit(s[0], ""); });
+  prefillTags();
   $("ci-f-note").value = "";
   $("ci-form-msg").textContent = "";
   $("ci-form-msg").className = "ci-msg";
   setMarks(null);
-  refreshTags();
   renderThumbs();
 }
 function collectForm(){
@@ -2774,7 +2868,7 @@ function collectForm(){
     substitutes: substitutes
   };
   SUBJECTS.forEach(function(s){
-    var v = $("ci-f-" + s[0]).value.trim();
+    var v = ciCombineVal(s[0]);
     data[s[0]] = v || null;
   });
   return data;
@@ -2828,7 +2922,7 @@ function renderSummary(r){
   var d = document.createElement("span"); d.className = "ci-rec-sum-date"; d.textContent = fmtDate(r.date);
   var sub = document.createElement("span"); sub.className = "ci-rec-sum-sub";
   var parts = [];
-  SUBJECTS.forEach(function(s){ if (r[s[0]]) parts.push(s[1] + " " + r[s[0]]); });
+  SUBJECTS.forEach(function(s){ if (r[s[0]]) parts.push(s[1] + " " + ciFmtVal(s[0], r[s[0]])); });
   sub.textContent = parts.length ? parts.join(" · ") : "（无科目内容）";
   main.appendChild(d); main.appendChild(document.createElement("br")); main.appendChild(sub);
   var chev = document.createElement("span"); chev.className = "ci-rec-sum-chev"; chev.textContent = "›";
@@ -2855,12 +2949,10 @@ function renderRecord(r){
   var dl = document.createElement("dl");
   SUBJECTS.forEach(function(s){
     var dt = document.createElement("dt"); dt.textContent = s[1];
-    var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
+    var dd = document.createElement("dd"); dd.textContent = r[s[0]] ? ciFmtVal(s[0], r[s[0]]) : "—";
     [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
       if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "ci-off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
     });
-    var tg = ciTagOf(s[0], r[s[0]]);
-    if (tg){ var tc = document.createElement("span"); tc.className = "ci-tag inline"; tc.textContent = tg; dd.appendChild(tc); }
     if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
       var sn = document.createElement("div"); sn.className = "ci-note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
       dd.appendChild(sn);
@@ -2919,11 +3011,10 @@ function startEdit(r){
   $("ci-save-btn").textContent = "保存修改";
   $("ci-cancel-edit").classList.remove("ci-hidden");
   setFormDate(r.date);
-  SUBJECTS.forEach(function(s){ $("ci-f-" + s[0]).value = r[s[0]] || ""; });
+  SUBJECTS.forEach(function(s){ ciSetSplit(s[0], r[s[0]] || ""); });
   setMarks(r);
   $("ci-f-note").value = r.note || "";
   $("ci-form-msg").textContent = "";
-  refreshTags();
   renderThumbs();
   showView("form");
   $("ci-scroll").scrollTo({ top: 0, behavior: "smooth" });
