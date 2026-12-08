@@ -697,7 +697,7 @@
   .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   /* ----- day switcher (Daily view) ----- */
-  .day-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 12px;width:100vw;margin-left:calc(50% - 50vw)}
+  .day-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px;width:100vw;margin-left:calc(50% - 50vw)}
   /* ----- month cells jump to Daily ----- */
   .cal-cell.clickable{cursor:pointer;transition:transform .1s ease}
   .cal-cell.clickable:active{transform:scale(.96)}
@@ -1873,8 +1873,12 @@
     var sheet = ptsOverlay.querySelector('.pts-sheet');
     if (sheet && topbarEl) {
       var r = topbarEl.getBoundingClientRect();
-      sheet.style.top = Math.max(r.bottom - 8, 8) + 'px';
       sheet.style.right = Math.max(window.innerWidth - r.right, 8) + 'px';
+      var top = null, navs = document.querySelectorAll('.week-nav');
+      for (var i = 0; i < navs.length; i++) { var nr = navs[i].getBoundingClientRect(); if (nr.height > 0) { top = nr.top; break; } }
+      if (top === null) top = window.innerWidth <= 720 ? 98 : 110;
+      sheet.style.top = Math.max(top, 8) + 'px';
+      sheet.style.maxHeight = Math.max(window.innerHeight - top - 16, 200) + 'px';
     }
     ptsOverlay.hidden = false;
     requestAnimationFrame(function(){ ptsOverlay.classList.add('open'); });
@@ -2052,7 +2056,7 @@
       var badge = document.getElementById('todayDateLabel');
       if (badge) badge.textContent = MON_DOT[d.getMonth()] + d.getDate();
       var navLbl = document.getElementById('dayNavLabel');
-      if (navLbl) navLbl.textContent = isEn() ? (MON_DOT[d.getMonth()] + d.getDate()) : ((d.getMonth() + 1) + '月' + d.getDate() + '日');
+      if (navLbl) navLbl.textContent = MON_DOT[d.getMonth()] + d.getDate();
       var dpBtn = document.getElementById('dayPrev'), dnBtn = document.getElementById('dayNext');
       if (dpBtn) dpBtn.disabled = (dateStr <= '2026-11-23');
       if (dnBtn) dnBtn.disabled = (dateStr >= fmtKey(new Date()));
