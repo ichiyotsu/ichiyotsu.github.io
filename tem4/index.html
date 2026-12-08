@@ -346,10 +346,10 @@
 
   /* ---------- view switching (Daily / Week / Month) ---------- */
   /* tokipage centre segment: cream track in BOTH themes, black selected pill */
-  :root{--seg-track:#f5efe6;--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
-  :root[data-theme="dark"]{--seg-track:#f5efe6;--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
+  :root{--seg-track:rgba(255,255,255,.55);--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
+  :root[data-theme="dark"]{--seg-track:rgba(255,255,255,.55);--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
   [data-view][hidden]{display:none !important}
-  .view-switch{position:relative;display:inline-flex;align-items:center;background:var(--seg-track);border-radius:999px;padding:5px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+  .view-switch{position:relative;display:inline-flex;align-items:center;background:var(--seg-track);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
   .view-switch-thumb{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--seg-sel-bg);opacity:0;pointer-events:none}
   .view-switch.has-thumb .view-switch-thumb{opacity:1;transition:transform .3s cubic-bezier(.32,.72,.24,1),width .3s cubic-bezier(.32,.72,.24,1),height .3s cubic-bezier(.32,.72,.24,1)}
   .view-switch button{position:relative;z-index:1;appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--seg-text);font-family:inherit;font-size:17px;font-weight:650;padding:11px 27px;border-radius:999px;cursor:pointer;line-height:1;white-space:nowrap;transition:background-color .2s ease,color .25s ease,transform .12s ease}
@@ -493,9 +493,9 @@
   .section.month-view{margin-top:10px}
 
   /* ---------- week / month navigator capsule ---------- */
-  .week-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px;width:100vw;margin-left:calc(50% - 50vw)}
+  .week-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px;width:100vw;margin-left:calc(50% - 50vw);transform:translateZ(0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   .month-nav-wrap{display:flex;justify-content:center;margin-bottom:14px}
-  .week-nav{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+  .week-nav{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateZ(0)}
   .wnav-btn{appearance:none;-webkit-appearance:none;width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background-color .2s ease,opacity .2s ease,transform .12s ease}
   .wnav-btn:hover:not(:disabled){background:var(--btn-bg-hover)}
   .wnav-btn:active:not(:disabled){transform:scale(.94)}
@@ -672,25 +672,23 @@
   .cal-cell.cal-w2{--theme-num:var(--w2-num)}
   .cal-cell.cal-w3{--theme-num:var(--w3-num)}
   /* month cell background follows the day's points: >10 green,
-     0-10 blue, -10-0 yellow, below -10 orange */
+     0-10 blue, any negative orange */
   .cal-cell.pt-g{--rate:#248a3d}
   .cal-cell.pt-b{--rate:#0066cc}
-  .cal-cell.pt-y{--rate:#a87f00}
   .cal-cell.pt-o{--rate:#b25f00}
   :root[data-theme="dark"] .cal-cell.pt-g{--rate:#30d158}
   :root[data-theme="dark"] .cal-cell.pt-b{--rate:#0a84ff}
-  :root[data-theme="dark"] .cal-cell.pt-y{--rate:#ffd60a}
   :root[data-theme="dark"] .cal-cell.pt-o{--rate:#ff9f0a}
   .cal-cell[class*="pt-"]{background:color-mix(in srgb,var(--rate) 9%,var(--bg))}
   :root[data-theme="dark"] .cal-cell[class*="pt-"]{background:color-mix(in srgb,var(--rate) 15%,var(--bg))}
   .cal-cell[class*="pt-"] .cal-count{color:var(--rate)}
-  /* month dots: green = done, yellow = substitute not yet made up,
+  /* month dots: green = done, orange = substitute not yet made up,
      blue = substitute since made up, plain = not done (unchanged) */
   .cal-dots i.sd-ok{background:#248a3d}
-  .cal-dots i.sd-sub{background:#e6b800}
+  .cal-dots i.sd-sub{background:#e06c00}
   .cal-dots i.sd-done{background:#0066cc}
   :root[data-theme="dark"] .cal-dots i.sd-ok{background:#30d158}
-  :root[data-theme="dark"] .cal-dots i.sd-sub{background:#ffd60a}
+  :root[data-theme="dark"] .cal-dots i.sd-sub{background:#ff9f0a}
   :root[data-theme="dark"] .cal-dots i.sd-done{background:#0a84ff}
   .cal-note{color:var(--faint);font-size:13px;text-align:center;margin:14px 0 0;line-height:1.6}
 
@@ -705,7 +703,7 @@
   .bottombar{pointer-events:auto;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));border-radius:0;background:var(--bb-bg);background-color:var(--bb-bg);color:var(--bb-text);border:1px solid transparent;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 -6px 24px rgba(0,0,0,.12);font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   .bb-pill{background:var(--bb-pill-bg);color:var(--bb-pill-text);text-shadow:none;font-weight:700;padding:3px 12px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35}
   /* ----- day switcher (Daily view) ----- */
-  .day-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px;width:100vw;margin-left:calc(50% - 50vw)}
+  .day-nav-wrap{position:sticky;top:110px;z-index:40;display:flex;justify-content:center;margin:2px 0 6px;width:100vw;margin-left:calc(50% - 50vw);transform:translateZ(0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
   /* ----- month cells jump to Daily ----- */
   .cal-cell.clickable{cursor:pointer;transition:transform .1s ease}
   .cal-cell.clickable:active{transform:scale(.96)}
@@ -1621,7 +1619,7 @@
       if (wn < 1) wn = 1;
       var cls = 'cal-cell cal-w' + wn;
       var cellPts = DAY_POINTS[key];
-      if (cellPts !== undefined) cls += cellPts > 10 ? ' pt-g' : cellPts >= 0 ? ' pt-b' : cellPts >= -10 ? ' pt-y' : ' pt-o';
+      if (cellPts !== undefined) cls += cellPts > 10 ? ' pt-g' : cellPts >= 0 ? ' pt-b' : ' pt-o';
       if (n) { cls += ' has-data'; daysWith++; items += n; }
       if (dt.getTime() === todayD.getTime()) cls += ' is-today';
       var jumpable = (key >= '2026-11-23' && dt.getTime() <= todayD.getTime());
