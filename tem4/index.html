@@ -516,12 +516,16 @@
   .ci-open-btn{display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:61;padding:11px 30px;border:1px solid transparent;border-radius:999px;background:var(--bb-bg);color:var(--bb-text);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22)}
   :root[data-view="daily"] .ci-open-btn{display:block}
   .ci-open-btn:active{transform:translateX(-50%) scale(.96)}
-  #ci-overlay{position:fixed;inset:0;background:var(--bg);z-index:120;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #ci-overlay{position:fixed;left:0;right:0;top:100px;bottom:64px;background:rgba(8,8,12,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:120;display:flex;justify-content:center;padding:0 12px}
   #ci-overlay[hidden]{display:none}
-  .ci-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--bg)}
-  .ci-back{appearance:none;border:none;background:var(--btn-bg);color:var(--text);font-family:inherit;font-size:15px;font-weight:600;padding:9px 16px 9px 12px;border-radius:999px;cursor:pointer}
+  @media (max-width:430px){ #ci-overlay{top:94px} }
+  .ci-sheet{background:var(--bg);width:100%;max-width:620px;height:100%;display:flex;flex-direction:column;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;animation:ci-up .3s cubic-bezier(.2,.9,.25,1)}
+  @keyframes ci-up{ from{ transform:translateY(36px); opacity:.5; } to{ transform:none; opacity:1; } }
+  .ci-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;background:var(--bg);flex-shrink:0}
+  .ci-close{appearance:none;border:none;width:34px;height:34px;border-radius:50%;background:var(--btn-bg);color:var(--text);font-size:15px;cursor:pointer;line-height:1;font-family:inherit;flex-shrink:0}
+  .ci-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
   .ci-title{font-size:20px;font-weight:800;letter-spacing:-.01em}
-  .ci-inner{max-width:560px;margin:0 auto;padding:4px 16px 56px}
+  .ci-inner{padding:2px 16px 40px}
   .ci-card{background:var(--card);border:1px solid var(--hairline);border-radius:20px;padding:20px;margin-bottom:16px}
   .ci-card h2{font-size:17px;font-weight:700;margin-bottom:14px}
   .ci-field{margin-bottom:14px}
@@ -2043,10 +2047,12 @@
 </script>
 <!-- ===== In-board check-in page (secondary page; data layer shared with /tem4/log) ===== -->
 <div id="ci-overlay" hidden>
+ <div class="ci-sheet" id="ci-sheet">
   <div class="ci-head">
-    <button type="button" class="ci-back" id="ci-back">‹ 返回</button>
     <span class="ci-title">打卡</span>
+    <button type="button" class="ci-close" id="ci-close" aria-label="关闭">✕</button>
   </div>
+  <div class="ci-scroll" id="ci-scroll">
   <div class="ci-inner">
     <div id="ci-gate" class="ci-card ci-hidden">
       <h2>输入口令</h2>
@@ -2113,6 +2119,8 @@
       </section>
     </div>
   </div>
+  </div>
+ </div>
 </div>
 
 <div id="ci-dp-overlay" class="ci-dp-overlay" hidden>
@@ -2191,7 +2199,7 @@ function boardReload(){ if (window.__tem4Reload) window.__tem4Reload(); }
 function openCheckin(){
   $("ci-overlay").hidden = false;
   document.body.style.overflow = "hidden";
-  $("ci-overlay").scrollTop = 0;
+  $("ci-scroll").scrollTop = 0;
   if (sessionStorage.getItem("tem4log_ok") === "1") { showMain(); }
   else { $("ci-gate").classList.remove("ci-hidden"); $("ci-main").classList.add("ci-hidden"); }
 }
@@ -2201,7 +2209,7 @@ function closeCheckin(){
   boardReload();
 }
 $("ci-open-btn").addEventListener("click", openCheckin);
-$("ci-back").addEventListener("click", closeCheckin);
+$("ci-close").addEventListener("click", closeCheckin);
 function showMain(){
   $("ci-gate").classList.add("ci-hidden");
   $("ci-main").classList.remove("ci-hidden");
@@ -2547,7 +2555,7 @@ function startEdit(r){
   $("ci-form-msg").textContent = "";
   renderThumbs();
   showView("form");
-  $("ci-overlay").scrollTo({ top: 0, behavior: "smooth" });
+  $("ci-scroll").scrollTo({ top: 0, behavior: "smooth" });
 }
 $("ci-refresh-btn").addEventListener("click", loadRecords);
 
