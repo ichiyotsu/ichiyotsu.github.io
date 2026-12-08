@@ -509,6 +509,9 @@
   .cal-cell.has-data .cal-d{color:var(--text)}
   .cal-cell.is-today{border-color:var(--accent)}
   .cal-count{display:block;font-size:17px;font-weight:700;color:var(--theme-num,var(--accent));margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.15}
+  .cal-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .cal-line .cal-count{display:inline}
+  .cal-bonus{font-size:13.5px;font-weight:700;color:var(--rate,var(--theme-num,var(--accent)));font-variant-numeric:tabular-nums}
   .cal-dots{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}
   .cal-dots i{width:6px;height:6px;border-radius:50%;background:var(--bar-track);flex-shrink:0}
   .cal-dots i.on{background:var(--theme-num,var(--accent))}
@@ -1287,6 +1290,12 @@
   };
   /* per-subject dots for database dates: date -> [6 x bool] */
   var DAY_SUBJ = {};
+  /* bonus marks per date: how many subjects that day carry a 补
+     (backfilled) or 抵 (substitute/offset) mark — shown as +x on the
+     month cell's count line. Written history: 11-25 grammar was
+     backfilled (+1); 12-01 cloze + reading were substitutes (+2).
+     Database dates get theirs computed from the records. */
+  var DAY_BONUS = { '2026-11-25': 1, '2026-12-01': 2 };
   var MONTH_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var rawMonthIdx = (nowD.getFullYear() - 2026) * 12 + (nowD.getMonth() - 10);
   var monthIdx = rawMonthIdx < 0 ? 0 : rawMonthIdx;
@@ -1324,7 +1333,10 @@
       if (n) {
         var dots = '';
         for (i = 0; i < 6; i++) dots += '<i class="' + ((subjBools ? subjBools[i] : i < n) ? 'on' : '') + '"></i>';
-        cells += '<span class="cal-count">' + n + '/6</span><span class="cal-dots">' + dots + '</span>';
+        var bonus = DAY_BONUS[key] || 0;
+        cells += '<span class="cal-line"><span class="cal-count">' + n + '/6</span>'
+          + (bonus ? '<span class="cal-bonus">+' + bonus + '</span>' : '')
+          + '</span><span class="cal-dots">' + dots + '</span>';
       }
       cells += '</div>';
     }
@@ -1886,12 +1898,18 @@
       dates.forEach(function(k){
         DAY_DATA[k] = dbCountMap[k];
         DAY_SUBJ[k] = SUBJ_KEYS.map(function(sk){ return nonEmpty(dbByDate[k][sk]); });
+        var rec = dbByDate[k];
+        var bonusKeys = {};
+        marksOf(rec, 'makeup_subjects').forEach(function(sk){ if (nonEmpty(rec[sk])) bonusKeys[sk] = 1; });
+        offsetsOf(rec).forEach(function(sk){ if (nonEmpty(rec[sk])) bonusKeys[sk] = 1; });
+        var bc = Object.keys(bonusKeys).length;
+        if (bc) DAY_BONUS[k] = bc; else delete DAY_BONUS[k];
       });
       Object.keys(authWeeks).forEach(function(w){
         var ws = addDays(startDate, (parseInt(w, 10) - 1) * 7);
         for (var i = 0; i < 7; i++) {
           var key = fmtKey(addDays(ws, i));
-          if (!dbByDate[key]) { delete DAY_DATA[key]; delete DAY_SUBJ[key]; }
+          if (!dbByDate[key]) { delete DAY_DATA[key]; delete DAY_SUBJ[key]; delete DAY_BONUS[key]; }
         }
       });
       renderMonths();
