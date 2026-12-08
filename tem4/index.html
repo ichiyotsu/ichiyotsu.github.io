@@ -349,7 +349,7 @@
   :root{--seg-track:rgba(255,255,255,.55);--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
   :root[data-theme="dark"]{--seg-track:rgba(255,255,255,.55);--seg-text:#2a251d;--seg-sel-bg:#141210;--seg-sel-text:#ffffff}
   [data-view][hidden]{display:none !important}
-  .view-switch{position:relative;display:inline-flex;align-items:center;background:var(--seg-track);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+  .view-switch{position:relative;display:inline-flex;align-items:center;background:var(--seg-track);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:none;border-radius:999px;padding:5px;gap:4px;box-shadow:0 2px 12px rgba(0,0,0,.16)}
   .view-switch-thumb{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--seg-sel-bg);opacity:0;pointer-events:none}
   .view-switch.has-thumb .view-switch-thumb{opacity:1;transition:transform .3s cubic-bezier(.32,.72,.24,1),width .3s cubic-bezier(.32,.72,.24,1),height .3s cubic-bezier(.32,.72,.24,1)}
   .view-switch button{position:relative;z-index:1;appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--seg-text);font-family:inherit;font-size:17px;font-weight:650;padding:11px 27px;border-radius:999px;cursor:pointer;line-height:1;white-space:nowrap;transition:background-color .2s ease,color .25s ease,transform .12s ease}
@@ -774,6 +774,7 @@
   .m-cell.nowrap{white-space:nowrap;max-width:none;font-size:14px}
   @media (max-width:720px){
     .topbar .tb-menu-btn{display:inline-flex}
+    .topbar .topbar-actions{display:none}
     .tb-row-label{display:inline;font-family:Inter,'Toki Han',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
     .tb-pop{position:fixed;z-index:90;padding:8px;border-radius:24px;background:var(--topbar-bg);border:1px solid var(--topbar-border);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 16px 38px rgba(0,0,0,.20);width:max-content;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity .16s ease,transform .16s ease}
     .tb-pop.open{opacity:1;transform:none}
