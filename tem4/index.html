@@ -166,7 +166,8 @@
     backdrop-filter:blur(18px) saturate(1.6);
     box-shadow:0 8px 28px rgba(0,0,0,.08);
   }
-  .topbar-brand{display:flex;align-items:center;gap:8px;min-width:0;justify-self:start;flex-shrink:1;overflow:hidden}
+  .topbar-brand{display:flex;align-items:center;gap:8px;min-width:0;justify-self:start;flex-shrink:1;overflow:hidden;grid-column:1}
+  .topbar-right{grid-column:3}
   .topbar-title{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
   .topbar-week{
     font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--text);
@@ -528,13 +529,20 @@
   .d-logo{width:30px;height:30px;flex-shrink:0;fill:var(--p-num,var(--theme-num,#fff))}
   .d-week{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
   .d-date{font-size:24px;font-weight:700;color:var(--p-num,var(--theme-num,#fff));letter-spacing:-.01em}
-  .d-summary{margin:26px 0 0;font-size:clamp(24px,4.6vw,36px);font-weight:700;line-height:1.5;letter-spacing:-.01em;color:#fff;max-width:22em}
-  .d-summary b{color:var(--p-num,var(--theme-num,#fff));font-weight:800;font-variant-numeric:tabular-nums}
-  .d-summary b.streak{color:var(--p-bright,var(--theme-bright,#fff))}
+  .d-summary{margin:26px 0 0;font-size:clamp(24px,4.6vw,36px);font-weight:700;line-height:1.45;letter-spacing:-.01em;color:#fff}
+  .d-summary b{font-weight:800;font-variant-numeric:tabular-nums}
+  /* the colour goes to the whole sentence, phrase by phrase:
+     done = week label blue, to-go = muted, streak = bright mint */
+  .d-summary .ph1{color:var(--p-label,var(--theme-label,#7cc4ff))}
+  .d-summary .ph1 b{color:#fff}
+  .d-summary .ph2{color:rgba(255,255,255,.55)}
+  .d-summary .ph2 b{color:#fff}
+  .d-summary .ph3{color:#8ff5c8}
+  .d-summary .ph3 b{color:#8ff5c8}
   .d-done-label{margin:34px 0 14px;font-size:19px;font-weight:700;color:#fff}
   .d-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
-  .d-list li{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;min-width:0}
-  .d-chip{flex-shrink:0;background:var(--p-badge-bg,var(--badge-bg,#2f7fd0));color:var(--p-badge-text,var(--badge-text,#fff));font-size:16.5px;font-weight:700;padding:5px 13px;border-radius:9px;line-height:1.35;margin-top:1px}
+  .d-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+  .d-chip{flex-shrink:0;background:var(--p-badge-bg,var(--badge-bg,#2f7fd0));color:var(--p-badge-text,var(--badge-text,#fff));font-size:16.5px;font-weight:700;padding:5px 13px;border-radius:9px;line-height:1.35}
   .d-chip.off{background:rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
   .d-val{font-size:20px;font-weight:600;color:var(--p-val,#fff);line-height:1.45;overflow-wrap:anywhere;min-width:0}
   .d-val u{text-decoration-thickness:1.5px;text-underline-offset:3px}
@@ -542,6 +550,8 @@
   .d-val.dash{color:rgba(255,255,255,.55);font-weight:500}
   .d-note{display:block;font-size:13px;font-weight:400;color:rgba(255,255,255,.72);margin-top:2px;line-height:1.5}
   .d-cheer{margin:36px 0 4px;font-size:17px;font-weight:600;line-height:1.6;color:var(--p-bright,var(--theme-bright,#fff))}
+  .d-tag{display:inline-block;margin-left:8px;padding:2.5px 9px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:12.5px;font-weight:600;vertical-align:middle;white-space:nowrap}
+  .tag-chip{display:inline-block;margin-left:7px;padding:2px 8.5px;border-radius:999px;background:rgba(128,128,140,.16);color:var(--muted);font-size:11.5px;font-weight:600;vertical-align:middle;white-space:nowrap}
   @media (max-width:720px){
     .d-week{font-size:29px}
     .d-date{font-size:21px}
@@ -569,6 +579,8 @@
   .ci-rec-sum-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
   .ci-rec-sum-chev{color:var(--faint);font-size:20px;flex-shrink:0}
   .ci-note-small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .ci-tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--btn-bg);padding:2.5px 9px;border-radius:999px}
+  .ci-tag.inline{margin:0 0 0 7px;vertical-align:middle}
   .ci-close{appearance:none;border:none;width:34px;height:34px;border-radius:50%;background:var(--btn-bg);color:var(--text);font-size:15px;cursor:pointer;line-height:1;font-family:inherit;flex-shrink:0}
   .ci-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
   .ci-scroll.has-top{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26px,#000 100%)}
@@ -909,7 +921,7 @@
         <span class="d-date" id="todayDateLabel">Dec.6</span>
         <h2 id="today-h" class="visually-hidden" data-zh="今日打卡" data-en="Today's Check-in">今日打卡</h2>
       </div>
-      <p class="d-summary" id="dailySummary">今日打卡 <b>5</b> 项，未完成打卡项 <b>1</b> 项，已连续打卡 <b class="streak">14</b> 天。</p>
+      <p class="d-summary" id="dailySummary"><span class="ph1">今日打卡 <b>5</b> 项</span>，<span class="ph2">未完成打卡项 <b>1</b> 项</span>，<span class="ph3">已连续打卡 <b>14</b> 天</span>。</p>
       <div class="d-done-label" data-zh="已完成打卡内容" data-en="Completed check-ins">已完成打卡内容</div>
       <ul class="d-list" id="dailyList">
         <li><span class="d-chip" data-zh="听写" data-en="Dictation">听写</span><span class="d-val">86、87</span></li>
@@ -1674,8 +1686,8 @@
       var en = isEn(), s = DAILY_STATE;
       var sum = document.getElementById('dailySummary');
       if (sum) sum.innerHTML = en
-        ? ('<b>' + s.done + '</b> done today, <b>' + s.undone + '</b> to go, on a <b class="streak">' + s.streak + '</b>-day streak.')
-        : ('今日打卡 <b>' + s.done + '</b> 项，未完成打卡项 <b>' + s.undone + '</b> 项，已连续打卡 <b class="streak">' + s.streak + '</b> 天。');
+        ? ('<span class="ph1"><b>' + s.done + '</b> done today</span>, <span class="ph2"><b>' + s.undone + '</b> to go</span>, <span class="ph3">on a <b>' + s.streak + '</b>-day streak</span>.')
+        : ('<span class="ph1">今日打卡 <b>' + s.done + '</b> 项</span>，<span class="ph2">未完成打卡项 <b>' + s.undone + '</b> 项</span>，<span class="ph3">已连续打卡 <b>' + s.streak + '</b> 天</span>。');
       var items = todayEl.querySelectorAll('#dailyList li');
       SUBJ_KEYS.forEach(function(k, i){
         var li = items[i]; if (!li) return;
@@ -1689,6 +1701,7 @@
             if (nonEmpty(s.rec.note)) vh += '<span class="d-note">' + escHtml(String(s.rec.note).trim()) + '</span>';
           }
           if (offsetsOf(s.rec).indexOf(k) >= 0) vh += '<span class="m-flag">抵</span>';
+          var tg = tagOf(k, s.rec[k]); if (tg) vh += '<span class="d-tag">' + escHtml(tg) + '</span>';
           valEl.innerHTML = vh; valEl.classList.remove('dash');
           if (chip) chip.classList.remove('off');
         } else {
@@ -1722,6 +1735,27 @@
       renderDailyText();
     }
 
+    /* --- check-in tags, derived from the value itself ---
+       listening / cloze: the leading series word (#Test, #ModelTest,
+       #Passage); grammar: the trailing descriptor (#语法专项批订);
+       dictation / reading / guide never carry a tag */
+    function tagOf(key, val){
+      if (val === null || val === undefined) return '';
+      var v = String(val).trim();
+      if (!v) return '';
+      if (key === 'listening' || key === 'cloze'){
+        var m = v.match(/^[A-Za-z]+/);
+        if (!m) return '';
+        var w = m[0], known = { test: 'Test', modeltest: 'ModelTest', passage: 'Passage' };
+        return '#' + (known[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)));
+      }
+      if (key === 'grammar'){
+        var g = v.replace(/^[\d\s、,，.·]+/, '').trim();
+        return g ? '#' + g : '';
+      }
+      return '';
+    }
+
     /* --- week computation from database records --- */
     function computeWeek(n, dbByDate){
       var s = addDays(startDate, (n - 1) * 7);
@@ -1739,12 +1773,13 @@
         if (isCheckinDay(fmtKey(cd))) cum++;
       }
       var subjects = SUBJ_META.map(function(meta){
-        var sd = 0, nums = [], texts = [], entries = [], offDates = [], mkDates = [], pendDates = [];
+        var sd = 0, nums = [], texts = [], entries = [], offDates = [], mkDates = [], pendDates = [], lastTag = '';
         days.forEach(function(day){
           if (!day.rec) return;
           var v = day.rec[meta.key];
           if (nonEmpty(v)) {
             sd++;
+            var tg2 = tagOf(meta.key, v); if (tg2) lastTag = tg2;
             /* guide values are item names, not numbers: keep them as text
                and count items by day, like the written Week 1 card */
             var ex = (meta.key === 'guide') ? [] : extractNums(v);
@@ -1760,7 +1795,7 @@
         });
         nums.sort(function(a, b){ return a - b; });
         entries.sort(function(a, b){ return a.n - b.n; });
-        return { days: sd, nums: nums, texts: texts, count: (meta.key === 'guide' ? sd : nums.length), entries: entries, hasOffset: offDates.length > 0, offsetDates: offDates, makeupDates: mkDates, pendingDates: pendDates };
+        return { days: sd, nums: nums, texts: texts, count: (meta.key === 'guide' ? sd : nums.length), entries: entries, hasOffset: offDates.length > 0, offsetDates: offDates, makeupDates: mkDates, pendingDates: pendDates, tag: lastTag };
       });
       return { start: s, days: days, daysWith: daysWith, totalItems: totalItems, cumulative: cum, subjects: subjects };
     }
@@ -1863,6 +1898,7 @@
         line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
       }
       if (sd.hasOffset) line += '<span class="m-flag">抵</span>';
+      if (sd.tag) line += '<span class="tag-chip">' + escHtml(sd.tag) + '</span>';
       var zhS, enS;
       if (sd.days > 0 && sd.count > 0) {
         zhS = '本周 ' + sd.days + ' 天打卡，共 ' + sd.count + ' ' + meta.unitZh + '。';
@@ -1916,6 +1952,7 @@
       } else {
         line = '<span data-zh="本周暂无" data-en="None yet this week">' + (lang === 'en' ? 'None yet this week' : '本周暂无') + '</span>';
       }
+      if (sd.tag) line += '<span class="tag-chip">' + escHtml(sd.tag) + '</span>';
       return line;
     }
     function fillSubjects(sec, W, weekNum){
@@ -2548,15 +2585,42 @@ $("ci-scroll").addEventListener("scroll", ciMaskUpdate, { passive: true });
     frow.appendChild(lab); frow.appendChild(btns);
     var inp = document.createElement("input");
     inp.type = "text"; inp.id = "ci-f-" + key; inp.placeholder = PLACEHOLDERS[key] || "";
+    inp.addEventListener("input", function(){ refreshTag(key); });
+    var tag = document.createElement("span");
+    tag.className = "ci-tag ci-hidden"; tag.id = "ci-tag-" + key;
     var sub = document.createElement("div");
     sub.className = "ci-sub-row ci-hidden"; sub.id = "ci-subrow-" + key;
     var sinp = document.createElement("input");
     sinp.type = "text"; sinp.id = "ci-f-sub-" + key; sinp.placeholder = "替代内容：当初拿什么顶替的";
     sub.appendChild(sinp);
-    field.appendChild(frow); field.appendChild(inp); field.appendChild(sub);
+    field.appendChild(frow); field.appendChild(inp); field.appendChild(tag); field.appendChild(sub);
     grid.appendChild(field);
   });
 })();
+/* check-in tags, derived from the value itself (same rules as the board) */
+function ciTagOf(key, val){
+  if (val === null || val === undefined) return "";
+  var v = String(val).trim();
+  if (!v) return "";
+  if (key === "listening" || key === "cloze"){
+    var m = v.match(/^[A-Za-z]+/);
+    if (!m) return "";
+    var w = m[0], known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
+    return "#" + (known[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)));
+  }
+  if (key === "grammar"){
+    var g = v.replace(/^[\d\s、,，.·]+/, "").trim();
+    return g ? "#" + g : "";
+  }
+  return "";
+}
+function refreshTag(key){
+  var chip = $("ci-tag-" + key); if (!chip) return;
+  var t = ciTagOf(key, $("ci-f-" + key).value);
+  chip.textContent = t;
+  chip.classList.toggle("ci-hidden", !t);
+}
+function refreshTags(){ SUBJECTS.forEach(function(s){ refreshTag(s[0]); }); }
 function setMarks(rec){
   formMarks = { offset: {}, makeup: {}, pending: {} };
   if (rec){
@@ -2690,6 +2754,7 @@ function resetForm(){
   $("ci-form-msg").textContent = "";
   $("ci-form-msg").className = "ci-msg";
   setMarks(null);
+  refreshTags();
   renderThumbs();
 }
 function collectForm(){
@@ -2791,6 +2856,8 @@ function renderRecord(r){
     [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
       if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "ci-off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
     });
+    var tg = ciTagOf(s[0], r[s[0]]);
+    if (tg){ var tc = document.createElement("span"); tc.className = "ci-tag inline"; tc.textContent = tg; dd.appendChild(tc); }
     if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
       var sn = document.createElement("div"); sn.className = "ci-note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
       dd.appendChild(sn);
@@ -2853,6 +2920,7 @@ function startEdit(r){
   setMarks(r);
   $("ci-f-note").value = r.note || "";
   $("ci-form-msg").textContent = "";
+  refreshTags();
   renderThumbs();
   showView("form");
   $("ci-scroll").scrollTo({ top: 0, behavior: "smooth" });
