@@ -513,8 +513,9 @@
   .cal-line .cal-count{display:inline}
   .cal-bonus{font-size:13.5px;font-weight:700;color:var(--rate,var(--theme-num,var(--accent)));font-variant-numeric:tabular-nums}
   /* ---------- in-board check-in page (ported from /tem4/log) ---------- */
-  .ci-open-btn{display:block;width:100%;margin-top:18px;padding:15px 20px;border:none;border-radius:16px;background:var(--accent);color:#fff;font-family:inherit;font-size:16.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-  .ci-open-btn:active{transform:scale(.985)}
+  .ci-open-btn{display:none;position:fixed;left:50%;bottom:68px;transform:translateX(-50%);z-index:61;padding:10px 26px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  :root[data-view="daily"] .ci-open-btn{display:block}
+  .ci-open-btn:active{transform:translateX(-50%) scale(.96)}
   #ci-overlay{position:fixed;inset:0;background:var(--bg);z-index:120;overflow-y:auto;-webkit-overflow-scrolling:touch}
   #ci-overlay[hidden]{display:none}
   .ci-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--bg)}
@@ -863,7 +864,6 @@
         <li><span class="s-name" data-zh="阅读" data-en="Reading">阅读</span><span class="s-val">14</span></li>
         <li><span class="s-name" data-zh="指南" data-en="Guide">指南</span><span class="s-val dash">—</span></li>
       </ul>
-      <button type="button" class="ci-open-btn" id="ci-open-btn">打卡</button>
     </div>
   </section>
 
@@ -1193,6 +1193,7 @@
 <div class="bottombar-wrap">
   <div class="bottombar" id="bottomBar"></div>
 </div>
+<button type="button" class="ci-open-btn" id="ci-open-btn">打卡</button>
 
 
 <script>
@@ -1522,6 +1523,7 @@
     var MON_DOT = ['Jan.','Feb.','Mar.','Apr.','May.','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
     var MON_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var dbCountMap = {};
+    var dailyFromDb = false;
     /* weeks that hold at least one database record: computed from the
        database as a whole; other weeks keep the written data */
     var authWeeks = {};
@@ -1594,6 +1596,7 @@
     /* --- daily card: show the newest database date --- */
     function updateDaily(dateStr, rec){
       if (!todayEl) return;
+      dailyFromDb = true;
       var d = parseKey(dateStr);
       var wn = weekOfDate(d);
       todayEl.setAttribute('data-today-date', dateStr);
@@ -1976,7 +1979,10 @@
          refresh it in place, and it never moves backwards */
       var bakedDaily = todayEl ? (todayEl.getAttribute('data-today-date') || '2026-12-06') : '2026-12-06';
       var newest = dates[dates.length - 1];
-      if (newest >= bakedDaily) updateDaily(newest, dbByDate[newest]);
+      /* once the daily card shows a database record it always follows
+         the newest record — including moving back when that record is
+         deleted through the in-board check-in page */
+      if (dailyFromDb || newest >= bakedDaily) updateDaily(newest, dbByDate[newest]);
       else if (dbByDate[bakedDaily]) updateDaily(bakedDaily, dbByDate[bakedDaily]);
 
       /* month view: database weeks are rebuilt from their records
