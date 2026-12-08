@@ -748,6 +748,9 @@
   .pts-scroll{overflow-y:auto;padding:0 20px 22px;-webkit-overflow-scrolling:touch}
   .pts-overlay .pts-wrap{max-width:none;padding:0}
   .pts-overlay .pts-head{padding-top:8px}
+  /* scrollbars hidden across the page; scrolling still works */
+  *{scrollbar-width:none;-ms-overflow-style:none}
+  *::-webkit-scrollbar{display:none;width:0;height:0}
   /* ----- matrix: values up to 15 chars stay on one line ----- */
   .m-cell.nowrap{white-space:nowrap;max-width:none;font-size:14px}
   @media (max-width:720px){
@@ -989,14 +992,14 @@
 <main class="app">
 
   <!-- Today 12.06 (first block, screenshot design) -->
-  <section class="section" aria-labelledby="today-h" data-view="daily" hidden>
-    <div class="day-nav-wrap">
+    <div class="day-nav-wrap" data-view="daily" hidden>
       <div class="week-nav">
         <button type="button" class="wnav-btn" id="dayPrev" aria-label="上一天 · Previous day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
         <span class="week-nav-label" id="dayNavLabel">Dec.6</span>
         <button type="button" class="wnav-btn" id="dayNext" aria-label="下一天 · Next day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
       </div>
     </div>
+  <section class="section" aria-labelledby="today-h" data-view="daily" hidden>
     <div class="today2" data-today-date="2026-12-06" data-today-week="2">
      <div class="daily2"><div class="daily2-in">
       <div class="d-head">
