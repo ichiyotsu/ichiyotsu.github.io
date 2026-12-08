@@ -515,6 +515,19 @@
   .cal-cell.cal-w1{--theme-num:var(--w1-num)}
   .cal-cell.cal-w2{--theme-num:var(--w2-num)}
   .cal-cell.cal-w3{--theme-num:var(--w3-num)}
+  /* completion-rate colours for month cells (light set) */
+  .cal-cell.rate-hi{--rate:#248a3d}
+  .cal-cell.rate-mid{--rate:#0066cc}
+  .cal-cell.rate-low{--rate:#b25f00}
+  .cal-cell.rate-min{--rate:#d70015}
+  :root[data-theme="dark"] .cal-cell.rate-hi{--rate:#30d158}
+  :root[data-theme="dark"] .cal-cell.rate-mid{--rate:#0a84ff}
+  :root[data-theme="dark"] .cal-cell.rate-low{--rate:#ff9f0a}
+  :root[data-theme="dark"] .cal-cell.rate-min{--rate:#ff453a}
+  .cal-cell.has-data[class*="rate-"]{background:color-mix(in srgb,var(--rate) 9%,var(--bg))}
+  :root[data-theme="dark"] .cal-cell.has-data[class*="rate-"]{background:color-mix(in srgb,var(--rate) 15%,var(--bg))}
+  .cal-cell[class*="rate-"] .cal-count{color:var(--rate)}
+  .cal-cell[class*="rate-"] .cal-dots i.on{background:var(--rate)}
   .cal-note{color:var(--faint);font-size:13px;text-align:center;margin:14px 0 0;line-height:1.6}
 
   /* ---------- subject fraction (replaces the badge) ---------- */
@@ -1301,7 +1314,11 @@
       var wn = Math.floor((dt - startDate) / 604800000) + 1;
       if (wn < 1) wn = 1;
       var cls = 'cal-cell cal-w' + wn;
-      if (n) { cls += ' has-data'; daysWith++; items += n; }
+      if (n) {
+        cls += ' has-data'; daysWith++; items += n;
+        var rate = n / 6;
+        cls += rate > 0.85 ? ' rate-hi' : rate >= 0.60 ? ' rate-mid' : rate >= 0.45 ? ' rate-low' : ' rate-min';
+      }
       if (dt.getTime() === todayD.getTime()) cls += ' is-today';
       cells += '<div class="' + cls + '"><span class="cal-d">' + d + '</span>';
       if (n) {
