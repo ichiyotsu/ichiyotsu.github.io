@@ -2549,6 +2549,7 @@ $("ci-close").addEventListener("click", closeCheckin);
 function showMain(){
   $("ci-gate").classList.add("ci-hidden");
   $("ci-main").classList.remove("ci-hidden");
+  loadRecords();
 }
 
 /* ---------- gate ---------- */
@@ -2709,7 +2710,7 @@ function ciSetSplit(key, val){
   $("ci-ftag-" + key).value = s.tag ? "#" + s.tag : "";
 }
 function prefillTags(){
-  if (!recordsCache || !recordsCache.length) return;
+  if (editingId || !recordsCache || !recordsCache.length) return;
   Object.keys(SPLIT_KEYS).forEach(function(key){
     if ($("ci-ftag-" + key).value.trim()) return;
     for (var i = 0; i < recordsCache.length; i++){
@@ -2910,6 +2911,7 @@ function loadRecords(){
     if (!recordsCache.length){ box.innerHTML = '<div class="ci-empty">还没有记录，从「填写」页交第一条吧</div>'; return; }
     box.innerHTML = "";
     recordsCache.forEach(function(r){ box.appendChild(renderSummary(r)); });
+    prefillTags();
     requestAnimationFrame(ciMaskUpdate);
   }).catch(function(){
     box.innerHTML = '<div class="ci-empty">加载失败，检查网络后再打开这一页</div>';
