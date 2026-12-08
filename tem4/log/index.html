@@ -79,6 +79,8 @@
   .mark-toggle{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; cursor:pointer; }
   .mark-toggle.on{ background:var(--accent); border-color:transparent; color:#fff; }
   .off-badge{ color:var(--muted); font-size:11px; margin-left:3px; vertical-align:super; }
+  .tag-chip{ display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2.5px 9px; border-radius:999px; }
+  .tag-chip.inline{ margin:0 0 0 7px; vertical-align:middle; }
   .sub-row{ margin-top:8px; }
   .sub-row input{ font-size:14px; padding:9px 12px; }
   .date-btn{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; border:1.5px solid var(--line); border-radius:16px; background:var(--surface); color:var(--text); font-size:16px; font-weight:600; cursor:pointer; font-family:inherit; }
@@ -249,15 +251,42 @@ var formMarks = { offset: {}, makeup: {}, pending: {} };
     frow.appendChild(lab); frow.appendChild(btns);
     var inp = document.createElement("input");
     inp.type = "text"; inp.id = "f-" + key; inp.placeholder = PLACEHOLDERS[key] || "";
+    inp.addEventListener("input", function(){ refreshTag(key); });
+    var tag = document.createElement("span");
+    tag.className = "tag-chip hidden"; tag.id = "tag-" + key;
     var sub = document.createElement("div");
     sub.className = "sub-row hidden"; sub.id = "subrow-" + key;
     var sinp = document.createElement("input");
     sinp.type = "text"; sinp.id = "f-sub-" + key; sinp.placeholder = "替代内容：当初拿什么顶替的";
     sub.appendChild(sinp);
-    field.appendChild(frow); field.appendChild(inp); field.appendChild(sub);
+    field.appendChild(frow); field.appendChild(inp); field.appendChild(tag); field.appendChild(sub);
     grid.appendChild(field);
   });
 })();
+/* check-in tags, derived from the value itself (same rules as the board) */
+function tagOf(key, val){
+  if (val === null || val === undefined) return "";
+  var v = String(val).trim();
+  if (!v) return "";
+  if (key === "listening" || key === "cloze"){
+    var m = v.match(/^[A-Za-z]+/);
+    if (!m) return "";
+    var w = m[0], known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
+    return "#" + (known[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)));
+  }
+  if (key === "grammar"){
+    var g = v.replace(/^[\d\s、,，.·]+/, "").trim();
+    return g ? "#" + g : "";
+  }
+  return "";
+}
+function refreshTag(key){
+  var chip = $("tag-" + key); if (!chip) return;
+  var t = tagOf(key, $("f-" + key).value);
+  chip.textContent = t;
+  chip.classList.toggle("hidden", !t);
+}
+function refreshTags(){ SUBJECTS.forEach(function(s){ refreshTag(s[0]); }); }
 function setMarks(rec){
   formMarks = { offset: {}, makeup: {}, pending: {} };
   if (rec){
@@ -419,6 +448,7 @@ function resetForm(){
   $("form-msg").textContent = "";
   $("form-msg").className = "msg";
   setMarks(null);
+  refreshTags();
   renderThumbs();
 }
 function renderThumbs(){
@@ -540,6 +570,8 @@ function renderRecord(r){
     [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
       if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
     });
+    var tg = tagOf(s[0], r[s[0]]);
+    if (tg){ var tc = document.createElement("span"); tc.className = "tag-chip inline"; tc.textContent = tg; dd.appendChild(tc); }
     if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
       var sn = document.createElement("div"); sn.className = "note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
       dd.appendChild(sn);
@@ -602,6 +634,7 @@ function startEdit(r){
   setMarks(r);
   $("f-note").value = r.note || "";
   $("form-msg").textContent = "";
+  refreshTags();
   renderThumbs();
   showView("form");
   window.scrollTo({ top: 0, behavior: "smooth" });
