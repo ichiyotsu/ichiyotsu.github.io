@@ -618,7 +618,7 @@ function renderRecord(r){
   var dl = document.createElement("dl");
   SUBJECTS.forEach(function(s){
     var dt = document.createElement("dt"); dt.textContent = s[1];
-    var dd = document.createElement("dd"); dd.textContent = r[s[0]] ? fmtVal(s[0], r[s[0]]) : "—";
+    var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
     [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
       if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
     });
