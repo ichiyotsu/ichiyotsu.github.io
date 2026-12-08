@@ -79,6 +79,8 @@
   .mark-toggle{ border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; cursor:pointer; }
   .mark-toggle.on{ background:var(--accent); border-color:transparent; color:#fff; }
   .off-badge{ color:var(--muted); font-size:11px; margin-left:3px; vertical-align:super; }
+  .split{ display:flex; gap:8px; }
+  .split input{ flex:1; min-width:0; }
   .tag-chip{ display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2.5px 9px; border-radius:999px; }
   .tag-chip.inline{ margin:0 0 0 7px; vertical-align:middle; }
   .sub-row{ margin-top:8px; }
@@ -222,6 +224,9 @@ function $(id){ return document.getElementById(id); }
 
 /* ---------- subject fields + marks （抵/补/注） ---------- */
 var PLACEHOLDERS = { dictation: "如 86、87", listening: "如 Test 37", grammar: "如 2005 语法专项批订", cloze: "如 14", reading: "如 14", guide: "没有可留空" };
+var SPLIT_KEYS = { listening: 1, cloze: 1, grammar: 1 };
+var TAG_PLACEHOLDERS = { listening: "#Test", cloze: "#Passage", grammar: "#语法专项批订" };
+var NUM_PLACEHOLDERS = { listening: "编号，如 37", cloze: "编号，如 14", grammar: "年份，如 2005" };
 var MARKS = [ ["offset", "抵", "替代过：先做了别的顶替这一项"], ["makeup", "补", "后面补回来的"], ["pending", "注", "待批注"] ];
 var formMarks = { offset: {}, makeup: {}, pending: {} };
 (function buildSubjectFields(){
@@ -250,43 +255,90 @@ var formMarks = { offset: {}, makeup: {}, pending: {} };
     });
     frow.appendChild(lab); frow.appendChild(btns);
     var inp = document.createElement("input");
-    inp.type = "text"; inp.id = "f-" + key; inp.placeholder = PLACEHOLDERS[key] || "";
-    inp.addEventListener("input", function(){ refreshTag(key); });
-    var tag = document.createElement("span");
-    tag.className = "tag-chip hidden"; tag.id = "tag-" + key;
+    inp.type = "text"; inp.id = "f-" + key;
+    var holder;
+    if (SPLIT_KEYS[key]) {
+      var split = document.createElement("div"); split.className = "split";
+      var tinp = document.createElement("input");
+      tinp.type = "text"; tinp.id = "ftag-" + key; tinp.placeholder = TAG_PLACEHOLDERS[key] || "";
+      inp.placeholder = NUM_PLACEHOLDERS[key] || "";
+      if (key === "grammar") { split.appendChild(inp); split.appendChild(tinp); }
+      else { split.appendChild(tinp); split.appendChild(inp); }
+      holder = split;
+    } else {
+      inp.placeholder = PLACEHOLDERS[key] || "";
+      holder = inp;
+    }
     var sub = document.createElement("div");
     sub.className = "sub-row hidden"; sub.id = "subrow-" + key;
     var sinp = document.createElement("input");
     sinp.type = "text"; sinp.id = "f-sub-" + key; sinp.placeholder = "替代内容：当初拿什么顶替的";
     sub.appendChild(sinp);
-    field.appendChild(frow); field.appendChild(inp); field.appendChild(tag); field.appendChild(sub);
+    field.appendChild(frow); field.appendChild(holder); field.appendChild(sub);
     grid.appendChild(field);
   });
 })();
-/* check-in tags, derived from the value itself (same rules as the board) */
-function tagOf(key, val){
-  if (val === null || val === undefined) return "";
-  var v = String(val).trim();
-  if (!v) return "";
+/* split values: tag word + main part, joined with a dot (Test.31) */
+function normWord(w){
+  var known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
+  return known[String(w).toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1));
+}
+function splitVal(key, val){
+  var v = (val === null || val === undefined) ? "" : String(val).trim();
+  if (!v) return { tag: "", main: "" };
   if (key === "listening" || key === "cloze"){
-    var m = v.match(/^[A-Za-z]+/);
-    if (!m) return "";
-    var w = m[0], known = { test: "Test", modeltest: "ModelTest", passage: "Passage" };
-    return "#" + (known[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1)));
+    var m = v.match(/^([A-Za-z]+)[\s.]*(.*)$/);
+    if (m) return { tag: normWord(m[1]), main: m[2].trim() };
+    return { tag: "", main: v };
   }
   if (key === "grammar"){
-    var g = v.replace(/^[\d\s、,，.·]+/, "").trim();
-    return g ? "#" + g : "";
+    var g = v.match(/^(\d+)[\s.]*(.*)$/);
+    if (g) return { tag: g[2].trim(), main: g[1] };
+    return { tag: "", main: v };
   }
-  return "";
+  return { tag: "", main: v };
 }
-function refreshTag(key){
-  var chip = $("tag-" + key); if (!chip) return;
-  var t = tagOf(key, $("f-" + key).value);
-  chip.textContent = t;
-  chip.classList.toggle("hidden", !t);
+function fmtVal(key, val){
+  var v = (val === null || val === undefined) ? "" : String(val).trim();
+  if (!v) return "";
+  if (key === "listening" || key === "cloze"){
+    var s = splitVal(key, v);
+    var nums = /^[\d\s、,，.]+$/.test(s.main) ? s.main.split(/[\s、,，.]+/).filter(Boolean).join(".") : s.main;
+    if (s.tag) return nums ? s.tag + "." + nums : s.tag;
+    return nums || v;
+  }
+  if (key === "grammar"){
+    var s2 = splitVal(key, v);
+    return s2.tag ? s2.main + "." + s2.tag : s2.main;
+  }
+  if (key === "guide") return v;
+  if (/^[\d\s、,，.]+$/.test(v)) return v.split(/[\s、,，.]+/).filter(Boolean).join(".");
+  return v;
 }
-function refreshTags(){ SUBJECTS.forEach(function(s){ refreshTag(s[0]); }); }
+function combineVal(key){
+  if (!SPLIT_KEYS[key]) return $("f-" + key).value.trim();
+  var tag = $("ftag-" + key).value.trim().replace(/^#+/, "");
+  if ((key === "listening" || key === "cloze") && tag) tag = normWord(tag);
+  var main = $("f-" + key).value.trim();
+  if (key === "grammar") return (main && tag) ? main + "." + tag : (main || tag);
+  return (tag && main) ? tag + "." + main : (tag || main);
+}
+function setSplit(key, val){
+  if (!SPLIT_KEYS[key]) { $("f-" + key).value = val || ""; return; }
+  var s = splitVal(key, val);
+  $("f-" + key).value = s.main || "";
+  $("ftag-" + key).value = s.tag ? "#" + s.tag : "";
+}
+function prefillTags(){
+  if (!recordsCache || !recordsCache.length) return;
+  Object.keys(SPLIT_KEYS).forEach(function(key){
+    if ($("ftag-" + key).value.trim()) return;
+    for (var i = 0; i < recordsCache.length; i++){
+      var t = splitVal(key, recordsCache[i][key]).tag;
+      if (t) { $("ftag-" + key).value = "#" + t; break; }
+    }
+  });
+}
 function setMarks(rec){
   formMarks = { offset: {}, makeup: {}, pending: {} };
   if (rec){
@@ -443,12 +495,12 @@ function resetForm(){
   $("save-btn").textContent = "提交";
   $("cancel-edit").classList.add("hidden");
   setFormDate(todayStr());
-  SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = ""; });
+  SUBJECTS.forEach(function(s){ setSplit(s[0], ""); });
+  prefillTags();
   $("f-note").value = "";
   $("form-msg").textContent = "";
   $("form-msg").className = "msg";
   setMarks(null);
-  refreshTags();
   renderThumbs();
 }
 function renderThumbs(){
@@ -513,7 +565,7 @@ function collectForm(){
     substitutes: substitutes
   };
   SUBJECTS.forEach(function(s){
-    var v = $("f-" + s[0]).value.trim();
+    var v = combineVal(s[0]);
     data[s[0]] = v || null;
   });
   return data;
@@ -566,12 +618,10 @@ function renderRecord(r){
   var dl = document.createElement("dl");
   SUBJECTS.forEach(function(s){
     var dt = document.createElement("dt"); dt.textContent = s[1];
-    var dd = document.createElement("dd"); dd.textContent = r[s[0]] || "—";
+    var dd = document.createElement("dd"); dd.textContent = r[s[0]] ? fmtVal(s[0], r[s[0]]) : "—";
     [["offset_subjects", "抵"], ["makeup_subjects", "补"], ["pending_subjects", "注"]].forEach(function(mk){
       if ((r[mk[0]] || []).indexOf(s[0]) >= 0){ var bd = document.createElement("span"); bd.className = "off-badge"; bd.textContent = mk[1]; dd.appendChild(bd); }
     });
-    var tg = tagOf(s[0], r[s[0]]);
-    if (tg){ var tc = document.createElement("span"); tc.className = "tag-chip inline"; tc.textContent = tg; dd.appendChild(tc); }
     if ((r.offset_subjects || []).indexOf(s[0]) >= 0 && r.substitutes && r.substitutes[s[0]]){
       var sn = document.createElement("div"); sn.className = "note-line"; sn.style.marginTop = "2px"; sn.textContent = "替代：" + r.substitutes[s[0]];
       dd.appendChild(sn);
@@ -630,11 +680,10 @@ function startEdit(r){
   $("save-btn").textContent = "保存修改";
   $("cancel-edit").classList.remove("hidden");
   setFormDate(r.date);
-  SUBJECTS.forEach(function(s){ $("f-" + s[0]).value = r[s[0]] || ""; });
+  SUBJECTS.forEach(function(s){ setSplit(s[0], r[s[0]] || ""); });
   setMarks(r);
   $("f-note").value = r.note || "";
   $("form-msg").textContent = "";
-  refreshTags();
   renderThumbs();
   showView("form");
   window.scrollTo({ top: 0, behavior: "smooth" });
