@@ -177,8 +177,8 @@
   /* the view switcher is centred on the bar's own axis, independent of
      the brand / actions widths on either side */
   .topbar-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;min-width:0}
-  .points-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 7px;color:var(--text);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .points-chip svg{width:19px;height:19px;fill:#e8a13a;flex-shrink:0}
+  .points-chip{display:inline-flex;align-items:center;gap:6px;padding:11px 13px;color:var(--text);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--btn-bg);border-radius:13px;line-height:1.35}
+  .points-chip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex-shrink:0}
   @media (max-width:430px){ .points-chip .points-val{display:none} }
   .topbar-count{color:var(--text);font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
   .topbar-count b{font-size:inherit;font-weight:600;letter-spacing:-.01em;color:inherit}
@@ -696,6 +696,7 @@
     .week-nav-wrap{top:98px}
     .view-switch{padding:4px;gap:3px}
     .view-switch button{padding:9px 19px;font-size:15.5px}
+    .points-chip{padding:9px 11px;font-size:15.5px}
     html[lang="en"] .view-switch button{padding:9px 13px;font-size:14.5px}
     :root[data-view="week"][data-overview-week="1"] .overview-sec,
     :root[data-view="week"][data-overview-week="2"] .overview-sec,
@@ -826,6 +827,7 @@
     .topbar-week{font-size:13px}
     .topbar-count{font-size:12px;letter-spacing:-.02em}
     .view-switch button{padding:8px 15px;font-size:15px}
+    .points-chip{padding:8px 10px;font-size:15px}
     html[lang="en"] .view-switch button{padding:8px 9px;font-size:13.5px}
     .today2{padding:4px 0 0}
     .today2-head h2{font-size:22px}
@@ -922,7 +924,7 @@
         <span class="d-date" id="todayDateLabel">Dec.6</span>
         <h2 id="today-h" class="visually-hidden" data-zh="今日打卡" data-en="Today's Check-in">今日打卡</h2>
       </div>
-      <p class="d-summary" id="dailySummary"><span class="ph1">今日打卡 <b>5</b> 项</span>，<span class="ph2">未完成打卡项 <b>1</b> 项</span>，<span class="ph3">已连续打卡 <b>14</b> 天</span>。</p>
+      <p class="d-summary" id="dailySummary"><span class="ph1">今日打卡 <b>5</b> 项</span>，<span class="ph2">未完成打卡 <b>1</b> 项</span>，<span class="ph3">已连续打卡 <b>14</b> 天</span>。</p>
       <div class="d-done-label" data-zh="已完成打卡内容" data-en="Completed check-ins">已完成打卡内容</div>
       <ul class="d-list" id="dailyList">
         <li><span class="d-chip" data-zh="听写" data-en="Dictation">听写</span><span class="d-val">86、87</span></li>
@@ -1688,7 +1690,7 @@
       var sum = document.getElementById('dailySummary');
       if (sum) sum.innerHTML = en
         ? ('<span class="ph1"><b>' + s.done + '</b> done today</span>, <span class="ph2"><b>' + s.undone + '</b> to go</span>, <span class="ph3">on a <b>' + s.streak + '</b>-day streak</span>.')
-        : ('<span class="ph1">今日打卡 <b>' + s.done + '</b> 项</span>，<span class="ph2">未完成打卡项 <b>' + s.undone + '</b> 项</span>，<span class="ph3">已连续打卡 <b>' + s.streak + '</b> 天</span>。');
+        : ('<span class="ph1">今日打卡 <b>' + s.done + '</b> 项</span>，<span class="ph2">未完成打卡 <b>' + s.undone + '</b> 项</span>，<span class="ph3">已连续打卡 <b>' + s.streak + '</b> 天</span>。');
       var items = todayEl.querySelectorAll('#dailyList li');
       SUBJ_KEYS.forEach(function(k, i){
         var li = items[i]; if (!li) return;
