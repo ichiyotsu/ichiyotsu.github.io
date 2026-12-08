@@ -736,6 +736,17 @@
   :root[data-theme="dark"] .pts-delta.neg{color:#ff453a}
   .pts-cum{font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
   .pts-empty{color:var(--muted);font-size:15px;padding:6px 0}
+  .pts-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .pts-card-head .pts-h{margin:0}
+  .pts-range{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bg);flex-shrink:0}
+  .pts-range button{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;line-height:1.3}
+  .pts-range button.on{background:var(--text);color:var(--bg)}
+  #ptsChart{position:relative}
+  .pts-svg{touch-action:none;cursor:crosshair}
+  .pts-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+  .pts-focus{fill:#0066cc;stroke:#fff;stroke-width:1.6}
+  :root[data-theme="dark"] .pts-focus{fill:#0a84ff}
+  .pts-tip{position:absolute;z-index:5;pointer-events:none;background:var(--text);color:var(--bg);font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
   /* ----- points popup shell (same band + sheet language as check-in) ----- */
   .pts-overlay{position:fixed;inset:0;z-index:88;background:transparent}
   .pts-overlay[hidden]{display:none}
@@ -1358,28 +1369,18 @@
       </div>
       <div class="pts-scroll" id="ptsScroll">
     <div class="pts-wrap">
-      <div class="pts-head">
-        <div class="pts-total-label" data-zh="当前积分" data-en="Current points">当前积分</div>
-        <div class="pts-total" id="ptsTotal">—</div>
-      </div>
       <div class="pts-card">
-        <h3 class="pts-h" data-zh="积分走势" data-en="Points trend">积分走势</h3>
+        <div class="pts-card-head">
+          <h3 class="pts-h" data-zh="积分走势" data-en="Points trend">积分走势</h3>
+          <div class="pts-range" id="ptsRange" role="group" aria-label="范围 · Range">
+            <button type="button" data-range="7" data-zh="7天" data-en="7D">7天</button>
+            <button type="button" data-range="14" data-zh="14天" data-en="14D">14天</button>
+            <button type="button" data-range="30" data-zh="一月" data-en="1M">一月</button>
+          </div>
+        </div>
         <div id="ptsChart"></div>
       </div>
-      <div class="pts-card">
-        <h3 class="pts-h" data-zh="每日明细" data-en="Daily detail">每日明细</h3>
-        <div id="ptsDaily"></div>
-      </div>
-      <div class="pts-card">
-        <h3 class="pts-h" data-zh="每周明细" data-en="Weekly detail">每周明细</h3>
-        <div id="ptsWeekly"></div>
-      </div>
-      <div class="pts-card">
-        <h3 class="pts-h" data-zh="每月明细" data-en="Monthly detail">每月明细</h3>
-        <div id="ptsMonthly"></div>
-      </div>
     </div>
-    <p class="cal-note" data-zh="格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。" data-en="The fraction is how many of the 6 subjects were done that day; the dots below stand for the six subjects, lit ones are done.">格子中的分数是当日完成的科目数（共 6 科），下方圆点对应六个科目，亮点为已完成。</p>
   
       </div>
     </div>
@@ -1682,108 +1683,96 @@
     return parts.join(' · ');
   }
   function ptsDeltaCls(v){ return v > 0 ? 'pos' : (v < 0 ? 'neg' : 'zero'); }
+  var PTS_RANGE = 30;
   function renderPointsPage(){
-    var totalEl = document.getElementById('ptsTotal');
-    if (!totalEl) return;
     var chartEl = document.getElementById('ptsChart');
-    var dailyEl = document.getElementById('ptsDaily');
-    var weeklyEl = document.getElementById('ptsWeekly');
-    var monthlyEl = document.getElementById('ptsMonthly');
+    if (!chartEl) return;
+    var rangeEl = document.getElementById('ptsRange');
+    if (rangeEl) rangeEl.querySelectorAll('[data-range]').forEach(function(b){
+      var on = (+b.getAttribute('data-range')) === PTS_RANGE;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     var keys = Object.keys(DAY_POINTS).sort();
     if (!keys.length) {
-      totalEl.textContent = '—';
-      if (chartEl) chartEl.innerHTML = '<p class="pts-empty">' + (lang === 'en' ? 'No points data yet' : '暂无积分数据') + '</p>';
-      if (dailyEl) dailyEl.innerHTML = '';
-      if (weeklyEl) weeklyEl.innerHTML = '';
-      if (monthlyEl) monthlyEl.innerHTML = '';
+      chartEl.innerHTML = '<p class="pts-empty">' + (lang === 'en' ? 'No points data yet' : '暂无积分数据') + '</p>';
       return;
     }
-    var cum = [], run = 0;
-    keys.forEach(function(k){ run += DAY_POINTS[k]; cum.push(run); });
-    totalEl.textContent = String(run);
+    var cumAll = [], run = 0;
+    keys.forEach(function(k){ run += DAY_POINTS[k]; cumAll.push(run); });
+    /* window: the last PTS_RANGE calendar days, ending at the newest record */
+    var cut = fmtKey(addDays(ptsKeyDate(keys[keys.length - 1]), -(PTS_RANGE - 1)));
+    var wkeys = [], cum = [];
+    keys.forEach(function(k, i){ if (k >= cut) { wkeys.push(k); cum.push(cumAll[i]); } });
+    if (!wkeys.length) { wkeys = [keys[keys.length - 1]]; cum = [run]; }
     /* smooth cumulative line chart (catmull-rom -> bezier), pure SVG */
-    if (chartEl) {
-      var W = 720, H = 232, PL = 8, PR = 8, PT = 18, PB = 26, iw = W - PL - PR, ih = H - PT - PB;
-      var minV = Math.min(0, Math.min.apply(null, cum)), maxV = Math.max.apply(null, cum);
-      if (maxV <= minV) maxV = minV + 1;
-      var X = function(i){ return keys.length === 1 ? PL + iw / 2 : PL + iw * i / (keys.length - 1); };
-      var Y = function(v){ return PT + ih - (v - minV) / (maxV - minV) * ih; };
-      var P = cum.map(function(v, i){ return [X(i), Y(v)]; });
-      var dAttr = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
-      for (var i2 = 0; i2 < P.length - 1; i2++) {
-        var p0 = P[Math.max(0, i2 - 1)], p1 = P[i2], p2 = P[i2 + 1], p3 = P[Math.min(P.length - 1, i2 + 2)];
-        dAttr += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)
-               + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)
-               + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
-      }
-      var area = dAttr + 'L' + P[P.length - 1][0].toFixed(1) + ',' + (PT + ih) + 'L' + P[0][0].toFixed(1) + ',' + (PT + ih) + 'Z';
-      var dots = '';
-      P.forEach(function(p, i3){ dots += '<circle class="pts-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i3 === P.length - 1 ? 4 : 2.4) + '"/>'; });
-      var zero = (minV < 0) ? '<line class="pts-zero" x1="' + PL + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(0).toFixed(1) + '"/>' : '';
-      var last = P[P.length - 1];
-      chartEl.innerHTML = '<svg class="pts-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="points trend">'
-        + '<defs><linearGradient id="ptsGrad" x1="0" y1="0" x2="0" y2="1">'
-        + '<stop class="pts-stop-a" offset="0"/><stop class="pts-stop-b" offset="1"/></linearGradient></defs>'
-        + '<path class="pts-area" d="' + area + '"/>' + zero
-        + '<path class="pts-line" d="' + dAttr + '"/>' + dots
-        + '<text class="pts-end-val" x="' + Math.min(last[0], W - 34) + '" y="' + Math.max(last[1] - 10, 12) + '">' + run + '</text>'
-        + '<text class="pts-axis" x="' + PL + '" y="' + (H - 6) + '">' + ptsDateLabel(keys[0]) + '</text>'
-        + '<text class="pts-axis" text-anchor="end" x="' + (W - PR) + '" y="' + (H - 6) + '">' + ptsDateLabel(keys[keys.length - 1]) + '</text>'
-        + '</svg>';
+    var W = 720, H = 232, PL = 8, PR = 8, PT = 18, PB = 26, iw = W - PL - PR, ih = H - PT - PB;
+    var minV = Math.min(0, Math.min.apply(null, cum)), maxV = Math.max.apply(null, cum);
+    if (maxV <= minV) maxV = minV + 1;
+    var X = function(i){ return wkeys.length === 1 ? PL + iw / 2 : PL + iw * i / (wkeys.length - 1); };
+    var Y = function(v){ return PT + ih - (v - minV) / (maxV - minV) * ih; };
+    var P = cum.map(function(v, i){ return [X(i), Y(v)]; });
+    var dAttr = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
+    for (var i2 = 0; i2 < P.length - 1; i2++) {
+      var p0 = P[Math.max(0, i2 - 1)], p1 = P[i2], p2 = P[i2 + 1], p3 = P[Math.min(P.length - 1, i2 + 2)];
+      dAttr += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)
+             + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)
+             + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
     }
-    /* daily detail, newest first */
-    if (dailyEl) {
-      var rows = '';
-      for (var i = keys.length - 1; i >= 0; i--) {
-        var k = keys[i], dd = ptsKeyDate(k), v = DAY_POINTS[k], br = ptsBreakText(k);
-        rows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">' + ptsDateLabel(k)
-          + ' <span class="pts-wd">' + WEEKDAYS[lang][(dd.getDay() + 6) % 7] + '</span></div>'
-          + (br ? '<div class="pts-break">' + br + '</div>' : '')
-          + '</div><div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(v) + '">' + fmtPts(v) + '</div>'
-          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + cum[i] + '</div></div></div>';
-      }
-      dailyEl.innerHTML = rows;
-    }
-    /* weekly aggregates */
-    if (weeklyEl) {
-      var wkMap = {}, wkOrder = [];
-      keys.forEach(function(k, i){
-        var wn = Math.floor((ptsKeyDate(k) - startDate) / 604800000) + 1; if (wn < 1) wn = 1;
-        if (!wkMap[wn]) { wkMap[wn] = { sum: 0, first: k, last: k, cumEnd: 0 }; wkOrder.push(wn); }
-        wkMap[wn].sum += DAY_POINTS[k]; wkMap[wn].last = k; wkMap[wn].cumEnd = cum[i];
-      });
-      var wrows = '';
-      wkOrder.slice().reverse().forEach(function(wn){
-        var w = wkMap[wn];
-        wrows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">Week ' + wn + '</div>'
-          + '<div class="pts-break">' + ptsDateLabel(w.first) + ' – ' + ptsDateLabel(w.last) + '</div></div>'
-          + '<div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(w.sum) + '">' + fmtPts(w.sum) + '</div>'
-          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + w.cumEnd + '</div></div></div>';
-      });
-      weeklyEl.innerHTML = wrows;
-    }
-    /* monthly aggregates */
-    if (monthlyEl) {
-      var moMap = {}, moOrder = [];
-      keys.forEach(function(k, i){
-        var mk = k.slice(0, 7);
-        if (!moMap[mk]) { moMap[mk] = { sum: 0, cumEnd: 0 }; moOrder.push(mk); }
-        moMap[mk].sum += DAY_POINTS[k]; moMap[mk].cumEnd = cum[i];
-      });
-      var mrows = '';
-      moOrder.slice().reverse().forEach(function(mk){
-        var p = mk.split('-');
-        var lbl = (lang === 'en') ? (MONTH_EN[(+p[1]) - 1] + ' ' + p[0]) : (p[0] + ' 年 ' + (+p[1]) + ' 月');
-        var m = moMap[mk];
-        mrows += '<div class="pts-row"><div class="pts-row-l"><div class="pts-date">' + lbl + '</div></div>'
-          + '<div class="pts-row-r"><div class="pts-delta ' + ptsDeltaCls(m.sum) + '">' + fmtPts(m.sum) + '</div>'
-          + '<div class="pts-cum">' + (lang === 'en' ? 'Total ' : '累计 ') + m.cumEnd + '</div></div></div>';
-      });
-      monthlyEl.innerHTML = mrows;
+    var area = dAttr + 'L' + P[P.length - 1][0].toFixed(1) + ',' + (PT + ih) + 'L' + P[0][0].toFixed(1) + ',' + (PT + ih) + 'Z';
+    var dots = '';
+    P.forEach(function(p, i3){ dots += '<circle class="pts-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (i3 === P.length - 1 ? 4 : 2.4) + '"/>'; });
+    var zero = (minV < 0) ? '<line class="pts-zero" x1="' + PL + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(0).toFixed(1) + '"/>' : '';
+    var last = P[P.length - 1];
+    chartEl.innerHTML = '<svg class="pts-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="points trend">'
+      + '<defs><linearGradient id="ptsGrad" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop class="pts-stop-a" offset="0"/><stop class="pts-stop-b" offset="1"/></linearGradient></defs>'
+      + '<path class="pts-area" d="' + area + '"/>' + zero
+      + '<path class="pts-line" d="' + dAttr + '"/>' + dots
+      + '<line class="pts-guide" style="display:none" y1="' + PT + '" y2="' + (PT + ih) + '"/>'
+      + '<circle class="pts-focus" style="display:none" r="5"/>'
+      + '<text class="pts-end-val" x="' + Math.min(last[0], W - 34) + '" y="' + Math.max(last[1] - 10, 12) + '">' + run + '</text>'
+      + '<text class="pts-axis" x="' + PL + '" y="' + (H - 6) + '">' + ptsDateLabel(wkeys[0]) + '</text>'
+      + '<text class="pts-axis" text-anchor="end" x="' + (W - PR) + '" y="' + (H - 6) + '">' + ptsDateLabel(wkeys[wkeys.length - 1]) + '</text>'
+      + '</svg>';
+    /* hover / drag along the line: show that day's delta and running total */
+    var svg = chartEl.querySelector('svg');
+    if (svg) {
+      var tip = document.createElement('div');
+      tip.className = 'pts-tip'; tip.hidden = true;
+      chartEl.appendChild(tip);
+      var guide = svg.querySelector('.pts-guide'), focus = svg.querySelector('.pts-focus');
+      var showTip = function(idx){
+        var p = P[idx];
+        guide.setAttribute('x1', p[0]); guide.setAttribute('x2', p[0]); guide.style.display = '';
+        focus.setAttribute('cx', p[0]); focus.setAttribute('cy', p[1]); focus.style.display = '';
+        tip.hidden = false;
+        tip.style.left = (p[0] / W * 100) + '%';
+        tip.style.top = (p[1] / H * 100) + '%';
+        tip.style.transform = idx === 0 ? 'translate(-6%,-150%)' : (idx === P.length - 1 ? 'translate(-94%,-150%)' : 'translate(-50%,-150%)');
+        tip.textContent = ptsDateLabel(wkeys[idx]) + ' · ' + fmtPts(DAY_POINTS[wkeys[idx]]) + ' · ' + (lang === 'en' ? 'Total ' : '累计 ') + cum[idx];
+      };
+      var hideTip = function(){ tip.hidden = true; guide.style.display = 'none'; focus.style.display = 'none'; };
+      var moveTip = function(ev){
+        var rect = svg.getBoundingClientRect(); if (!rect.width) return;
+        var vx = (ev.clientX - rect.left) / rect.width * W;
+        var f = (vx - PL) / iw; if (f < 0) f = 0; if (f > 1) f = 1;
+        showTip(Math.round(f * (P.length - 1)));
+      };
+      svg.addEventListener('pointermove', moveTip);
+      svg.addEventListener('pointerdown', function(ev){ try { svg.setPointerCapture(ev.pointerId); } catch(e) {} moveTip(ev); });
+      svg.addEventListener('pointerleave', hideTip);
+      svg.addEventListener('pointercancel', hideTip);
     }
   }
 
   window.__renderPointsPage = renderPointsPage;
+  var ptsRangeEl = document.getElementById('ptsRange');
+  if (ptsRangeEl) ptsRangeEl.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-range]') : null;
+    if (!b) return;
+    PTS_RANGE = +b.getAttribute('data-range');
+    renderPointsPage();
+  });
 
   /* ----- fixed bottom bar countdown ----- */
   var bottomBar = document.getElementById('bottomBar');
