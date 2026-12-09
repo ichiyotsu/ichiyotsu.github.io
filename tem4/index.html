@@ -713,7 +713,7 @@
   .pts-head{text-align:center;padding:20px 0 6px}
   .pts-total-label{font-size:14px;line-height:1.5;font-weight:600;color:var(--muted)}
   .pts-total{font-family:'SF Display','SF Pro Display','SF Pro Rounded','Toki Han',Inter,sans-serif;font-size:66px;font-weight:700;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .pts-chart-wrap{padding:6px 20px 20px}
+  .pts-chart-wrap{padding:14px 20px 20px}
   .pts-head-r{display:flex;align-items:center;gap:10px}
   .pts-h{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
   .pts-svg{width:100%;height:auto;display:block}
@@ -723,10 +723,10 @@
   .pts-stop-b{stop-color:#0066cc;stop-opacity:0}
   .pts-dot{fill:#0066cc}
   .pts-zero{stroke:var(--hairline);stroke-width:1;stroke-dasharray:4 4}
-  .pts-axis{fill:var(--muted);font-size:12.5px}
+  .pts-axis{fill:var(--muted);font-size:15px}
   .pts-end-val{fill:var(--text);font-size:20px;font-weight:700}
   .pts-grid{stroke:var(--hairline);stroke-width:1}
-  .pts-yaxis{fill:var(--muted);font-size:12px}
+  .pts-yaxis{fill:var(--muted);font-size:15px}
   .pts-mon{font-weight:700;fill:var(--text)}
   :root[data-theme="dark"] .pts-line{stroke:#0a84ff}
   :root[data-theme="dark"] .pts-dot{fill:#0a84ff}
@@ -1392,7 +1392,6 @@
       <div class="pts-scroll" id="ptsScroll">
     <div class="pts-wrap">
       <div class="pts-chart-wrap">
-        <h3 class="pts-h" data-zh="积分走势" data-en="Points trend">积分走势</h3>
         <div id="ptsChart"></div>
       </div>
     </div>
@@ -1715,10 +1714,6 @@
     var d = ptsKeyDate(k);
     return (lang === 'en') ? PTS_MON[d.getMonth()] : ((d.getMonth() + 1) + '月');
   }
-  function ptsShortLabel(k){
-    var d = ptsKeyDate(k);
-    return (lang === 'en') ? (PTS_MON[d.getMonth()] + d.getDate()) : ((d.getMonth() + 1) + '月' + d.getDate() + '日');
-  }
   function renderPointsPage(){
     var chartEl = document.getElementById('ptsChart');
     if (!chartEl) return;
@@ -1748,7 +1743,7 @@
       if (!monthSegs.length || monthSegs[monthSegs.length - 1].mk !== mk) monthSegs.push({ mk: mk, first: i, key: k });
     });
     var twoRows = monthSegs.length > 1;
-    var W = 720, H = 232, PL = 46, PR = 10, PT = 24, PB = twoRows ? 48 : 30, iw = W - PL - PR, ih = H - PT - PB;
+    var W = 720, H = 232, PL = 46, PR = 10, PT = 24, PB = twoRows ? 54 : 34, iw = W - PL - PR, ih = H - PT - PB;
     var minV = Math.min(0, Math.min.apply(null, cum)), maxV = Math.max.apply(null, cum);
     if (maxV <= minV) maxV = minV + 1;
     var X = function(i){ return wkeys.length === 1 ? PL + iw / 2 : PL + iw * i / (wkeys.length - 1); };
@@ -1781,7 +1776,7 @@
     if (twoRows) {
       monthSegs.forEach(function(s){
         var sx = X(s.first);
-        xlab += '<text class="pts-axis pts-mon" text-anchor="' + (sx > W - 70 ? 'end' : 'start') + '" x="' + sx.toFixed(1) + '" y="' + (H - 26) + '">' + ptsMonLabel(s.key) + '</text>';
+        xlab += '<text class="pts-axis pts-mon" text-anchor="' + (sx > W - 70 ? 'end' : 'start') + '" x="' + sx.toFixed(1) + '" y="' + (H - 29) + '">' + ptsMonLabel(s.key) + '</text>';
       });
     } else {
       xlab += '<text class="pts-axis pts-mon" x="2" y="' + (H - 8) + '">' + ptsMonLabel(wkeys[0]) + '</text>';
@@ -1809,7 +1804,7 @@
         var p = P[idx];
         guide.setAttribute('x1', p[0]); guide.setAttribute('x2', p[0]); guide.style.display = '';
         focus.setAttribute('cx', p[0]); focus.setAttribute('cy', p[1]); focus.style.display = '';
-        tip.textContent = ptsShortLabel(wkeys[idx]) + ' · ' + fmtPts(DAY_POINTS[wkeys[idx]]) + ' · ' + (lang === 'en' ? 'Total ' : '累计 ') + cum[idx];
+        tip.textContent = cum[idx];
         tip.hidden = false;
         var cw = chartEl.clientWidth || W, tw = tip.offsetWidth || 0;
         var cxp = p[0] / W * cw;
