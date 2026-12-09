@@ -1654,7 +1654,7 @@
           + '</span><span class="cal-dots">' + dots + '</span>';
       } else if (DAY_POINTS[key] !== undefined) {
         /* a scored day with no check-in: the missed-day penalty */
-        cells += '<span class="cal-line"><span></span><span class="cal-bonus">' + fmtPts(DAY_POINTS[key]) + '</span></span>';
+        cells += '<span class="cal-line"><span class="cal-count">0/6</span><span class="cal-bonus">' + fmtPts(DAY_POINTS[key]) + '</span></span>';
       }
       cells += '</div>';
     }
