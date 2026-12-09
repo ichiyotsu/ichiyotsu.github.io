@@ -891,21 +891,21 @@
     .today2-list .s-name{width:22%;min-width:66px;font-size:19px}
     html[lang="en"] .today2-list .s-name{width:30%;min-width:92px}
     .today2-list .s-val{font-size:19px}
-    .overview-stats{gap:18px 28px;padding:6px 0 2px}
-    .ov-stat{gap:10px}
+    .overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:6px 0 2px}
+    .ov-stat{flex-direction:column;align-items:flex-start;gap:2px}
     .ov-label{font-size:16px;line-height:1.3}
     .ov-num{font-size:44px}
     .subjects{grid-template-columns:1fr}
     .subject{padding:18px}
     .subject .detail{font-size:13.5px;line-height:1.8}
     .matrix-wrap{padding:16px 12px 10px;border-radius:20px}
-    .matrix-scroll{margin:0 -2px;padding:0 2px 6px}
+    .matrix-scroll{margin:0 -2px;padding:0 2px 6px;touch-action:pan-x pan-y}
     /* one shared grid for matrix + day-counts (display:contents merges
        them into the scroll container's grid) so the counts row always
        aligns with the matrix columns; columns keep 64px as their
        minimum, grow with content up to the cell max-width, then wrap */
-    .matrix-scroll{display:grid;grid-template-columns:44px repeat(7,minmax(64px,max-content))}
-    html[lang="en"] .matrix-scroll{grid-template-columns:64px repeat(7,minmax(64px,max-content))}
+    .matrix-scroll{display:grid;grid-template-columns:48px repeat(7,minmax(76px,max-content))}
+    html[lang="en"] .matrix-scroll{grid-template-columns:76px repeat(7,minmax(76px,max-content))}
     .matrix{display:contents}
     .day-counts{display:contents}
     .day-counts>div{padding-top:12px}
