@@ -723,10 +723,11 @@
   .pts-stop-b{stop-color:#0066cc;stop-opacity:0}
   .pts-dot{fill:#0066cc}
   .pts-zero{stroke:var(--hairline);stroke-width:1;stroke-dasharray:4 4}
-  .pts-axis{fill:var(--muted);font-size:20px}
+  .pts-axis{fill:var(--muted);font-size:25px}
+  .pts-axis.dense{font-size:20px}
   .pts-end-val{fill:var(--text);font-size:20px;font-weight:700}
   .pts-grid{stroke:var(--hairline);stroke-width:1}
-  .pts-yaxis{fill:var(--muted);font-size:20px}
+  .pts-yaxis{fill:var(--muted);font-size:26px}
   .pts-mon{font-weight:700;fill:var(--text)}
   :root[data-theme="dark"] .pts-line{stroke:#0a84ff}
   :root[data-theme="dark"] .pts-dot{fill:#0a84ff}
@@ -1743,10 +1744,11 @@
       if (!monthSegs.length || monthSegs[monthSegs.length - 1].mk !== mk) monthSegs.push({ mk: mk, first: i, key: k });
     });
     var twoRows = monthSegs.length > 1;
-    var W = 720, H = 232, PL = 46, PR = 10, PT = 24, PB = twoRows ? 62 : 40, iw = W - PL - PR, ih = H - PT - PB;
+    var W = 720, H = 232, PL = 56, PR = 10, PT = 24, PB = twoRows ? 72 : 48, iw = W - PL - PR, ih = H - PT - PB;
     var minV = Math.min(0, Math.min.apply(null, cum)), maxV = Math.max.apply(null, cum);
     if (maxV <= minV) maxV = minV + 1;
     var X = function(i){ return wkeys.length === 1 ? PL + iw / 2 : PL + iw * i / (wkeys.length - 1); };
+    var dense = wkeys.length > 20;
     var Y = function(v){ return PT + ih - (v - minV) / (maxV - minV) * ih; };
     var P = cum.map(function(v, i){ return [X(i), Y(v)]; });
     var dAttr = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
@@ -1765,18 +1767,18 @@
     [minV, midV, maxV].forEach(function(v, gi, arr){
       if (gi > 0 && v === arr[gi - 1]) return;
       grid += '<line class="pts-grid" x1="' + PL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(v).toFixed(1) + '"/>'
-            + '<text class="pts-yaxis" text-anchor="end" x="' + (PL - 8) + '" y="' + (Y(v) + 7).toFixed(1) + '">' + v + '</text>';
+            + '<text class="pts-yaxis" text-anchor="end" x="' + (PL - 8) + '" y="' + (Y(v) + 9).toFixed(1) + '">' + v + '</text>';
     });
     var zero = (minV < 0 && maxV > 0 && [minV, midV, maxV].indexOf(0) < 0)
       ? '<line class="pts-zero" x1="' + PL + '" y1="' + Y(0).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(0).toFixed(1) + '"/>' : '';
     var xlab = '';
     wkeys.forEach(function(k, i){
-      xlab += '<text class="pts-axis" text-anchor="middle" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '">' + (+k.slice(8)) + '</text>';
+      xlab += '<text class="pts-axis' + (dense ? ' dense' : '') + '" text-anchor="middle" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '">' + (+k.slice(8)) + '</text>';
     });
     if (twoRows) {
       monthSegs.forEach(function(s){
         var sx = X(s.first);
-        xlab += '<text class="pts-axis pts-mon" text-anchor="' + (sx > W - 70 ? 'end' : 'start') + '" x="' + sx.toFixed(1) + '" y="' + (H - 36) + '">' + ptsMonLabel(s.key) + '</text>';
+        xlab += '<text class="pts-axis pts-mon" text-anchor="' + (sx > W - 70 ? 'end' : 'start') + '" x="' + sx.toFixed(1) + '" y="' + (H - 44) + '">' + ptsMonLabel(s.key) + '</text>';
       });
     } else {
       xlab += '<text class="pts-axis pts-mon" x="2" y="' + (H - 8) + '">' + ptsMonLabel(wkeys[0]) + '</text>';
