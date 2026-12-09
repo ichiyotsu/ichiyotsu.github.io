@@ -905,8 +905,10 @@
        them into the scroll container's grid) so the counts row always
        aligns with the matrix columns; columns keep 64px as their
        minimum, grow with content up to the cell max-width, then wrap */
-    .matrix-scroll{display:grid;grid-template-columns:48px repeat(7,minmax(76px,max-content))}
-    html[lang="en"] .matrix-scroll{grid-template-columns:76px repeat(7,minmax(76px,max-content))}
+    .matrix-scroll{display:grid;grid-template-columns:48px repeat(7,max-content)}
+    html[lang="en"] .matrix-scroll{grid-template-columns:76px repeat(7,max-content)}
+    .matrix-scroll .m-head{min-width:76px}
+    html[lang="zh"] .matrix-scroll .m-head:first-child{min-width:0}
     .matrix{display:contents}
     .day-counts{display:contents}
     .day-counts>div{padding-top:12px}
