@@ -2661,6 +2661,7 @@
             var delta = pItems + pStreak + pTime;
             var line36 = ptsLine36(k);
             SUBJ_KEYS.forEach(function(s){
+              if (s === 'guide') return; /* guide is a bonus item: counts toward items, never deducts */
               var present = false, presentEarly = false, presentLate = false, off = false, seedMakeup = false;
               rs.forEach(function(r){
                 var has = nonEmpty(r[s]);
