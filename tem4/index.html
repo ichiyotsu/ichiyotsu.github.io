@@ -713,7 +713,7 @@
   .pts-head{text-align:center;padding:20px 0 6px}
   .pts-total-label{font-size:14px;line-height:1.5;font-weight:600;color:var(--muted)}
   .pts-total{font-family:'SF Display','SF Pro Display','SF Pro Rounded','Toki Han',Inter,sans-serif;font-size:66px;font-weight:700;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .pts-chart-wrap{padding:26px 20px 20px}
+  .pts-chart-wrap{padding:8px 20px 14px}
   .pts-head-r{display:flex;align-items:center;gap:10px}
   .pts-h{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
   .pts-svg{width:100%;height:auto;display:block}
@@ -750,6 +750,18 @@
   .pts-range button{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;height:28px;padding:0 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;line-height:1}
   .pts-range button.on{background:var(--text);color:var(--bg)}
   #ptsChart{position:relative}
+  .pts-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px 20px 4px}
+  .pts-stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .pts-stat-lab{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pts-stat-val{font-size:32px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .pts-recs{padding:8px 20px 0}
+  .pts-recs-title{font-size:16px;font-weight:700;padding:8px 0 10px}
+  .pts-rec{display:grid;grid-template-columns:56px 44px repeat(4,1fr);align-items:baseline;column-gap:6px;padding:6px 0;font-variant-numeric:tabular-nums}
+  .pts-rec-head{font-size:12px;color:var(--muted);font-weight:600;padding:0 0 4px}
+  .pts-rec-row{border-top:1px solid var(--hairline);font-size:14px}
+  .pts-rec-row .pts-rec-date{font-weight:600;white-space:nowrap}
+  .pts-rec-row .pts-rec-total{font-weight:700}
+  .pts-rec-row span:nth-child(n+3),.pts-rec-head span:nth-child(n+3){text-align:right}
   .pts-svg{touch-action:none;cursor:crosshair}
   .pts-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
   .pts-focus{fill:#0066cc;stroke:#fff;stroke-width:1.6}
@@ -1393,8 +1405,18 @@
       </div>
       <div class="pts-scroll" id="ptsScroll">
     <div class="pts-wrap">
+      <div class="pts-stats">
+        <div class="pts-stat"><span class="pts-stat-lab" data-zh="累计积分" data-en="Total">累计积分</span><span class="pts-stat-val" id="ptsStatTotal">0</span></div>
+        <div class="pts-stat"><span class="pts-stat-lab" data-zh="上周变化" data-en="Last week">上周变化</span><span class="pts-stat-val" id="ptsStatWeek">0</span></div>
+        <div class="pts-stat"><span class="pts-stat-lab" data-zh="累计罚分" data-en="Penalties">累计罚分</span><span class="pts-stat-val" id="ptsStatPen">0</span></div>
+      </div>
       <div class="pts-chart-wrap">
         <div id="ptsChart"></div>
+      </div>
+      <div class="pts-recs">
+        <div class="pts-recs-title" data-zh="积分记录" data-en="History">积分记录</div>
+        <div class="pts-rec pts-rec-head"><span></span><span></span><span data-zh="项数" data-en="Items">项数</span><span data-zh="未做" data-en="Missed">未做</span><span data-zh="补记" data-en="Makeup">补记</span><span data-zh="连续打卡" data-en="Streak">连续打卡</span></div>
+        <div id="ptsRecs"></div>
       </div>
     </div>
   
@@ -1701,14 +1723,6 @@
     return (lang === 'en') ? (MONTH_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear())
                            : (d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日');
   }
-  function ptsBreakText(k){
-    var d = DAY_POINTS_DETAIL[k]; if (!d) return '';
-    var parts = [];
-    function add(v, zh, en){ if (v) parts.push((lang === 'en' ? en : zh) + ' ' + fmtPts(v)); }
-    add(d.items, '项数', 'Items'); add(d.streak, '连续', 'Streak'); add(d.time, '时间', 'Time');
-    add(d.adj, '科目', 'Subjects'); add(d.bonus, '鼓励', 'Bonus'); add(d.miss, '缺卡', 'Missed');
-    return parts.join(' · ');
-  }
   function ptsDeltaCls(v){ return v > 0 ? 'pos' : (v < 0 ? 'neg' : 'zero'); }
   var PTS_RANGE = 30;
   function renderPointsPage(){
@@ -1808,6 +1822,46 @@
       svg.addEventListener('pointerdown', function(ev){ try { svg.setPointerCapture(ev.pointerId); } catch(e) {} moveTip(ev); });
       svg.addEventListener('pointerleave', hideTip);
       svg.addEventListener('pointercancel', hideTip);
+    }
+    /* stats + per-day records (same window as the chart) */
+    var totEl = document.getElementById('ptsStatTotal');
+    if (totEl) {
+      var tot = 0, pen = 0;
+      Object.keys(DAY_POINTS).forEach(function(k){ tot += DAY_POINTS[k]; });
+      Object.keys(DAY_POINTS_DETAIL).forEach(function(k){
+        var dd = DAY_POINTS_DETAIL[k] || {};
+        pen += Math.min(0, (dd.undone !== undefined ? dd.undone : (dd.miss || 0))) + Math.min(0, dd.makeup || 0) + Math.min(0, dd.time || 0);
+      });
+      totEl.textContent = String(tot);
+      var nowD = new Date();
+      var thisMon = addDays(new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()), -((nowD.getDay() + 6) % 7));
+      var wkSum = 0;
+      for (var wi = 1; wi <= 7; wi++) { var wkK = fmtKey(addDays(thisMon, -wi)); if (DAY_POINTS[wkK] !== undefined) wkSum += DAY_POINTS[wkK]; }
+      var wkEl = document.getElementById('ptsStatWeek');
+      if (wkEl) wkEl.textContent = (wkSum > 0 ? '+' : '') + wkSum;
+      var penEl = document.getElementById('ptsStatPen');
+      if (penEl) penEl.textContent = String(pen);
+      var recEl = document.getElementById('ptsRecs');
+      if (recEl) {
+        var MONS = ['Jan.','Feb.','Mar.','Apr.','May.','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+        var sgn = function(v){ return v === 0 ? '' : (v > 0 ? '+' + v : String(v)); };
+        var rh = '';
+        for (var ri = wkeys.length - 1; ri >= 0; ri--) {
+          var rk = wkeys[ri];
+          if (DAY_POINTS[rk] === undefined) continue;
+          var rd = DAY_POINTS_DETAIL[rk] || {};
+          var cU = (rd.undone !== undefined ? rd.undone : (rd.miss || 0));
+          var cM = rd.makeup || 0;
+          var cS = (rd.streak || 0) + (rd.bonus || 0) + (rd.time || 0);
+          var cI = rd.items || 0;
+          var dt = ptsKeyDate(rk);
+          var dLab = (lang === 'en') ? (MONS[dt.getMonth()] + ' ' + dt.getDate()) : ((dt.getMonth() + 1) + '月' + dt.getDate() + '日');
+          rh += '<div class="pts-rec pts-rec-row"><span class="pts-rec-date">' + dLab + '</span>'
+              + '<span class="pts-rec-total">' + ((DAY_POINTS[rk] > 0 ? '+' : '') + DAY_POINTS[rk]) + '</span>'
+              + '<span>' + sgn(cI) + '</span><span>' + sgn(cU) + '</span><span>' + sgn(cM) + '</span><span>' + sgn(cS) + '</span></div>';
+        }
+        recEl.innerHTML = rh;
+      }
     }
   }
 
@@ -2603,7 +2657,7 @@
           if (now >= ptsSettleTime(k)){
             var items = 0;
             rs.slice(0, 2).forEach(function(r){ items = Math.max(items, countSubj(r)); });
-            var pItems = items * 3, pStreak = ptsRamp(streakOf[k] || 1), pTime = timeScore(k), pAdj = 0;
+            var pItems = items * 3, pStreak = ptsRamp(streakOf[k] || 1), pTime = timeScore(k), pUndone = 0, pMakeup = 0;
             var delta = pItems + pStreak + pTime;
             var line36 = ptsLine36(k);
             SUBJ_KEYS.forEach(function(s){
@@ -2627,17 +2681,17 @@
                 if ((r.offset_subjects || []).indexOf(s) >= 0) off = true;
               });
               if (off){
-                pAdj -= 6;
-                if (present) pAdj += 3;
+                pMakeup -= 6;
+                if (present) pMakeup += 3;
               } else if (!present){
-                if (now > line36) pAdj -= 8;
+                if (now > line36) pUndone -= 8;
               } else if (seedMakeup || !presentEarly){
-                pAdj -= 6; /* −8 at the line, +2 when completed after it */
+                pMakeup -= 6; /* -8 at the line, +2 when completed after it */
               }
             });
-            delta += pAdj;
+            delta += pUndone + pMakeup;
             out[k] = delta;
-            det[k] = { items: pItems, streak: pStreak, time: pTime, adj: pAdj };
+            det[k] = { items: pItems, streak: pStreak, time: pTime, undone: pUndone, makeup: pMakeup };
           }
         } else {
           missRun++;
