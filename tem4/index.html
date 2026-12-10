@@ -2614,11 +2614,30 @@
       if (!Object.keys(byDate).length) return;
       var now = Date.now();
       var todayKey = fmtKey(new Date());
+      /* a day counts as present only if its first effective submission
+         lands by the 36h line (seed rows count as on-time); a day first
+         filled after the line is a locked miss - the penalty never refunds */
+      function effFirstTs(k){
+        var rs = byDate[k]; if (!rs) return null;
+        var m = null;
+        rs.forEach(function(r){
+          var t = (r.created_at === SEED_TS) ? ptsMidnight(k).getTime() : new Date(r.created_at).getTime();
+          if (m === null || t < m) m = t;
+        });
+        return m;
+      }
+      function isPresent(k){
+        var f = effFirstTs(k);
+        return f !== null && f <= ptsLine36(k);
+      }
       var streakOf = {};
-      Object.keys(byDate).sort().forEach(function(k){
-        var prev = fmtKey(addDays(parseKey(k), -1));
-        streakOf[k] = byDate[prev] ? (streakOf[prev] || 0) + 1 : 1;
-      });
+      var sDay = parseKey(POINTS_START), sEnd = parseKey(fmtKey(new Date())), sRun = 0;
+      while (sDay <= sEnd){
+        var sk = fmtKey(sDay);
+        sRun = isPresent(sk) ? sRun + 1 : 0;
+        streakOf[sk] = sRun;
+        sDay = addDays(sDay, 1);
+      }
       function firstRealHour(k){
         var rs = byDate[k]; if (!rs) return null;
         for (var i = 0; i < rs.length; i++){
@@ -2652,7 +2671,7 @@
       while (day <= endD){
         var k = fmtKey(day);
         var rs = byDate[k];
-        if (rs && rs.length){
+        if (rs && rs.length && isPresent(k)){
           missRun = 0;
           if (now >= ptsSettleTime(k)){
             var items = 0;
@@ -2708,7 +2727,7 @@
         var bonusPts = 0, daysWith = 0, full6 = 0, noteDays = 0, guideDays = 0;
         for (var i = 0; i < 7; i++){
           var dk = fmtKey(addDays(wk, i)), drs = byDate[dk];
-          if (!drs) continue;
+          if (!drs || !isPresent(dk)) continue;
           daysWith++;
           var unionC = 0;
           SUBJ_KEYS.forEach(function(s){
