@@ -18,8 +18,6 @@
   const normalize = value => value.normalize("NFKC").toLocaleLowerCase().trim();
   const href = entry => {
     const url = new URL("/tokipage/software/" + entry.key + "/", location.origin);
-    const build = document.documentElement.dataset.tokiBuild;
-    if (build) url.searchParams.set("site", build);
     return url.href;
   };
   const links = () => [...list.querySelectorAll("a")];
