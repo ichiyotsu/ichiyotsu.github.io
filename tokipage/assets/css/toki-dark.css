@@ -93,3 +93,37 @@ body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 .toki-search-empty { margin:.7em .8em; font-size:.92rem; }
 @media(pointer:coarse) { .toki-search-shortcut { visibility:hidden; } }
 @media(prefers-reduced-motion:reduce) { .toki-search-panel { animation:none; } .toki-search-input { transition:none; } }
+
+/* Expanded stories show a closer view. The closed card keeps the full original. */
+.feature-note-editor { --detail-point:26%; }
+.feature-note-album { --detail-point:29%; }
+.feature-note-focus { --detail-point:32%; }
+.feature-image-window {
+  width:min(100%,390px); aspect-ratio:.85;
+  overflow:hidden; border-radius:17px;
+  background:#1b1b20; box-shadow:0 12px 34px #0b08134d;
+}
+.feature-back .feature-image-window .feature-note-shot {
+  display:block; width:100%;height:100%; max-width:none;
+  object-fit:cover;object-position:center var(--detail-point,28%);
+  border-radius:0;box-shadow:none;
+}
+.feature-back .feature-specimen { transform:none; padding:0; overflow:hidden; gap:0; }
+.feature-specimen-window { display:grid;align-items:center;min-height:clamp(120px,18vw,205px);overflow:hidden;position:relative; }
+.feature-back .feature-specimen-window img {
+  width:155%; max-width:none; height:auto;
+  margin:0; transform:translateX(-8%);
+}
+.feature-back .feature-specimen figcaption { padding:0 16px 14px; }
+.feature-back .stage-lyrics { width:100%; }
+.feature-back .stage-lyrics-screen { grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); }
+.feature-back .stage-lyrics-lines strong { font-size:clamp(1.1rem,3vw,2.8rem); }
+.feature-back .stage-library { width:min(100%,460px); }
+@media(max-width:720px) {
+  .feature-back .feature-image-window { width:min(78%,280px); }
+  .feature-back .feature-specimen-window { min-height:110px; }
+}
+
+.feature-plus { transform:rotate(0deg); transition:transform 180ms cubic-bezier(.2,.75,.3,1); }
+.feature-more[open] .feature-plus { transform:rotate(45deg); }
+@media(prefers-reduced-motion:reduce) { .feature-plus { transition:none; } }
