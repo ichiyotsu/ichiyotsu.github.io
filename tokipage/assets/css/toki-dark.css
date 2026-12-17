@@ -418,3 +418,19 @@ body.theme-music .product-music #product-title {
 @media (max-width:620px) {
   body.theme-music .product-music #product-title { font-size:clamp(1.7rem,9.4vw,3.8rem); }
 }
+
+/* Opt-in local-only preview, created by the query-gated TokiMusic script. */
+.local-title-font {
+  position:fixed; z-index:120; right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom));
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; box-sizing:border-box;
+  max-width:min(340px,calc(100vw - 24px)); padding:10px; border:1px solid #ffffff3a;
+  border-radius:16px; background:#161820; color:#fff; box-shadow:0 6px 24px #0008;
+  font-size:.85rem;
+}
+.local-title-font button {
+  font:inherit; color:#171820; background:#f4f4f8; border:0; border-radius:999px;
+  min-height:40px; padding:0 14px; cursor:pointer;
+}
+.local-title-font button:focus-visible { outline:2px solid #b8d6f5; outline-offset:2px; }
+.local-title-font [role=status] { color:#d5d9e8; overflow-wrap:anywhere; padding-inline:4px; }
+.local-title-font [hidden] { display:none; }
