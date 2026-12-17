@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="查看 TokiMusic、TokiFonts、TokiFonts Pro 和 TokiNote 的最新正式版与下载。">
+<meta name="description" content="查看 TokiMusic、TokiFonts 和 TokiNote 的最新正式版与下载。">
 <title>软件 · TokiPage</title>
 <link rel="canonical" href="https://ichiyotsu.github.io/tokipage/software/">
 <link rel="icon" href="/tokipage/assets/icons/site-logo.svg" type="image/svg+xml">
@@ -12,41 +12,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&amp;display=swap">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=2">
-<script src="/tokipage/assets/js/toki-releases.js?v=1" defer></script>
+<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=3">
+<script src="/tokipage/assets/js/toki-releases.js?v=2" defer></script>
+<script src="/tokipage/assets/js/toki-menu.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 <div class="top-wrap"><header class="top shell"><a class="brand" href="/tokipage/">Toki<span>Page.</span></a>
-<nav aria-label="主导航"><a href="/tokipage/">主页</a><a aria-current="page" href="/tokipage/software/">软件</a></nav>
+<nav aria-label="主导航"><a href="/tokipage/">主页</a><details class="app-menu" data-current="true">
+<summary>软件 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="mega-panel"><div class="mega-group"><p>软件</p><a class="mega-product" href="/tokipage/software/tokimusic/">TokiMusic <span aria-hidden="true">↗</span></a><a class="mega-product" href="/tokipage/software/tokifonts/">TokiFonts <span aria-hidden="true">↗</span></a><a class="mega-product" href="/tokipage/software/tokinote/">TokiNote <span aria-hidden="true">↗</span></a></div>
+<div class="mega-group"><p>资源</p><a href="/tokipage/software/" aria-current="page">全部软件 <span aria-hidden="true">↗</span></a><a href="https://github.com/ichiyotsu">GitHub <span aria-hidden="true">↗</span></a></div></div></details></nav>
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
 <main id="main" class="shell">
-<section class="catalog-intro"><p class="eyebrow"><span></span> SOFTWARE</p><h1>软件</h1><p class="lead">三个应用、四个版本入口。安装包直接来自 GitHub Releases。</p>
+<section class="catalog-intro"><p class="eyebrow"><span></span> SOFTWARE</p><h1>软件</h1><p class="lead">三个应用，三个下载入口。安装包直接来自 GitHub Releases。</p>
 <div class="catalog-meta"><p id="release-status" role="status">显示上次核对的正式版。</p><button type="button" id="refresh" class="button outline" hidden>刷新版本</button></div></section>
 <section class="app-grid" aria-label="软件下载"><article class="app-card lilac" data-app="music" data-repo="tokimusic">
   <div class="card-top"><span class="app-mark" aria-hidden="true">♫</span><span class="version" data-version>0.2.1</span></div>
-  <p class="category">音乐播放器</p><h2>TokiMusic</h2><p class="card-copy">听歌、看逐字歌词，把常听的歌留进音乐回忆。</p>
+  <p class="category">音乐播放器</p><h2><a href="/tokipage/software/tokimusic/">TokiMusic</a></h2><p class="card-copy">听歌、看逐字歌词，把常听的歌留进音乐回忆。</p>
   <div class="card-links"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/tokimusic/releases/download/0.2.1/TokiMusic-0.2.1.apk">Android APK <span aria-hidden="true">↓</span></a></div>
-  <a class="more" data-release href="https://github.com/ichiyotsu/tokimusic/releases/tag/0.2.1">发布详情 <span aria-hidden="true">↗</span></a></div>
+  <div class="card-secondary"><a class="more" href="/tokipage/software/tokimusic/">软件介绍 <span aria-hidden="true">↗</span></a><a class="more" data-release href="https://github.com/ichiyotsu/tokimusic/releases/tag/0.2.1">发布详情 <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="app-card lime" data-app="fonts" data-repo="Tokifonts">
   <div class="card-top"><span class="app-mark" aria-hidden="true">Aa</span><span class="version" data-version>0.1.14</span></div>
-  <p class="category">字体工具</p><h2>TokiFonts</h2><p class="card-copy">找字体、试样式，再下载喜欢的字形。</p>
+  <p class="category">字体工具</p><h2><a href="/tokipage/software/tokifonts/">TokiFonts</a></h2><p class="card-copy">找字体、试样式，再下载喜欢的字形。</p>
   <div class="card-links"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/Tokifonts/releases/download/v0.1.14/TokiFonts-0.1.14.apk">Android APK <span aria-hidden="true">↓</span></a></div>
-  <a class="more" data-release href="https://github.com/ichiyotsu/Tokifonts/releases/tag/v0.1.14">发布详情 <span aria-hidden="true">↗</span></a></div>
-</article>
-<article class="app-card peach" data-app="pro" data-repo="Tokifonts">
-  <div class="card-top"><span class="app-mark" aria-hidden="true">A+</span><span class="version" data-version>0.1.2</span></div>
-  <p class="category">进阶字体工具</p><h2>TokiFonts Pro</h2><p class="card-copy">在字体工具之外，提供设备识别和进阶配置选项。</p>
-  <div class="card-links"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/Tokifonts/releases/download/pro-v0.1.2/TokiFontsPro-0.1.2.apk">Android APK <span aria-hidden="true">↓</span></a></div>
-  <a class="more" data-release href="https://github.com/ichiyotsu/Tokifonts/releases/tag/pro-v0.1.2">发布详情 <span aria-hidden="true">↗</span></a></div>
+  <div class="card-secondary"><a class="more" href="/tokipage/software/tokifonts/">软件介绍 <span aria-hidden="true">↗</span></a><a class="more" data-release href="https://github.com/ichiyotsu/Tokifonts/releases/tag/v0.1.14">发布详情 <span aria-hidden="true">↗</span></a></div></div>
 </article>
 <article class="app-card blue" data-app="note" data-repo="Tokinote">
   <div class="card-top"><span class="app-mark" aria-hidden="true">≡</span><span class="version" data-version>0.3.9</span></div>
-  <p class="category">笔记与专注</p><h2>TokiNote</h2><p class="card-copy">记录想法、整理相册，也给专注留一段时间。</p>
+  <p class="category">笔记与专注</p><h2><a href="/tokipage/software/tokinote/">TokiNote</a></h2><p class="card-copy">记录想法、整理相册，也给专注留一段时间。</p>
   <div class="card-links"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/Tokinote/releases/download/0.3.9/TokiNote-0.3.9.apk">Android APK <span aria-hidden="true">↓</span></a><a class="button filled" href="https://github.com/ichiyotsu/Tokinote/releases/download/0.3.9/TokiNote-0.3.9.exe">Windows EXE <span aria-hidden="true">↓</span></a></div>
-  <a class="more" data-release href="https://github.com/ichiyotsu/Tokinote/releases/tag/0.3.9">发布详情 <span aria-hidden="true">↗</span></a></div>
+  <div class="card-secondary"><a class="more" href="/tokipage/software/tokinote/">软件介绍 <span aria-hidden="true">↗</span></a><a class="more" data-release href="https://github.com/ichiyotsu/Tokinote/releases/tag/0.3.9">发布详情 <span aria-hidden="true">↗</span></a></div></div>
 </article></section>
 </main>
 <footer class="shell" id="about"><span>TokiPage.</span><a href="https://github.com/ichiyotsu">ichiyotsu <span aria-hidden="true">↗</span></a></footer>
 </body></html>
+

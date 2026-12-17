@@ -5,11 +5,10 @@
   const button = document.getElementById("refresh");
   if (!cards.length || !status || !button) return;
   const stable = /^v?(\d+)\.(\d+)\.(\d+)$/i;
-  const pro = /^pro-v(\d+)\.(\d+)\.(\d+)$/i;
   const apiRoot = "https://api.github.com/repos/ichiyotsu/";
   const cache = new Map();
   function latest(releases, kind, repo) {
-    const pattern = kind === "pro" ? pro : stable;
+    const pattern = stable;
     const result = [];
     for (const item of releases) {
       if (!item || item.draft !== false || item.prerelease !== false) continue;
@@ -18,7 +17,7 @@
       const releaseURL = "https://github.com/ichiyotsu/" + repo + "/releases/tag/" + item.tag_name;
       const prefix = "https://github.com/ichiyotsu/" + repo + "/releases/download/" + item.tag_name + "/";
       const found = new Map();
-      const assetPattern = {music:/^tokimusic[-.]/i, fonts:/^tokifonts[-.]/i, pro:/^tokifontspro[-.]/i, note:/^tokinote[-.]/i}[kind];
+      const assetPattern = {music:/^tokimusic[-.]/i, fonts:/^tokifonts[-.]/i, note:/^tokinote[-.]/i}[kind];
       for (const file of Array.isArray(item.assets) ? item.assets : []) {
         if (!file || file.state !== "uploaded" || !assetPattern.test(file.name) ||
             file.browser_download_url !== prefix + encodeURIComponent(file.name)) continue;
@@ -78,4 +77,5 @@
   setInterval(() => { if (!document.hidden) refresh(); }, 5*60*1000);
   refresh();
 })();
+
 
