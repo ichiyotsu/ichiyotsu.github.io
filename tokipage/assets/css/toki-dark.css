@@ -402,3 +402,19 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 /* Hide page scrollbar chrome without disabling native scrolling. */
 :root { scrollbar-width: none; }
 :root::-webkit-scrollbar { display: none; }
+
+/* A small handwritten subset for the TokiMusic hero phrase only. */
+@font-face {
+  font-family:"TokiMusic Title Hand";
+  src:url("../fonts/tokimusic-long-cang-v1.woff2") format("woff2");
+  font-style:normal; font-weight:400; font-display:swap;
+  unicode-range:U+4F60,U+542C,U+594F,U+6309,U+6B4C,U+7684,U+8282;
+}
+body.theme-music .product-music #product-title {
+  font-family:"TokiMusic Title Hand","Noto Sans SC",sans-serif;
+  font-weight:400; font-synthesis:none; line-height:1.15;
+  letter-spacing:.016em;
+}
+@media (max-width:620px) {
+  body.theme-music .product-music #product-title { font-size:clamp(1.7rem,9.4vw,3.8rem); }
+}
