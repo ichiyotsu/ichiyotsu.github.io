@@ -64,3 +64,41 @@
 .update-card-copy .update-card-summary { color:#c4c6d2; font-size:clamp(.81rem,1.05vw,.93rem); line-height:1.5; }
 @media (max-width:690px) { .update-home-grid { grid-template-columns:minmax(0,1fr); gap:clamp(24px,5vw,36px); } }
 @media (prefers-reduced-motion:reduce) { .update-card-art svg { transition:none; } }
+
+/* Home announcement covers stay square; each article opens on its own image. */
+.update-card-art > img.announcement-cover {
+  position:static; display:block; width:100%; height:100%;
+  object-fit:cover; transition:transform .25s ease;
+}
+.update-card:hover .announcement-cover { transform:scale(1.027); }
+body main.update-detail { padding-inline:0; background:#101115; }
+.announcement-hero {
+  position:relative; isolation:isolate; display:grid; align-items:end;
+  min-block-size:clamp(28rem,75svh,64rem);
+  padding:clamp(5rem,12vw,9rem) var(--toki-frame-gutter,1rem) clamp(2.9rem,7vw,6.8rem);
+  box-sizing:border-box; overflow:hidden; background:#171719; color:#fff;
+}
+.announcement-hero-photo, .announcement-hero::after { position:absolute; inset:0; width:100%; height:100%; }
+.announcement-hero-photo { display:block; object-fit:cover; object-position:center 49%; z-index:-2; }
+.update-note .announcement-hero-photo { object-position:center 58%; }
+.update-music .announcement-hero-photo { object-position:center 36%; }
+.announcement-hero::after {
+  content:""; pointer-events:none; z-index:-1;
+  background:linear-gradient(to bottom,#1011150d 0%,transparent 31%,#10111531 48%,#101115a8 69%,#101115ed 90%,#101115 100%);
+}
+.announcement-hero-copy { width:min(100%,63rem); margin-inline:auto; text-align:center; text-shadow:0 2px 14px #0009; }
+.announcement-hero-copy h1 {
+  margin:.18em 0 .32em; font-size:clamp(2.1rem,5.05vw,5.15rem);
+  font-family:Inter,"Noto Sans SC",sans-serif; line-height:1.08; letter-spacing:-.045em; text-wrap:balance;
+}
+.announcement-hero-copy p { margin:0 auto; max-width:34em; color:#f0f0f3; font-size:clamp(.94rem,1.55vw,1.26rem); line-height:1.62; text-wrap:pretty; }
+.announcement-hero-copy .announcement-kicker { font-size:.85rem; color:var(--update-accent); }
+body main.update-detail .update-detail-body { width:min(calc(100% - 2 * var(--toki-frame-gutter,1rem)),740px); padding-top:clamp(1.2rem,4vw,3.6rem); }
+.update-detail-body .update-back { margin-bottom:1.2rem; }
+@media (max-width:620px) {
+  .announcement-hero { min-block-size:clamp(26rem,70svh,37rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .update-card-art > img.announcement-cover { transition:none; }
+  .update-card:hover .announcement-cover { transform:none; }
+}

@@ -460,3 +460,7 @@ em {
     font-size: 0.75em;
   }
 }
+
+/* Hide page scrollbar chrome without disabling native scrolling. */
+:root { scrollbar-width: none; }
+:root::-webkit-scrollbar { display: none; }

@@ -398,3 +398,7 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 @media(max-width:720px) {
   .feature-abstract,.feature-back .feature-abstract { width:min(100%,285px); }
 }
+
+/* Hide page scrollbar chrome without disabling native scrolling. */
+:root { scrollbar-width: none; }
+:root::-webkit-scrollbar { display: none; }
