@@ -7,6 +7,18 @@
   const stable = /^v?(\d+)\.(\d+)\.(\d+)$/i;
   const apiRoot = "https://api.github.com/repos/ichiyotsu/";
   const cache = new Map();
+  function matchesRepositoryPath(href, repo, tag, filename) {
+    // GitHub repository names are case-insensitive; tags and filenames are not.
+    try {
+      const url = new URL(href);
+      const parts = url.pathname.split("/");
+      return url.origin === "https://github.com" && !url.username && !url.password &&
+        !url.search && !url.hash && parts.length === 7 &&
+        parts[1] === "ichiyotsu" && parts[2].toLowerCase() === repo.toLowerCase() &&
+        parts[3] === "releases" && parts[4] === "download" && parts[5] === tag &&
+        parts[6] === encodeURIComponent(filename);
+    } catch { return false; }
+  }
   function latest(releases, kind, repo) {
     const pattern = stable;
     const result = [];
@@ -20,11 +32,14 @@
       const assetPattern = {music:/^tokimusic[-.]/i, fonts:/^tokifonts[-.]/i, note:/^tokinote[-.]/i}[kind];
       for (const file of Array.isArray(item.assets) ? item.assets : []) {
         if (!file || file.state !== "uploaded" || !assetPattern.test(file.name) ||
-            file.browser_download_url !== prefix + encodeURIComponent(file.name)) continue;
+            typeof file.browser_download_url !== "string" ||
+            (file.browser_download_url !== prefix + encodeURIComponent(file.name) &&
+             !matchesRepositoryPath(file.browser_download_url, repo, item.tag_name, file.name))) continue;
         const format = file.name.toLowerCase().endsWith(".apk") ? "Android APK" :
           file.name.toLowerCase().endsWith(".exe") ? "Windows EXE" : null;
         if (format && !found.has(format)) found.set(format, file.browser_download_url);
       }
+      if (!found.size) continue;
       result.push({numbers: match.slice(1).map(Number), version: match.slice(1).join("."), releaseURL, files: found});
     }
     return result.sort((a,b) => b.numbers[0]-a.numbers[0] || b.numbers[1]-a.numbers[1] || b.numbers[2]-a.numbers[2])[0];
@@ -43,13 +58,15 @@
     return rows;
   }
   function apply(card, update) {
-    card.querySelector("[data-version]").textContent = update.version;
-    card.querySelector("[data-release]").href = update.releaseURL;
+    const scope = card.classList.contains("product-hero") ? card.closest("main") : card;
+    scope.querySelector("[data-version]").textContent = update.version;
+    scope.querySelector("[data-release]").href = update.releaseURL;
     const downloads = card.querySelector("[data-downloads]");
+    if (!update.files.size) return;
     downloads.replaceChildren();
     for (const [label, href] of update.files) {
       const link = document.createElement("a");
-      link.href = href; link.className = "button filled"; link.textContent = label + " ↓";
+      link.href = href; link.className = "button filled"; link.textContent = downloads.closest(".primary-only") ? (label === "Android APK" ? "下载 Android 版 ↗" : "下载 Windows 版 ↗") : label + " ↓";
       downloads.append(link);
     }
   }
@@ -77,5 +94,3 @@
   setInterval(() => { if (!document.hidden) refresh(); }, 5*60*1000);
   refresh();
 })();
-
-
