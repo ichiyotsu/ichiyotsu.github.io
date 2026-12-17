@@ -4,22 +4,30 @@
   const menu = header?.querySelector(".app-menu");
   const switcher = menu?.querySelector("summary");
   if (!menu || !switcher) return;
-  let closeTimer = 0;
+  let closeTimer = 0, pinned = false;
   function cancelClose() { clearTimeout(closeTimer); }
-  function close() { cancelClose(); menu.open = false; }
-  switcher.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") { cancelClose(); menu.open = true; }
+  function close() { cancelClose(); menu.open = false; pinned = false; }
+  function togglePinned() {
+    cancelClose();
+    if (menu.open && pinned) close();
+    else { menu.open = true; pinned = true; }
+  }
+  switcher.addEventListener("click", event => {
+    event.preventDefault();
+    togglePinned();
   });
   switcher.addEventListener("keydown", event => {
     if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
       event.preventDefault();
-      cancelClose();
-      menu.open = !menu.open;
+      togglePinned();
     }
+  });
+  switcher.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") { cancelClose(); menu.open = true; }
   });
   menu.addEventListener("pointerenter", cancelClose);
   header.addEventListener("pointerleave", event => {
-    if (event.pointerType !== "mouse" || menu.contains(document.activeElement)) return;
+    if (pinned || event.pointerType !== "mouse" || menu.contains(document.activeElement)) return;
     closeTimer = setTimeout(close, 125);
   });
   header.addEventListener("pointerenter", cancelClose);
@@ -29,14 +37,12 @@
   document.addEventListener("focusin", event => {
     if (menu.open && !header.contains(event.target)) close();
   });
-  menu.addEventListener("click", event => {
+  header.addEventListener("click", event => {
     if (event.target.closest("a")) close();
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.open) {
-      close();
-      switcher.focus();
-      event.preventDefault();
+      close(); switcher.focus(); event.preventDefault();
     }
   });
   window.addEventListener("pageshow", close);
