@@ -50,3 +50,17 @@
 .update-detail-body { margin:0 auto; }
 .update-detail-body > p { margin:0 0 1.3em; }
 .update-detail-body > .update-license { margin-top:1.25em; }
+
+/* Editorial grid: equal square covers, with the copy entirely outside the art. */
+.update-home-grid { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:none; gap:clamp(13px,2.15vw,30px); align-items:start; }
+.update-card { display:grid; grid-template-rows:auto auto; min-height:0; padding:0; overflow:visible; border:0; border-radius:10px; background:none; column-gap:0; align-items:start; }
+.update-card-art { position:relative; z-index:auto; inset:auto; aspect-ratio:1; overflow:hidden; border-radius:8px; background:var(--update-base); }
+.update-card-art svg { display:block; width:100%; height:100%; transition:transform .25s ease; }
+.update-card:hover .update-card-art svg { transform:scale(1.027); }
+.update-card-copy { max-width:100%; padding-top:clamp(12px,1.4vw,18px); }
+.update-card-copy > p:first-child { margin:0 0 .38rem; gap:.25em .65em; }
+.update-card-copy p strong { line-height:1.17; font-size:clamp(1.02rem,1.45vw,1.38rem); }
+.update-card-copy p span { border:0; border-radius:0; padding:0; font-size:.76rem; color:var(--update-accent); }
+.update-card-copy .update-card-summary { color:#c4c6d2; font-size:clamp(.81rem,1.05vw,.93rem); line-height:1.5; }
+@media (max-width:690px) { .update-home-grid { grid-template-columns:minmax(0,1fr); gap:clamp(24px,5vw,36px); } }
+@media (prefers-reduced-motion:reduce) { .update-card-art svg { transition:none; } }

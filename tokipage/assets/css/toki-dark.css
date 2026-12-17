@@ -128,10 +128,42 @@ body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 .feature-more[open] .feature-plus { transform:rotate(45deg); }
 @media(prefers-reduced-motion:reduce) { .feature-plus { transition:none; } }
 
-/* Dissolve the three opening canvases into their own story surface. */
-.product-page main .product-hero::before {
-  content:"";display:block;position:absolute;inset:auto 0 0;
-  height:clamp(68px,12vw,190px);z-index:0;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 0%,var(--toki-story-surface) 100%);
+
+/* A single canvas crosses the former division between hero and story. */
+.product-page main {
+  --toki-hero-bleed:clamp(74px,10vw,165px);
+  background:var(--toki-story-surface);
+}
+body.product-page main .product-hero:is(.companion-hero,.product-music) {
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  background:none;
+}
+.product-page main .product-hero::before,.product-page main .product-music::after { display:none; }
+.product-hero-backdrop {
+  position:absolute;
+  inset:0 0 calc(-1 * var(--toki-hero-bleed));
+  overflow:hidden;
+  z-index:-1;
+  pointer-events:none;
+  --toki-fade-mask:linear-gradient(to bottom,
+    #000 calc(100% - 2.42 * var(--toki-hero-bleed)),
+    rgba(0,0,0,.93) calc(100% - 2.05 * var(--toki-hero-bleed)),
+    rgba(0,0,0,.80) calc(100% - 1.69 * var(--toki-hero-bleed)),
+    rgba(0,0,0,.56) calc(100% - 1.28 * var(--toki-hero-bleed)),
+    rgba(0,0,0,.31) calc(100% - .86 * var(--toki-hero-bleed)),
+    rgba(0,0,0,.12) calc(100% - .48 * var(--toki-hero-bleed)),
+    transparent 100%);
+  -webkit-mask-image:var(--toki-fade-mask);
+  mask-image:var(--toki-fade-mask);
+}
+.theme-note .product-hero-backdrop { background:radial-gradient(ellipse at 50% 84%,#304277 0%,#161b3d 49%,#090a18 85%); }
+.theme-fonts .product-hero-backdrop { background:radial-gradient(ellipse at 50% 81%,#624484 0%,#2e1b48 51%,#140c20 88%); }
+.theme-music .product-hero-backdrop { background:#050505; }
+.theme-music .product-hero-backdrop::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse 47% 65% at 50% 42%,#050505 15%,#050505b3 63%,transparent 95%);
 }
 .product-page .product-hero .product-inner { z-index:1; }
+.product-page main :is(.note-story,.type-story,.music-story) { position:relative; z-index:1; background:transparent; }
