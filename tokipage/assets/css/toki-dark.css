@@ -49,7 +49,12 @@ body .top nav .mega-group .mega-product {
   border-radius:clamp(9px,1vw,13px);
   overflow-wrap:anywhere;
 }
-body .top nav .mega-group .mega-product:is(:hover,[aria-current="page"]) { background:#35363e; }
+body .top nav .mega-group .mega-product,
+body .top nav .mega-group .mega-product[aria-current="page"],
+body .top nav .mega-group .mega-product:hover { background:transparent; }
+@media (hover:hover) and (pointer:fine) {
+  body .top nav .mega-group .mega-product:hover { background:#35363e; }
+}
 body .top nav .mega-group .mega-product:focus-visible { outline-offset:2px; }
 body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 
