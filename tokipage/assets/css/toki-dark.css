@@ -1,0 +1,95 @@
+
+/* TokiPage uses a single dark palette regardless of the OS preference. */
+html:root {
+  color-scheme:dark;
+  --bg:#101115; --panel:#191b21; --ink:#f4f4f7; --sub:#bfc2ce;
+  --line:#363842; --nav:#262933; --green:#b8d6f5; --white:#141a24;
+  --lilac:#463857; --lime:#314239; --peach:#583b37; --blue:#2e435e; --tile-ink:#f4f4f7;
+}
+.theme-note { --toki-story-surface:#171515; }
+.theme-fonts { --toki-story-surface:#17121e; }
+body .note-story, body .type-story { color:#f5f2f7; color-scheme:dark; }
+.note-story .story-eyebrow, .note-story .story-head>p:last-child, .note-shot-credit,
+.type-shot-credit { color:#c8c1cf; }
+.type-story .story-eyebrow { color:#f4eaff; background:#372549; }
+.feature-card,.memory-card { --feature-ink:#f6f5f7; --feature-muted:#c9c5d2; --feature-paper:#22212b; }
+.feature-lyrics { --feature-paper:#30242e; }
+.feature-library { --feature-paper:#252237; }
+.feature-note-editor { --feature-paper:#302927; }
+.feature-note-album { --feature-paper:#2d2439; }
+.feature-note-focus { --feature-paper:#22332f; }
+.feature-fonts-find { --feature-paper:#342d25; }
+.feature-fonts-preview { --feature-paper:#382846; }
+.feature-fonts-save { --feature-paper:#362f22; }
+.feature-more summary { color:#f2f3f7; background:#41434e; }
+.feature-more summary:hover { background:#54586a; }
+.feature-more summary:focus-visible { outline-color:#b5bcff; }
+.stage-lyrics figcaption,.feature-specimen figcaption { color:#d1c8d8; }
+.feature-specimen { background:#201a26; box-shadow:0 11px 30px #0b071450; }
+.feature-specimen img { filter:none; }
+.music-story .memory-card {
+  background:radial-gradient(ellipse at 50% 49%,#2b2a38 7%,#22212d 55%,#171722);
+  color:#f6f5f7;
+}
+.music-story .memory-copy .story-eyebrow,.memory-copy p:last-child { color:#d4cedb; }
+.memory-art { opacity:.83; }
+.product-page .companion-hero .product-actions .filled,
+.theme-music .product-actions .filled { background:#d9e1f4; color:#161b2d; }
+.product-page .companion-hero .product-actions .filled:hover,
+.theme-music .product-actions .filled:hover { background:#f0f3fb; color:#161b2d; }
+
+/* The hover/current highlight hugs the label and arrow, with balanced padding. */
+body .top nav .mega-group .mega-product {
+  --row-inset:clamp(7px,.95vw,14px);
+  width:max-content;
+  max-width:calc(100% + 2 * var(--row-inset));
+  min-height:44px;
+  margin-inline-start:calc(-1 * var(--row-inset));
+  padding:5px var(--row-inset);
+  border-radius:clamp(9px,1vw,13px);
+  overflow-wrap:anywhere;
+}
+body .top nav .mega-group .mega-product:is(:hover,[aria-current="page"]) { background:#35363e; }
+body .top nav .mega-group .mega-product:focus-visible { outline-offset:2px; }
+body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
+
+/* Only the search is present in the home main area; results appear while typing. */
+.toki-search-main {
+  min-height:max(420px,68svh);
+  padding:clamp(94px,25svh,248px) var(--toki-frame-gutter) clamp(60px,11svh,115px);
+  background:radial-gradient(ellipse at 50% 16%,#1a1d27 0,var(--bg) 68%);
+}
+.toki-search { width:min(100%,640px); margin-inline:auto; }
+.toki-search-input {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) 44px;
+  align-items:center;
+  gap:clamp(8px,1.75vw,16px);
+  min-height:64px;
+  padding-inline:clamp(14px,2.4vw,23px) 9px;
+  border:1px solid #454858;
+  border-radius:999px;
+  background:#1b1d26;
+  color:#b9c2dc;
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+}
+.toki-search-input:focus-within { background:#202331; border-color:#a2aee6; box-shadow:0 0 0 4px #909be631,0 12px 35px #080a1280; }
+.toki-search-input input { grid-column:2; grid-row:1; width:100%; min-width:0; min-height:56px; border:0; outline:none; padding:0; border-radius:0; font:inherit; font-size:clamp(1rem,2vw,1.16rem); color:#f4f5fa; background:transparent; }
+.toki-search-input input::placeholder { color:#bcc0d0; opacity:1; }
+.toki-search-input input::-webkit-search-cancel-button { display:none; }
+.toki-search-shortcut,.toki-search-clear { grid-column:3; grid-row:1; justify-self:center; }
+.toki-search-shortcut { display:grid; place-items:center; width:27px; height:27px; border:1px solid #575a69; border-radius:6px; color:#c7cbda; font:inherit; }
+.toki-search-clear { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#e1e5f4; }
+.toki-search-clear:hover { background:#353a51; }
+.toki-search-panel { margin-top:10px; padding:7px; background:#1b1d27; border:1px solid #414452; border-radius:22px; box-shadow:0 12px 36px #080a1280; animation:toki-results-in .16s ease-out both; }
+@keyframes toki-results-in { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
+.toki-search-results { list-style:none; margin:0; padding:0; }
+.toki-search-results a { display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center; gap:12px; padding:10px 13px; min-height:60px; border-radius:14px; color:#f4f5fa; }
+.toki-search-results a:is(:focus-visible,:hover) { background:#34384c; }
+.toki-search-results a:focus-visible,.toki-search-clear:focus-visible { outline:2px solid #adb7f3; outline-offset:-2px; }
+.toki-search-results img { display:block; width:36px; height:36px; }
+.toki-search-results strong,.toki-search-results small { display:block; }
+.toki-search-results small,.toki-search-empty { color:#bec3d6; }
+.toki-search-empty { margin:.7em .8em; font-size:.92rem; }
+@media(pointer:coarse) { .toki-search-shortcut { visibility:hidden; } }
+@media(prefers-reduced-motion:reduce) { .toki-search-panel { animation:none; } .toki-search-input { transition:none; } }

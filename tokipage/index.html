@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-toki-build="20261217.2">
+<html lang="zh-CN" data-toki-build="20261217.3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Toki 系列软件合集，收录音乐、字体和笔记工具及近期更新。">
 <title>TokiPage · Toki 系列软件</title>
 <link rel="canonical" href="https://ichiyotsu.github.io/tokipage/">
@@ -17,8 +17,8 @@
 <script>if (location.hash === '#software') location.replace('/tokipage/software/');</script>
 <script src="/tokipage/assets/js/toki-menu.js?v=3" defer></script>
 <script src="/tokipage/assets/js/toki-site-version.js?v=1" defer></script>
-<link rel="stylesheet" href="/tokipage/assets/css/toki-home-discovery.css?v=1">
-<script src="/tokipage/assets/js/toki-home-discovery.js?v=1" defer></script>
+<link rel="stylesheet" href="/tokipage/assets/css/toki-dark.css?v=1">
+<script src="/tokipage/assets/js/toki-home-search.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -27,52 +27,21 @@
 <summary>软件 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="mega-panel"><div class="mega-group"><p><a class="mega-heading" href="/tokipage/software/">探索软件</a></p><a class="mega-product" href="/tokipage/software/tokinote/">TokiNote <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokifonts/">TokiFonts <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokimusic/">TokiMusic <span class="inter-diagonal" aria-hidden="true">↑</span></a></div><div class="mega-group"><p>即将发布</p><a class="mega-product" href="https://github.com/ichiyotsu/TokiLive">TokiLive <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div></details><a class="about-link" href="/tokipage/#about">关于</a></nav></div>
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
-<main id="main" class="toki-home-main">
-<section class="hero shell">
-  <div><p class="eyebrow"><span></span> TOKI SOFTWARE</p><h1>音乐、字体，<br>还有笔记。</h1>
-  <p class="lead">这里收录 Toki 系列的软件、下载和近期更新。</p>
-  <a class="button solid" href="/tokipage/software/">浏览软件 <span class="inter-diagonal" aria-hidden="true">↑</span></a></div>
-  <div class="art" aria-hidden="true"><span class="tile music"><svg class="toki-symbol-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M8 5v12a3 3 0 1 1-2-2.83V4l14-3v13a3 3 0 1 1-2-2.83V5z"/></svg></span><span class="tile type">Aa</span><span class="tile note"><svg class="toki-symbol-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></span></div>
-</section>
-<section class="toki-discovery" aria-labelledby="discovery-title">
-  <div class="discovery-head">
-    <div><p class="discovery-kicker">TokiPage 精选</p><h2 id="discovery-title">最近有什么新鲜事？</h2></div>
-    <div class="discovery-controls" hidden>
-      <button type="button" data-discover-prev aria-label="上一个精选" aria-controls="discovery-rail"><span aria-hidden="true">‹</span></button>
-      <button type="button" data-discover-next aria-label="下一个精选" aria-controls="discovery-rail"><span aria-hidden="true">›</span></button>
+<main id="main" class="toki-search-main" aria-label="TokiPage 搜索">
+  <form class="toki-search" role="search" action="/tokipage/software/">
+    <div class="toki-search-input">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.25 15.25 4.25 4.25"/></svg>
+      <label class="feature-sr" for="toki-query">搜索 TokiPage</label>
+      <input id="toki-query" name="q" type="search" placeholder="搜索软件或功能" autocomplete="off" maxlength="90" aria-controls="toki-search-panel">
+      <kbd class="toki-search-shortcut" aria-hidden="true">/</kbd>
+      <button class="toki-search-clear" type="button" aria-label="清空搜索" hidden><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
     </div>
-  </div>
-  <div class="discovery-rail" id="discovery-rail" role="region" aria-label="精选专题，可横向滑动" tabindex="0">
-    <article class="discover-slide discover-music">
-      <div class="discover-art discover-disc" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="discover-copy">
-        <p class="discover-tag">新歌 · 日区精选</p>
-        <h3>换几首新歌听。</h3>
-        <ul class="discover-tracks">
-          <li><b lang="ja">時が止まった日</b><span>SEKAI NO OWARI、幾田りら</span></li>
-          <li><b>The New World</b><span lang="ja">幾田りら</span></li>
-          <li><b lang="ja">ヘイセイレトロ</b><span>tuki.</span></li>
-        </ul>
-        <p class="discover-credit">12 月 17 日选自 Apple Music 日区「New Music Daily」</p>
-        <a class="discover-cta" href="https://music.apple.com/jp/playlist/new-music-daily/pl.2b0e6e332fdf4b7a91164da3162127b5">打开新歌歌单 <span class="inter-diagonal" aria-hidden="true">↑</span></a>
-      </div>
-    </article>
-    <article class="discover-slide discover-fonts">
-      <figure class="discover-art discover-specimen"><img src="/tokipage/assets/art/product/ofl-mashanzheng.png" width="853" height="79" loading="lazy" decoding="async" alt="马善政毛笔楷书样字"><figcaption>马善政毛笔楷书 · TokiFonts 内置样字</figcaption></figure>
-      <div class="discover-copy"><p class="discover-tag">字体推荐 · TokiFonts</p><h3>换一种写法。</h3><p>用马善政毛笔楷书试试标题。TokiFonts 0.1.14 新增 499 个开源字体家族，默认字样离线也能看。</p><a class="discover-cta" href="/tokipage/software/tokifonts/">探索字体 <span aria-hidden="true">›</span></a></div>
-    </article>
-    <article class="discover-slide discover-note">
-      <figure class="discover-art discover-note-shot"><img src="/tokipage/assets/art/product/note-focus.webp" width="640" height="1428" loading="lazy" decoding="async" alt="TokiNote 较早版 Android 专注计时界面"><figcaption>专注计时 · 较早版应用截图</figcaption></figure>
-      <div class="discover-copy"><p class="discover-tag">更新 · TokiNote 预发布</p><h3>给专注留段时间。</h3><p>重整专注流程，加入底部搜索。Android 0.4.0-beta1 也更新了「我的」弹窗模糊效果。</p><a class="discover-cta" href="https://github.com/ichiyotsu/TokiNote/releases/tag/0.4.0-beta1">看更新内容 <span class="inter-diagonal" aria-hidden="true">↑</span></a></div>
-    </article>
-  </div>
-</section>
-<section class="news shell" aria-labelledby="news-title">
-  <div class="section-head"><h2 id="news-title">最近更新</h2></div>
-  <a class="news-row" href="https://github.com/ichiyotsu/TokiNote/commit/5ae63d24af66e418de6e42954fe77371be833aca"><span class="bullet blue" aria-hidden="true"><svg class="toki-symbol-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></span><div><h3>TokiNote <span>Test.3 · 测试版</span></h3><p>重做专注流程，加入底部浮层搜索，并把统计和分组移到设置。</p></div><span class="inter-diagonal" aria-hidden="true">↑</span></a>
-  <a class="news-row" href="https://github.com/ichiyotsu/TokiFonts/releases/tag/v0.1.14"><span class="bullet lime" aria-hidden="true">Aa</span><div><h3>TokiFonts <span>0.1.14</span></h3><p>字体库收录 499 个字体家族，默认示例支持离线预览。</p></div><span class="inter-diagonal" aria-hidden="true">↑</span></a>
-  <a class="news-row" href="https://github.com/ichiyotsu/TokiMusic/releases/tag/0.2.1"><span class="bullet lilac" aria-hidden="true"><svg class="toki-symbol-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M8 5v12a3 3 0 1 1-2-2.83V4l14-3v13a3 3 0 1 1-2-2.83V5z"/></svg></span><div><h3>TokiMusic <span>0.2.1</span></h3><p>更新播放器和歌词页，支持逐字显示，日文歌词可突出罗马音。</p></div><span class="inter-diagonal" aria-hidden="true">↑</span></a>
-</section>
+    <div id="toki-search-panel" class="toki-search-panel" hidden>
+      <p class="toki-search-empty" hidden>没找到相关内容，试试「歌词」「字体」或「笔记」。</p>
+      <ul class="toki-search-results" aria-label="搜索结果"></ul>
+    </div>
+    <p class="feature-sr" id="toki-search-status" role="status"></p>
+  </form>
 </main>
 <footer class="toki-footer" id="about"><div class="toki-footer-inner">
 <div class="toki-footer-columns"><section aria-label="软件"><h2>软件</h2><ul><li><a href="/tokipage/software/tokimusic/">TokiMusic</a></li><li><a href="/tokipage/software/tokifonts/">TokiFonts</a></li><li><a href="/tokipage/software/tokinote/">TokiNote</a></li></ul></section><section aria-label="网站"><h2>网站</h2><ul><li><a href="/tokipage/">TokiPage</a></li></ul></section></div>
