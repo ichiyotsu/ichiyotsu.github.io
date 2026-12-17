@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2=".88" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a9b8b0"/><stop offset=".55" stop-color="#838dcc"/><stop offset="1" stop-color="#c8db96"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#f7a1aa"/><stop offset=".42" stop-color="#f7a1aa" stop-opacity=".84"/><stop offset="1" stop-color="#f7a1aa" stop-opacity="0"/></radialGradient>
+<radialGradient id="deep"><stop stop-color="#c8db96"/><stop offset=".49" stop-color="#c8db96" stop-opacity=".77"/><stop offset="1" stop-color="#c8db96" stop-opacity="0"/></radialGradient>
+<radialGradient id="band"><stop stop-color="#ad7ea7" stop-opacity=".9"/><stop offset=".5" stop-color="#ad7ea7" stop-opacity=".47"/><stop offset="1" stop-color="#ad7ea7" stop-opacity="0"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" stitchTiles="stitch" seed="12"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#base)" d="M0 0h1440v810H0z"/>
+<ellipse cx="865" cy="565" rx="970" ry="560" fill="url(#deep)" transform="rotate(-24 720 405)"/>
+<ellipse cx="285" cy="585" rx="850" ry="530" fill="url(#light)" transform="rotate(-28 500 405)"/>
+<ellipse cx="1315" cy="110" rx="1070" ry="455" fill="url(#band)" transform="rotate(-24 720 405)"/>
+<path fill="#888" opacity=".12" filter="url(#grain)" style="mix-blend-mode:soft-light" d="M0 0h1440v810H0z"/>
+</svg>
