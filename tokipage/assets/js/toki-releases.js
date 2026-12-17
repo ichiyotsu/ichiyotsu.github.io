@@ -68,12 +68,13 @@
       const link = document.createElement("a");
       link.href = href;
       link.className = "button filled";
-      if (label === "Android APK" && card.dataset.androidLabel) {
+      const platformLabel = label === "Android APK" ? card.dataset.androidLabel : card.dataset.windowsLabel;
+      if (platformLabel) {
         const arrow = document.createElement("span");
         arrow.className = "inter-diagonal";
         arrow.setAttribute("aria-hidden", "true");
         arrow.textContent = "↑";
-        link.append(card.dataset.androidLabel + " ", arrow);
+        link.append(platformLabel + " ", arrow);
       } else {
         link.textContent = downloads.closest(".primary-only") ? (label === "Android APK" ? "下载 Android 版 ↗" : "下载 Windows 版 ↗") : label + " ↓";
       }

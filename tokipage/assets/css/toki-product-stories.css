@@ -130,7 +130,7 @@
 .showcase-library .showcase-art span:nth-child(2) { transform:translate(26%,-10%) rotate(13deg); background:repeating-linear-gradient(146deg,#81c8cb 0 8%,#195054 8% 16%); }
 .showcase-library .showcase-art span:nth-child(3) { transform:translate(3%,9%) rotate(-4deg); background:radial-gradient(circle at 42% 56%,#ffe4a8 0 13%,#db8c4d 14% 27%,#8c4860 28% 38%,#45263d 39%); }
 .product-end { background:#080808; padding:clamp(36px,5vw,90px) 0; }
-.product-end-card { width:min(1180px,calc(100% - clamp(36px,9vw,150px))); margin-inline:auto; min-height:clamp(235px,26vw,370px); padding:36px 18px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:clamp(22px,3vw,36px); text-align:center; color:#fff; background:#202020; border-radius:14px; }
+.product-end-card { width:calc(100% - 2 * var(--toki-frame-gutter)); margin-inline:auto; min-height:clamp(235px,26vw,370px); padding:36px 18px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:clamp(22px,3vw,36px); text-align:center; color:#fff; background:#202020; border-radius:14px; }
 .product-end-card h2 { font-size:clamp(1.65rem,4.3vw,3.75rem); line-height:1.08; margin:0; letter-spacing:-.045em; }
 .product-end-card .button { color:#fff; background:#3c3c3c; padding-inline:1.3em; }
 .product-end-card .button:hover { background:#555; }
@@ -145,7 +145,7 @@
 
 #software-downloads { scroll-margin-top:100px; }
 footer.toki-footer#about { display:block; margin:0; padding:clamp(42px,6vw,100px) 0 clamp(26px,3.5vw,54px); border-top:1px solid #252525; background:#050505; color:#ededed; color-scheme:dark; }
-.toki-footer-inner { width:min(1180px,calc(100% - clamp(36px,9vw,150px))); margin-inline:auto; }
+.toki-footer-inner { width:calc(100% - 2 * var(--toki-frame-gutter)); margin-inline:auto; }
 .toki-footer-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,5vw,86px); }
 .toki-footer-columns h2 { color:#a1a1a1; font-size:.9rem; margin:0 0 .8rem; }
 .toki-footer-columns ul { list-style:none; margin:0; padding:0; }
@@ -160,3 +160,28 @@ footer.toki-footer#about { display:block; margin:0; padding:clamp(42px,6vw,100px
  .toki-footer-meta { row-gap:18px; }
  .toki-footer-credit { grid-row:2; grid-column:1/-1; justify-self:start; text-align:left; }
 }
+
+/* One frame for the masthead, footer and download panel. */
+:root {
+  --toki-frame-gutter:max(calc((100% - 1180px) / 2), calc(clamp(36px,9vw,150px) / 2));
+  --toki-mast-block:max(calc((var(--toki-mast-pad) + 6px) / 2), env(safe-area-inset-top));
+}
+body .top-wrap { padding-block:var(--toki-mast-block); }
+body .top.shell {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  padding-block:0;
+  padding-inline:var(--toki-frame-gutter);
+}
+body .top-primary { grid-column:1; justify-self:start; }
+body .top .github { grid-column:2; display:flex; align-items:center; justify-content:flex-end; }
+body .top .app-menu > summary { display:flex; align-items:center; }
+body .top-wrap .mega-panel { padding-inline:var(--toki-frame-gutter); }
+body.product-page { --product-nav-height:calc(var(--compact-mast-height) + 2 * var(--toki-mast-block)); }
+[data-android-label] [data-downloads] .filled { font-family:Inter,sans-serif; font-variant-numeric:tabular-nums; }
+
+/* Continue each product story's canvas behind the download card. */
+.theme-music { --toki-story-surface:#121212; }
+.theme-fonts { --toki-story-surface:#f1ebf7; }
+.theme-note { --toki-story-surface:#fffdf9; }
+.product-page :is(.music-story,.type-story,.note-story,.product-end) { background:var(--toki-story-surface); }
