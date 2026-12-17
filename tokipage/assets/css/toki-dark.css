@@ -167,3 +167,81 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 }
 .product-page .product-hero .product-inner { z-index:1; }
 .product-page main :is(.note-story,.type-story,.music-story) { position:relative; z-index:1; background:transparent; }
+
+/* The disclosure overlays the card; it must not create a second grid row. */
+.music-story .memory-card > .memory-more {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+.music-story .memory-card > .memory-more summary,
+.music-story .memory-card > .memory-more[open] .feature-back { pointer-events:auto; }
+.music-story .memory-copy { grid-area:1/1; place-self:center; margin:0; text-align:center; }
+
+.toki-footer-meta .toki-footer-year { grid-column:2; grid-row:1; text-align:center;justify-self:center; white-space:nowrap; }
+.toki-footer-year a { text-decoration:none; }
+.toki-footer-year a:hover { text-decoration:underline; }
+.credits-main { width:min(700px,calc(100% - 40px)); min-height:55svh; margin:auto; padding:60px 0; }
+.credits-main li { margin:0 0 .7em; }
+.credits-main a { text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:385px) {
+  .toki-footer-meta .toki-footer-year { grid-column:1/-1;grid-row:2; }
+}
+
+/* Feature art stays in its original column when the details open. */
+.feature-copy-left .feature-back {
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  grid-template-areas:"copy visual";
+}
+@media(max-width:720px) {
+  .feature-card:not(.feature-centered) .feature-back {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"copy" "visual";
+  }
+}
+
+/* Crossfade the two faces on the same canvas. Only the picture scales. */
+@media(prefers-reduced-motion:no-preference) {
+  @supports selector(details::details-content) {
+    .feature-more::details-content {
+      content-visibility:hidden;
+      transition:content-visibility 240ms allow-discrete;
+    }
+    .feature-more[open]::details-content { content-visibility:visible; transition-duration:0s; }
+    .feature-card > .feature-face,
+    .memory-card > :is(.memory-art,.memory-copy) {
+      visibility:visible;
+      opacity:1;
+      transition:opacity 220ms ease,visibility 0s;
+    }
+    .feature-card:has(.feature-more[open]) > .feature-face,
+    .memory-card:has(.feature-more[open]) > :is(.memory-art,.memory-copy) {
+      visibility:hidden;
+      opacity:0;
+      transition-delay:0s,220ms;
+    }
+    .feature-more .feature-back { opacity:0;transition:opacity 220ms ease; }
+    .feature-more[open] .feature-back { opacity:1; }
+    .feature-more .feature-back .feature-visual {
+      scale:.95;
+      transition:scale 240ms cubic-bezier(.2,.75,.3,1);
+    }
+    .feature-more[open] .feature-back .feature-visual { scale:1; }
+    @starting-style {
+      .feature-more[open] .feature-back { opacity:0; }
+      .feature-more[open] .feature-back .feature-visual { scale:.95; }
+    }
+  }
+  @supports not selector(details::details-content) {
+    .feature-more[open] .feature-back { animation:toki-detail-fade 200ms ease both; }
+    .feature-more[open] .feature-back .feature-visual { animation:toki-picture-grow 230ms ease-out both; }
+  }
+}
+@keyframes toki-detail-fade { from{opacity:0} to{opacity:1} }
+@keyframes toki-picture-grow { from{scale:.95} to{scale:1} }
+
+/* Leave the product hero alone; reduce the display headlines on feature cards. */
+.feature-card .feature-copy h3 { font-size:clamp(1.025rem,2.625vw,2.7rem); letter-spacing:-.048em; line-height:1.12; }
+.music-story .memory-copy h3 { font-size:clamp(1.2rem,3vw,2.8rem); letter-spacing:-.048em; line-height:1.12; }
+@media(max-width:360px) { .music-story .memory-copy h3 { font-size:1rem; } }
