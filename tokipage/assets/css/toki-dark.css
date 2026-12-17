@@ -24,7 +24,7 @@ body .note-story, body .type-story { color:#f5f2f7; color-scheme:dark; }
 .feature-more summary { color:#f2f3f7; background:#41434e; }
 .feature-more summary:hover { background:#54586a; }
 .feature-more summary:focus-visible { outline-color:#b5bcff; }
-.stage-lyrics figcaption,.feature-specimen figcaption { color:#d1c8d8; }
+.feature-specimen figcaption { color:#d1c8d8; }
 .feature-specimen { background:#201a26; box-shadow:0 11px 30px #0b071450; }
 .feature-specimen img { filter:none; }
 .music-story .memory-card {
@@ -117,7 +117,6 @@ body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 .feature-back .feature-specimen figcaption { padding:0 16px 14px; }
 .feature-back .stage-lyrics { width:100%; }
 .feature-back .stage-lyrics-screen { grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); }
-.feature-back .stage-lyrics-lines strong { font-size:clamp(1.1rem,3vw,2.8rem); }
 .feature-back .stage-library { width:min(100%,460px); }
 @media(max-width:720px) {
   .feature-back .feature-image-window { width:min(78%,280px); }
@@ -252,13 +251,14 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 @media(max-width:360px) { .music-story .memory-copy h3 { font-size:1rem; } }
 
 /* Decorative product heroes. Keep the original silhouettes fixed and the copy legible. */
-.prism-flow { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.prism-flow path {
-  stroke-width:13; stroke-dasharray:13 112; opacity:.56;
-  animation:toki-prism-flow var(--lap) linear var(--phase) infinite;
+/* The existing colors breathe without adding strokes or moving the background. */
+@media(prefers-reduced-motion:no-preference) {
+  .music-prism { animation:toki-prism-color 7s ease-in-out infinite alternate; }
 }
-.prism-flow path:nth-child(2n) { stroke-width:19; opacity:.48; animation-direction:reverse; }
-@keyframes toki-prism-flow { from { stroke-dashoffset:0; } to { stroke-dashoffset:-125; } }
+@keyframes toki-prism-color {
+  from { filter:brightness(.86) saturate(.86); }
+  to { filter:brightness(1.18) saturate(1.24); }
+}
 
 .product-note .product-hero-backdrop .companion-decoration::before {
   content:""; position:absolute; inset:0;
@@ -291,53 +291,68 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
   .font-stream::after { background:radial-gradient(ellipse 66% 36% at 50% 43%,#22142bf5 5%,#22142bbd 50%,transparent 100%); }
 }
 @media(prefers-reduced-motion:reduce) {
-  .prism-flow { display:none; }
   .font-stream-belt { animation:none; transform:translateX(calc(-3vw * var(--row))); }
   .font-stream-lane:nth-child(even) .font-stream-belt { transform:translateX(-14vw); }
 }
 
 /* The software feature illustrations demonstrate motion without adding controls or audio. */
-.stage-lyrics-lines { display:grid; overflow:hidden; }
-.demo-lyric-line { grid-area:1/1; display:grid; align-self:center; gap:.4rem; min-width:0; }
-.demo-lyric-line:not(:first-child) { visibility:hidden; }
-.demo-lyric-line strong { overflow-wrap:anywhere; }
-.demo-lyric-next { opacity:.64; }
+.feature-player .stage-signal { position:relative; isolation:isolate; }
+.feature-player .stage-signal img { position:relative; z-index:1; }
+.feature-player .stage-signal::before,
+.feature-player .stage-signal::after {
+  content:""; position:absolute; inset:0; border:1px solid #99dfff;
+  border-radius:50%; pointer-events:none; transform-origin:50% 50%;
+}
+.feature-player .stage-signal::before { transform:scale(1.35); opacity:.16; }
+.feature-player .stage-signal::after { transform:scale(1.68); opacity:.08; border-color:#aaaaff; }
+.stage-lyrics-lines {
+  --lyric-step:clamp(3.35rem,6.4vw,5.8rem);
+  position:relative; display:block; block-size:calc(2.55 * var(--lyric-step)); overflow:hidden;
+  mask-image:linear-gradient(transparent 0%,#000 20% 80%,transparent 100%);
+}
+.demo-lyric-track { position:absolute; inset-inline:0; top:calc(50% - 1.5 * var(--lyric-step)); }
+.demo-lyric-line {
+  box-sizing:border-box; height:var(--lyric-step); display:grid; align-content:center;
+  justify-items:start; gap:.16rem; opacity:.42; line-height:1.14;
+}
+.demo-lyric-line strong { font-size:clamp(.85rem,2.3vw,2.1rem); line-height:1.08; overflow-wrap:anywhere; }
+.demo-lyric-line span { font-size:clamp(.66rem,1.2vw,1rem); }
+.demo-start { opacity:1; }
 @media(prefers-reduced-motion:no-preference) {
-  .feature-player .feature-face .stage-signal { isolation:isolate; position:relative; }
-  .feature-player .feature-face .stage-signal::before,
-  .feature-player .feature-face .stage-signal::after {
-    content:""; position:absolute; z-index:-1; inset:0; border:1.5px solid #8bdbff;
-    border-radius:50%; pointer-events:none; animation:toki-signal-ripple 5.8s ease-in-out infinite alternate;
-  }
-  .feature-player .feature-face .stage-signal::after { animation-delay:-2.9s; border-color:#a0a9ff; }
-  .demo-lyric-line {
-    --beat:-.9s; visibility:visible;
-    animation:toki-lyric-line 12s linear var(--beat) infinite;
-  }
-  .demo-lyric-line:nth-child(2) { --beat:-8.9s; }
-  .demo-lyric-line:nth-child(3) { --beat:-4.9s; }
+  .feature-player .stage-signal::before,
+  .feature-player .stage-signal::after { animation:toki-signal-ripple 5.8s ease-in-out infinite alternate; }
+  .feature-player .stage-signal::after { animation-delay:-2.9s; }
+  .demo-lyric-track { animation:toki-lyric-scroll 12s cubic-bezier(.25,.62,.3,1) infinite; }
+  .demo-lyric-line { animation:toki-lyric-line 12s linear var(--lyric-phase) infinite; }
   .demo-lyric-line strong {
     color:transparent;
-    background:linear-gradient(#fff 0 0) left center / 0% 100% no-repeat, #f6d7d1a6;
+    background:linear-gradient(#fff 0 0) left center / 0% 100% no-repeat, #f7cfca;
     -webkit-background-clip:text; background-clip:text;
-    animation:toki-lyric-progress 12s linear var(--beat) infinite;
+    animation:toki-lyric-progress 12s linear var(--lyric-phase) infinite;
   }
   .feature-library .stage-library i { animation:toki-cover-cycle 12s cubic-bezier(.32,.03,.24,1) infinite; }
   .feature-library .stage-library i:nth-child(2) { animation-delay:-8s; }
   .feature-library .stage-library i:nth-child(3) { animation-delay:-4s; }
 }
 @keyframes toki-signal-ripple {
-  from { transform:scale(1.1); opacity:.32; }
-  to { transform:scale(2.35); opacity:.025; }
+  from { transform:scale(1.16); opacity:.44; }
+  to { transform:scale(2.34); opacity:.04; }
+}
+@keyframes toki-lyric-scroll {
+  0%,27% { transform:translateY(0); }
+  33.333%,60.333% { transform:translateY(calc(-1 * var(--lyric-step))); }
+  66.666%,93.666% { transform:translateY(calc(-2 * var(--lyric-step))); }
+  100% { transform:translateY(calc(-3 * var(--lyric-step))); }
 }
 @keyframes toki-lyric-line {
-  0% { transform:translateY(.65rem); opacity:0; visibility:visible; }
-  5%,28% { transform:translateY(0); opacity:1; }
-  33.33%,100% { transform:translateY(-.65rem); opacity:0; visibility:hidden; }
+  0%,27% { opacity:1; }
+  33.333%,93.666% { opacity:.42; }
+  100% { opacity:1; }
 }
 @keyframes toki-lyric-progress {
-  0%,5% { background-size:0% 100%; }
-  29%,100% { background-size:100% 100%; }
+  0%,2% { background-size:0% 100%; }
+  26%,93.66% { background-size:100% 100%; }
+  93.67%,100% { background-size:0% 100%; }
 }
 @keyframes toki-cover-cycle {
   0%,24%,100% { z-index:1; transform:translate(-32%,3%) rotate(-12deg); }
@@ -373,4 +388,13 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 .memory-card .stage-library i:nth-child(3) {
   background:radial-gradient(circle at 69% 29%,#ffedaa 0 9%,transparent 10%),
     linear-gradient(149deg,#202548 0 44%,#7779ac 44% 56%,#a197d5 56% 64%,#514477 64% 100%);
+}
+
+/* Companion apps use the same feature canvas, with original, product-specific illustrations. */
+.feature-abstract { display:block; width:min(100%,445px); height:auto; overflow:visible; }
+.feature-back .feature-abstract { width:min(100%,470px); }
+.feature-card .feature-abstract { filter:drop-shadow(0 13px 20px #110a2490); }
+.feature-player .feature-copy { position:relative; z-index:1; }
+@media(max-width:720px) {
+  .feature-abstract,.feature-back .feature-abstract { width:min(100%,285px); }
 }
