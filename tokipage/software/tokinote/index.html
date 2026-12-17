@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&amp;display=swap">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=8">
+<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=9">
 <script src="/tokipage/assets/js/toki-releases.js?v=3" defer></script>
 <script src="/tokipage/assets/js/toki-menu.js?v=3" defer></script>
 </head>
@@ -31,10 +31,15 @@
 <div class="product-version"><button type="button" id="refresh" class="product-refresh" hidden>刷新版本</button></div>
 <p id="release-status" role="status">显示上次核对的正式版。</p></div>
 </section>
-<section class="product-feature shell" aria-labelledby="feature-title"><h2 id="feature-title">功能</h2><p class="product-description">用笔记收集想法，用相册整理图片。需要静下来做一件事时，打开专注计时。</p><div class="feature-grid">
-<article><h3>笔记</h3><p>写下一闪而过的想法，按分组整理。</p></article>
-<article><h3>相册</h3><p>从笔记中集中查看照片。</p></article>
-<article><h3>专注</h3><p>用计时和统计回顾自己的专注时间。</p></article>
+<section class="note-story" aria-labelledby="feature-title">
+<div class="story-shell">
+  <header class="story-head"><p class="story-eyebrow">TokiNote 的日常</p><h2 id="feature-title">记下生活，<br>留点时间给自己。</h2><p>笔记、照片和专注计时，各有自己的位置。</p></header>
+  <div class="note-stories">
+    <article class="note-example note-editor"><div class="story-text"><span class="note-label">01 · 笔记</span><h3>记下来，就找得到。</h3><p>写一段日记，给它分组或置顶。要回头找时，直接搜笔记内容。</p></div><img loading="lazy" decoding="async" src="/tokipage/assets/art/product/note-editor.webp" width="640" height="1428" alt="TokiNote Android 编辑页：带封面、标题和正文的示例日记"></article>
+    <article class="note-example note-album"><div class="story-text"><span class="note-label">02 · 相册</span><h3>把照片放回生活里。</h3><p>在相册浏览本机照片，也能在笔记里留下对应的图像。</p></div><img loading="lazy" decoding="async" src="/tokipage/assets/art/product/note-album.webp" width="640" height="1428" alt="TokiNote Android 相册页：按日期排列的三张示例图片"></article>
+    <article class="note-example note-focus"><div class="story-text"><span class="note-label">03 · 专注</span><h3>专注一段，休息一下。</h3><p>设置专注与休息时长，再回顾自己的专注记录。</p></div><img loading="lazy" decoding="async" src="/tokipage/assets/art/product/note-focus.webp" width="640" height="1428" alt="TokiNote Android 专注页：可开始的 45 分钟倒计时"></article>
+  </div>
+  <p class="note-shot-credit"><a href="https://github.com/ichiyotsu/TokiNote/tree/f7f2bbf2f15e033d17b24a47406d5dd14dd780da/screenshots">真实 Android 界面截图 · 来自较早版本</a></p>
 </div></section>
 </main>
 <footer class="shell" id="about"><span>关于 TokiPage</span><a href="https://github.com/ichiyotsu">ichiyotsu <span aria-hidden="true">↗</span></a></footer>

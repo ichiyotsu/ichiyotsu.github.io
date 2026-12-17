@@ -287,3 +287,61 @@ body .top-wrap.is-scrolled .top.shell:not(:has(.app-menu[open])){background:tran
 }
 .theme-fonts .product-actions.primary-only .filled{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
 .inter-diagonal{display:inline-block;font-family:Inter,sans-serif;line-height:1;transform:rotate(45deg)}
+.music-wordmark img{width:.94em;height:.94em;flex:none}
+.theme-music [data-android-label] .product-actions .filled{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+
+/* Editorial product introductions. Sections intentionally keep their own visual language. */
+.story-shell{width:min(1180px,calc(100% - clamp(36px,9vw,150px)));margin-inline:auto;padding-block:clamp(54px,8vw,112px)}
+.story-head{margin-bottom:clamp(28px,6vw,76px)}
+.story-eyebrow{font-size:clamp(.83rem,1.25vw,1.1rem);margin:0 0 1em}
+.story-head h2{font-size:clamp(2.5rem,6vw,6rem);letter-spacing:-.075em;line-height:1.06;margin:0}
+.story-head>p:last-child:not(.story-eyebrow){font-size:clamp(.99rem,1.65vw,1.24rem);line-height:1.55;max-width:48ch;margin:1.1rem 0 0}
+.note-story{background:#fffdf9;color:#282622;color-scheme:light}
+.note-story .story-eyebrow{color:#746c62}
+.note-story .story-head>p:last-child{color:#676058}
+.note-stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.note-example{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:space-between;min-height:410px;overflow:hidden;border:1px solid #ece8df;border-radius:14px;background:#f7f5ef;color:#292721;padding:clamp(20px,3.3vw,42px) clamp(20px,3.3vw,42px) 0}
+.note-editor{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(200px,.62fr);align-items:center;gap:clamp(18px,6vw,70px);background:#f8efe5}
+.note-album{background:#f7f3fb}.note-focus{background:#edf4ef}
+.note-example h3{font-size:clamp(1.46rem,2.65vw,2.6rem);line-height:1.16;margin:.45rem 0}
+.note-example p{color:#5b554e;margin:.55em 0 1.35rem;max-width:26rem}
+.note-label{display:inline-block;font-size:.81rem;color:#605953;border:1px solid #cfc7bc;border-radius:5px;padding:.24em .48em}
+.note-example img{display:block;width:min(100%,290px);height:390px;object-fit:cover;object-position:top;align-self:center;margin-inline:auto;border-radius:19px 19px 0 0;box-shadow:0 12px 28px #211e1a26}
+.note-editor img{width:min(100%,326px);height:426px;align-self:end}
+.note-shot-credit{font-size:.82rem;color:#6d665d;margin:1rem 0 0}
+.note-shot-credit a{text-decoration:underline;text-underline-offset:3px}
+.type-story{background:#f1ebf7;color:#211929;color-scheme:light;overflow:hidden}
+.type-story .story-eyebrow{display:table;margin-bottom:1.4rem;padding:.4em .8em;background:#25192e;color:white;transform:rotate(-3deg)}
+.type-story .story-head h2{font-size:clamp(2.7rem,7.7vw,7.9rem)}
+.type-collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,38px);padding:1% 1% 4%}
+.type-cut{position:relative;display:grid;align-content:start;border:2px solid #2c1e38;padding:clamp(17px,2.8vw,37px);box-shadow:6px 7px #322244;background:#fffbef}
+.type-cut::before{position:absolute;content:"";top:-14px;width:74px;height:23px;right:20px;background:#e9d8acaa;transform:rotate(9deg);border-inline:1px dashed #af8a4d88}
+.type-cut-search{grid-column:1/8;transform:rotate(-2deg)}
+.type-cut-preview{grid-column:8/13;margin-top:5%;transform:rotate(2.5deg);background:#d6bee9}
+.type-cut-save{grid-column:3/12;transform:rotate(-1.4deg);background:#eee0a8}
+.type-index{font-size:.83rem;letter-spacing:.09em}
+.type-cut h3{font-size:clamp(1.6rem,3.5vw,3.25rem);line-height:1.05;letter-spacing:-.055em;margin:.3em 0}
+.type-cut p{margin:.3em 0 1.2rem;max-width:42ch}
+.type-cut figure{margin:0;padding:.8rem .75rem .55rem;background:#fff;border:1px solid #37264242;min-width:0}
+.type-cut figure img{display:block;width:100%;height:auto;margin:.35rem 0 .6rem}
+.type-cut figure figcaption,.type-shot-credit{font-size:.8rem;color:#554664}
+.type-story .music-release-info #release-status,.type-story .music-release-info .product-refresh,.type-story .music-release-info a{color:#322341}
+.music-story{background:#121212;color:#fafafa;color-scheme:dark}
+.music-story .story-eyebrow{color:#a5bbee}
+.music-chapters{border-top:1px solid #414146}
+.music-chapter{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,4.4fr);gap:clamp(11px,4vw,60px);padding:clamp(28px,4.6vw,60px) 0;border-bottom:1px solid #414146}
+.chapter-count{font-size:clamp(1.6rem,4.1vw,3.6rem);letter-spacing:-.05em;color:#acb7d1}
+.music-chapter .story-eyebrow{margin-bottom:.35rem}
+.music-chapter h3{font-size:clamp(1.65rem,3.8vw,4.15rem);line-height:1.12;letter-spacing:-.053em;margin:.1em 0 .3em}
+.music-chapter div>p:last-child{color:#cdcdd2;max-width:40rem;margin:0}
+.music-story .music-release-info{margin:1.5rem 0 0}
+.music-story .music-release-info #release-status,.music-story .music-release-info .product-refresh,.music-story .music-release-info a{color:#e6e6ed}
+.music-story a:focus-visible,.music-story button:focus-visible{outline-color:white}
+@media(max-width:720px){
+ .note-stories{grid-template-columns:1fr}
+ .note-editor{display:flex;grid-column:auto}
+ .note-example img{height:340px}
+ .type-collage{display:grid;grid-template-columns:1fr;gap:30px;padding-inline:3%}
+ .type-cut{grid-column:auto;margin:0}
+}
+.type-cut figure img{filter:brightness(0)}
