@@ -1,0 +1,92 @@
+/* TokiNote: roomy screenshot-led chapters on warm paper. */
+.note-story .note-stories {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 38px);
+}
+.note-story .note-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "visual copy";
+  align-items: center;
+  gap: clamp(24px, 5vw, 78px);
+  min-height: 0;
+  padding: clamp(30px, 4.6vw, 68px);
+  border-radius: clamp(20px, 2.5vw, 34px);
+}
+.note-example .story-text { grid-area: copy; }
+.note-example .note-visual { grid-area: visual; margin: 0; }
+.note-story .note-example img {
+  width: clamp(158px, 20vw, 250px);
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px #22212b23, 0 16px 38px #211e1a25;
+}
+.note-story .note-example h3 {
+  font-size: clamp(1.58rem, 3.6vw, 3.3rem);
+  letter-spacing: -.05em;
+}
+.note-story .note-example p { margin: .7rem 0 0; line-height: 1.62; }
+
+/* Music Memories: original, non-interactive cover art frames the story. */
+.music-story .memory-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: clamp(430px, 57vw, 685px);
+  margin-top: clamp(34px, 5vw, 64px);
+  padding: 64px 26px;
+  border-radius: clamp(20px, 2.7vw, 38px);
+  background: radial-gradient(ellipse at 50% 49%, #fff 8%, #f2f1f4 57%, #e6e5eb);
+  color: #1a191d;
+}
+.memory-copy { position: relative; z-index: 1; text-align: center; }
+.music-story .memory-copy .story-eyebrow { margin: 0 0 .62em; color: #51505a; }
+.memory-copy h3 {
+  font-size: clamp(2.4rem, 6vw, 5.6rem);
+  line-height: 1.04;
+  letter-spacing: -.068em;
+  margin: 0;
+}
+.memory-copy p:last-child {
+  color: #474653;
+  font-size: clamp(.95rem, 1.7vw, 1.3rem);
+  margin: 1.1em 0 0;
+}
+.memory-art { position: absolute; inset: 0; pointer-events: none; }
+.memory-art span {
+  position: absolute;
+  width: var(--size, 16%);
+  aspect-ratio: 1;
+  border-radius: 9%;
+  box-shadow: 0 8px 20px #2422391c, inset 0 0 0 1px #ffffff28;
+  transform: rotate(var(--tilt, 0deg));
+}
+.memory-art span:nth-child(1) { left: 6%; top: -12%; --size: 15%; --tilt: -9deg; background: repeating-radial-gradient(ellipse at 61% 55%, #9bc5df 0 2%, #19394e 3% 7%, #538aaa 8% 10%); }
+.memory-art span:nth-child(2) { left: 33%; top: -13%; --size: 20%; --tilt: 7deg; background: repeating-linear-gradient(137deg, #fbd989 0 5%, #6c4829 6% 7%, #b58141 8% 14%, #f5bd66 15% 19%); }
+.memory-art span:nth-child(3) { right: 12%; top: -9%; --size: 17%; --tilt: -7deg; background: radial-gradient(circle at 45% 46%, #efd1ff 0 12%, #9b4fe6 13% 24%, #4235a1 25% 42%, #301265 43% 51%, #c488f8 52%); }
+.memory-art span:nth-child(4) { left: -7%; top: 34%; --size: 21%; --tilt: 9deg; background: repeating-conic-gradient(from 45deg at 12% 50%, #ff8679 0deg 18deg, #c72055 18deg 38deg, #fcad75 38deg 46deg); }
+.memory-art span:nth-child(5) { right: -7%; top: 42%; --size: 21%; --tilt: -10deg; background: repeating-linear-gradient(35deg, #61d5b6 0 6%, #006b80 7% 11%, #124871 11% 17%); }
+.memory-art span:nth-child(6) { left: 11%; bottom: -8%; --size: 16%; --tilt: 8deg; background: repeating-radial-gradient(ellipse at 22% 30%, #f3e7a3 0 6%, #eaba40 6% 12%, #b78724 12% 14%); }
+.memory-art span:nth-child(7) { left: 40%; bottom: -16%; --size: 18%; --tilt: -7deg; background: repeating-linear-gradient(115deg, #3765c0 0 8%, #a7c8fc 9% 14%, #223d86 15% 21%); }
+.memory-art span:nth-child(8) { right: 8%; bottom: -9%; --size: 18%; --tilt: 8deg; background: radial-gradient(circle at 53% 45%, #ffb7cc 0 14%, #fc6f89 15% 27%, #d63d72 28% 40%, #513083 41%); }
+@media (max-width: 720px) {
+  .note-story .note-example {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "visual";
+    padding: clamp(22px, 6vw, 40px);
+    gap: 26px;
+  }
+  .note-story .note-example img { width: clamp(164px, 51vw, 230px); }
+  .music-story .memory-card { min-height: 440px; }
+  .memory-art span { width: max(22%, var(--size)); }
+  .memory-art span:nth-child(1), .memory-art span:nth-child(2), .memory-art span:nth-child(3) { top: -3%; }
+  .memory-art span:nth-child(4), .memory-art span:nth-child(5) { display: none; }
+  .memory-art span:nth-child(6), .memory-art span:nth-child(7), .memory-art span:nth-child(8) { bottom: -5%; }
+  .memory-copy h3 { letter-spacing: -.055em; }
+}
+@media (max-width: 360px) {
+  .memory-copy h3 { font-size: 2rem; }
+}
