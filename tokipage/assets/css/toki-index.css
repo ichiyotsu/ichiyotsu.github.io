@@ -1,5 +1,5 @@
 @font-face{font-family:"Google Sans";src:url("../fonts/google-sans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Toki Han";src:url("../fonts/toki-han-700-v4.otf") format("opentype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Toki Han";src:url("../fonts/toki-han-700-v5.otf") format("opentype");font-style:normal;font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--bg:#f8f6f0;--panel:#fffdf8;--ink:#191b16;--sub:#4a5044;--line:#d9dbd0;--nav:#efeee5;--green:#294638;--white:#fff;--lilac:#e7dcff;--lime:#d9edb7;--peach:#ffdfcf;--blue:#d7e9f3;--tile-ink:#1a2420;font:700 100%/1.55 "Google Sans","Toki Han","Noto Sans SC","Source Han Sans SC",sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1e19;--panel:#242821;--ink:#f1f3e9;--sub:#c0c7b7;--line:#43483d;--nav:#2e3429;--green:#d5ebc6;--white:#182619;--lilac:#4d3d62;--lime:#364a29;--peach:#5b3b32;--blue:#2c4551;--tile-ink:#f6f5ef}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}[hidden]{display:none!important}a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}.skip{position:absolute;left:.5rem;top:.5rem;transform:translateY(-200%);background:var(--panel);padding:.6rem 1rem;z-index:5}.skip:focus{transform:none}.shell{width:min(1120px,calc(100% - 40px));margin-inline:auto}.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;min-height:86px}.brand{font-size:1.35rem;letter-spacing:-.04em;justify-self:start}.brand span{color:var(--green)}nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--nav)}nav a{display:block;padding:9px 18px;border-radius:999px;color:var(--sub)}nav a[aria-current]{background:var(--green);color:var(--white)}.github{justify-self:end;font-size:.9rem}.github:hover,.more:hover,footer a:hover{text-decoration:underline;text-underline-offset:.25em}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:1rem;align-items:center;min-height:440px;padding:clamp(26px,6vw,76px);border:1px solid var(--line);border-radius:42px;background:var(--panel);overflow:hidden}.eyebrow{display:flex;align-items:center;gap:.65rem;font-size:.78rem;color:var(--green);letter-spacing:.16em;margin:0 0 .8rem}.eyebrow span{height:.62rem;width:.62rem;border-radius:50%;background:currentColor}.hero h1,.catalog-intro h1{font-size:clamp(2.4rem,5.7vw,5rem);letter-spacing:-.045em;line-height:1.15;margin:0}.lead{color:var(--sub);font-size:clamp(1rem,1.8vw,1.16rem);margin:1rem 0 1.6rem}.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:999px;line-height:1.25;white-space:nowrap;font-size:.92rem}.solid{background:var(--green);color:var(--white)}.filled{background:var(--ink);color:var(--panel)}.solid:hover,.filled:hover{opacity:.82}.outline{border-color:var(--line);background:var(--panel);color:var(--ink)}.outline:hover{border-color:var(--green)}.art{position:relative;width:min(100%,315px);aspect-ratio:1;justify-self:center}.tile{position:absolute;display:grid;place-items:center;width:60%;aspect-ratio:1;border-radius:32%;color:var(--tile-ink);font-size:clamp(2rem,6vw,4.8rem);line-height:1;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.tile.music{background:var(--lilac);top:0;left:6%;transform:rotate(-13deg)}.tile.type{background:var(--lime);top:21%;right:1%;transform:rotate(12deg)}.tile.note{background:var(--blue);bottom:0;left:17%;transform:rotate(-8deg)}.news{padding:clamp(28px,5vw,60px) 0}.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 1rem}.news-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1rem .4rem;border-top:1px solid var(--line)}.news-row:last-child{border-bottom:1px solid var(--line)}.news-row:hover{background:var(--nav)}.news-row h3{font-size:1.08rem;margin:0}.news-row h3 span{display:inline-block;margin-left:.35rem;color:var(--green);font-size:.78rem}.news-row p{margin:.25rem 0 0;color:var(--sub);font-size:.94rem}.bullet,.app-mark{display:grid;place-items:center;border-radius:18px;width:48px;aspect-ratio:1;font-size:1.4rem}.app-mark{width:62px;font-size:1.85rem;background:var(--tone);color:var(--tile-ink)}.lilac{--tone:var(--lilac)}.lime{--tone:var(--lime)}.blue{--tone:var(--blue)}.peach{--tone:var(--peach)}.bullet{background:var(--tone);color:var(--tile-ink)}.catalog-intro{padding:clamp(28px,6vw,70px) 0 1.6rem}.catalog-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;color:var(--sub);font-size:.88rem}.catalog-meta p{margin:0}.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:3rem}.app-card{padding:clamp(20px,4vw,30px);background:var(--panel);border:1px solid var(--line);border-radius:28px;display:flex;flex-direction:column}.card-top{display:flex;justify-content:space-between;align-items:start;gap:1rem}.version{padding:.35rem .7rem;border-radius:999px;background:var(--tone);color:var(--tile-ink);font-size:.9rem}.category{margin:1rem 0 .05rem;color:var(--sub);font-size:.8rem}.app-card h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0;letter-spacing:-.035em}.card-copy{color:var(--sub);margin:.35rem 0 1.3rem}.card-links{margin-top:auto}.downloads{display:flex;gap:.55rem;flex-wrap:wrap}.more{min-height:44px;display:inline-flex;align-items:center;font-size:.88rem;gap:.4rem;color:var(--sub);margin-top:.4rem}footer{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0 1.7rem;border-top:1px solid var(--line);color:var(--sub)}
@@ -106,4 +106,101 @@ main.shell{margin-top:14px}
 .top nav .mega-group .mega-product:hover{background:#303030}
 .mega-product span{font-size:.87em}
 @media(max-width:620px){.mega-panel{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;border-radius:0 0 24px 24px;padding-top:10px}.top nav .mega-group .mega-product{font-size:1.14rem;min-height:42px}.mega-group>p,.top nav .mega-group a.mega-heading{margin-bottom:.5rem}}
+
+/* Product pages only: wide gradient cover, left lockup and download shelf. */
+.product-page{--product-nav-height:clamp(76px,8.5vw,114px);--hero-inset:clamp(28px,4vw,92px);--hero-top:#070812;--hero-bottom:#091847;--hero-side:#050421;--hero-badge:#084eac;--hero-accent:#38baf3;--hero-ink:#091623}
+.product-page.theme-music{--hero-top:#0d0714;--hero-bottom:#40125b;--hero-side:#150932;--hero-badge:#702ab4;--hero-accent:#e2adff;--hero-ink:#240d35}
+.product-page.theme-fonts{--hero-top:#111007;--hero-bottom:#3b2907;--hero-side:#1c1707;--hero-badge:#8b410c;--hero-accent:#ffd181;--hero-ink:#261605}
+.product-page .top-wrap,.product-page .top.shell:not(:has(.app-menu[open])){background:var(--hero-top)}
+.product-page main.shell{width:100%;max-width:none;margin:0}
+.product-page .product-hero{display:block;min-height:calc(100svh - var(--product-nav-height));border:0;border-radius:0;background:linear-gradient(158deg,var(--hero-top) 0%,var(--hero-side) 43%,var(--hero-bottom) 100%);color:white;padding:0;text-align:left}
+.product-page .product-hero::before{display:none}
+.product-page .product-inner{position:relative;max-width:none;display:grid;grid-template-rows:minmax(min-content,1fr) auto;min-height:calc(100svh - var(--product-nav-height));margin:0;padding:clamp(38px,8vh,96px) var(--hero-inset) clamp(30px,6vh,80px)}
+.product-lockup{grid-row:1;align-self:center;justify-self:start;max-width:100%;position:relative;z-index:1;margin:0 0 1.5rem}
+.product-page .product-hero h1{display:flex;align-items:baseline;flex-wrap:wrap;width:max-content;max-width:100%;gap:0 .22em;margin:0;border-radius:999px;background:var(--hero-badge);color:white;font-size:clamp(2.45rem,5.45vw,5.8rem);line-height:1.04;letter-spacing:-.05em;padding:.24em .43em .28em;text-wrap:initial}
+.product-page .product-hero h1 span{white-space:nowrap}
+.product-tagline{position:relative;display:table;margin:-.35em 0 0 .42em;max-width:100%;padding:.22em .64em;border-radius:999px;background:var(--hero-accent);color:var(--hero-ink);font-size:clamp(1.15rem,2.25vw,2.42rem);line-height:1.22}
+.product-page .product-actions{grid-row:2;justify-content:flex-start;align-items:center;gap:.7rem;margin-left:clamp(0px,1vw,16px)}
+.product-page .product-actions .downloads{justify-content:flex-start;gap:.55rem}
+.product-page .product-actions .button{border-color:transparent;min-height:48px;font-size:clamp(.94rem,1.65vw,1.64rem);padding:.68em 1em}
+.product-page .product-actions .filled{color:var(--hero-ink);background:var(--hero-accent)}
+.product-page .product-actions .outline{color:white;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.065)}
+.product-page .product-actions .outline:hover{background:rgba(255,255,255,.15)}
+.product-page #release-status{color:#edeaf3;opacity:.9;font-size:.81rem;margin:.8rem 0 0 clamp(0px,1vw,16px)}
+.product-page .product-version{justify-content:flex-start;margin:.35rem 0 0 clamp(0px,1vw,16px)}
+.product-page .product-refresh{min-height:32px;padding:3px 10px 3px 0;color:white}
+.product-page .product-actions a:focus-visible,.product-page .product-refresh:focus-visible{outline-color:white}
+.product-page .product-feature .product-description{max-width:680px;margin:0 0 1.25rem;color:var(--sub)}
+.product-page .feature-grid article{border-top:3px solid var(--hero-badge)}
+@media(max-width:620px){
+ .product-page{--product-nav-height:65px;--hero-inset:18px}
+ .product-page .product-inner{min-height:max(505px,calc(100svh - var(--product-nav-height)));padding-top:40px;padding-bottom:25px}
+ .product-page .product-hero h1{font-size:clamp(1.75rem,7.8vw,3.45rem)}
+ .product-lockup{margin-bottom:1.45rem}
+ .product-tagline{font-size:clamp(.95rem,4.2vw,1.45rem);margin-top:-.25em}
+ .product-page .product-actions .button{min-height:44px}
+}
+
+/* TokiFonts uses the centered rectangular lockup from its own reference. */
+.product-page.theme-fonts{--hero-top:#080608;--hero-bottom:#503057;--hero-side:#211527;--hero-badge:#51315b;--hero-accent:#d5acef;--hero-ink:#160c1c}
+.product-page.theme-fonts .product-hero{background:linear-gradient(180deg,var(--hero-top),var(--hero-bottom))}
+.product-page.theme-fonts .product-lockup{justify-self:center;text-align:center}
+.product-page.theme-fonts .product-hero h1{justify-content:center;margin-inline:auto;border-radius:0}
+.product-page.theme-fonts .product-tagline{margin:-.31em auto 0;border-radius:0}
+.product-page.theme-fonts .product-actions,.product-page.theme-fonts .product-version{justify-content:center;margin-left:0}
+.product-page.theme-fonts #release-status{text-align:center;margin-left:0}
+.product-page.theme-fonts .product-actions .button{border-radius:0}
+.product-page.theme-music{--hero-top:#140609;--hero-bottom:#551b2f;--hero-side:#240b18;--hero-badge:#a82b54;--hero-accent:#ffadc4;--hero-ink:#351221}
+
+/* Explicit columns keep the heading and the action shelf on the same grid rail. */
+.product-page .product-inner{grid-template-columns:minmax(0,1fr)}
+.product-page .product-inner>*{grid-column:1}
+/* TokiMusic borrows the current Apple Music contrast and pacing, not its artwork or branding. */
+.product-page.theme-music{--hero-top:#060609;--hero-side:#09090e;--hero-bottom:#09090e;--hero-accent:#f8f8f9;--hero-ink:#121216}
+.product-page.theme-music .product-hero{background:radial-gradient(ellipse at 50% 18%,#141421 0%,#08080d 42%,#060609 76%);text-align:center}
+.product-page.theme-music .product-inner{min-height:calc(100svh - var(--product-nav-height));padding-block:clamp(44px,8vh,96px) clamp(42px,7vh,78px)}
+.product-page.theme-music .product-lockup{justify-self:center;align-self:center;text-align:center;margin:0 auto 1.6rem}
+.music-wordmark{display:flex;align-items:center;justify-content:center;gap:.48em;color:#e1e1e9;font-size:clamp(1.3rem,3vw,2.4rem);letter-spacing:-.03em;margin:0 0 clamp(24px,5vh,58px)}
+.music-wordmark span{font-size:.82em}
+.product-page.theme-music .product-hero h1{display:block;width:auto;margin:0 auto;padding:0;background:none;border-radius:0;font-size:clamp(2.65rem,7.55vw,8.5rem);line-height:1.04;letter-spacing:-.05em;color:#fff}
+.product-page.theme-music .product-actions,.product-page.theme-music .product-version{justify-content:center;margin-left:0}
+.product-page.theme-music #release-status{margin-left:0}
+.music-version{border:1px solid #797982;padding:.18rem .52rem;border-radius:999px;color:#ececf2}
+.music-stage{background:#11111a;color:#fff;padding:clamp(40px,7vw,90px) 0}
+.music-stage-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,7vw,96px);align-items:center}
+.music-kicker{color:#c5c4dc;font-size:.95rem;margin:0 0 .4rem}
+.music-stage-copy h2{font-size:clamp(2.4rem,5.5vw,5rem);letter-spacing:-.04em;line-height:1.1;margin:.45rem 0 1rem}
+.music-stage-copy>p:last-child{max-width:31rem;color:#d4d4e0;font-size:clamp(1rem,1.7vw,1.2rem)}
+.music-player-figure{display:grid;justify-items:center;gap:.8rem;margin:0}
+.music-player-figure figcaption{color:#d4d4e0;font-size:.85rem}
+.music-phone{width:min(100%,270px);background:linear-gradient(#29283a,#13131d);border:5px solid #636378;border-radius:36px;padding:18px;color:white;box-shadow:0 20px 65px #060609}
+.music-phone-top{width:28%;height:5px;margin:0 auto 18px;border-radius:999px;background:#bbbaca}
+.music-cover{position:relative;overflow:hidden;aspect-ratio:1;border-radius:12px;background:linear-gradient(142deg,#31355b,#6981dd 38%,#b2a5da 70%,#182034)}
+.music-cover i{position:absolute;border-radius:50%;width:70%;height:70%;transform:rotate(-20deg);border:1px solid #e6dcff;top:10%;left:23%;background:radial-gradient(circle at 35% 40%,#ded0f8,transparent 57%)}
+.music-cover i:nth-child(2){width:45%;height:45%;top:25%;left:35%;background:none}
+.music-cover i:nth-child(3){width:21%;height:21%;top:37%;left:47%;background:#f0dbf8;border:0}
+.music-phone-copy{display:grid;margin:13px 0}.music-phone-copy span{font-size:.8rem;color:#cccbe0}
+.music-progress{height:4px;background:#6b6a80;border-radius:999px}.music-progress i{display:block;width:55%;height:4px;border-radius:999px;background:#e9e8ff}
+.music-controls{display:flex;justify-content:space-evenly;align-items:center;margin-top:7px;font-size:1.4rem}
+@media(max-width:620px){
+ .product-page.theme-music .product-inner{min-height:max(505px,calc(100svh - var(--product-nav-height)));padding:40px var(--hero-inset) 26px}
+ .product-page.theme-music .product-hero h1{font-size:clamp(2.25rem,10.8vw,3.9rem)}
+ .music-stage-inner{grid-template-columns:1fr;text-align:center}
+ .music-stage-copy>p:last-child{margin-inline:auto}
+}
+
+/* Keep the product block genuinely edge-to-edge even with block-axis alignment support. */
+.product-page .product-hero{place-items:normal}
+.product-page .product-inner{width:100%}
+/* Desktop masthead is half the former height; touch targets stay at least 44px. */
+:root{--compact-mast-height:clamp(38px,4.25vw,57px)}
+.top.shell{min-height:var(--compact-mast-height)}
+.top nav .about-link,.top nav .app-menu>summary,.top nav .app-menu[open]>summary,.top nav .app-menu[data-current]>summary,.top .github{min-height:36px}
+.product-page{--product-nav-height:var(--compact-mast-height)}
+@media(max-width:620px){
+ :root{--compact-mast-height:44px}
+ .top.shell{min-height:44px}
+ .top nav .about-link,.top nav .app-menu>summary,.top nav .app-menu[open]>summary,.top nav .app-menu[data-current]>summary,.top .github{min-height:44px}
+ .product-page{--product-nav-height:44px}
+}
 

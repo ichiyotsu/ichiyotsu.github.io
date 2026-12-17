@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&amp;display=swap">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=5">
+<link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=6">
 <script src="/tokipage/assets/js/toki-releases.js?v=2" defer></script>
 <script src="/tokipage/assets/js/toki-menu.js?v=2" defer></script>
 </head>
-<body>
+<body class="product-page theme-music">
 <a class="skip" href="#main">跳到主要内容</a>
 <div class="top-wrap"><header class="top shell"><a class="brand product-top-brand" href="/tokipage/software/tokimusic/">TokiMusic</a>
 <nav aria-label="主导航"><details class="app-menu" data-current="true">
@@ -25,14 +25,17 @@
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
 <main id="main" class="shell">
 <section class="product-hero product-music lilac" data-app="music" data-repo="tokimusic" aria-labelledby="product-title">
-<div class="product-inner"><span class="product-mark" aria-hidden="true">♫</span>
-<p class="product-brand" id="product-title">TokiMusic</p><h1>听歌，也读歌词。</h1><p class="product-description">把播放器、媒体库和常听的歌放在一起。日文歌词可以突出罗马音，支持逐字时间轴的歌曲还可以跟着节拍读。</p>
+<div class="product-inner"><div class="product-lockup"><p class="music-wordmark"><span aria-hidden="true">♫</span> TokiMusic</p><h1 id="product-title">爱听的歌。<br>照自己的节奏。</h1></div>
 <div class="product-actions"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/tokimusic/releases/download/0.2.1/TokiMusic-0.2.1.apk">Android APK <span aria-hidden="true">↓</span></a></div>
 <a class="button outline" data-release href="https://github.com/ichiyotsu/tokimusic/releases/tag/0.2.1">发布详情 <span aria-hidden="true">↗</span></a></div>
-<div class="product-version"><span>正式版</span><span class="version" data-version>0.2.1</span><button type="button" id="refresh" class="product-refresh" hidden>刷新版本</button></div>
+<div class="product-version"><span class="music-version" data-version>0.2.1</span><button type="button" id="refresh" class="product-refresh" hidden>刷新版本</button></div>
 <p id="release-status" role="status">显示上次核对的正式版。</p></div>
 </section>
-<section class="product-feature" aria-labelledby="feature-title"><h2 id="feature-title">功能</h2><div class="feature-grid">
+<section class="music-stage" aria-labelledby="music-stage-title">
+<div class="music-stage-inner shell"><div class="music-stage-copy"><p class="music-kicker">听歌体验</p><h2 id="music-stage-title">歌词跟着音乐走。</h2><p>逐字时间信息可用时，让每个字随音乐亮起。你也可以在音乐回忆里翻看常听的歌。</p></div>
+<figure class="music-player-figure"><div class="music-phone" aria-hidden="true"><div class="music-phone-top"></div><div class="music-cover"><i></i><i></i><i></i></div><div class="music-phone-copy"><strong>夜风</strong><span>TokiMusic</span></div><div class="music-progress"><i></i></div><div class="music-controls"><span>‹</span><span>▶</span><span>›</span></div></div><figcaption>播放器界面示意</figcaption></figure>
+</div></section>
+<section class="product-feature shell" aria-labelledby="feature-title"><h2 id="feature-title">功能</h2><p class="product-description">把播放器、媒体库和常听的歌放在一起。日文歌词可以突出罗马音，支持逐字时间轴的歌曲还可以跟着节拍读。</p><div class="feature-grid">
 <article><h3>逐字歌词</h3><p>有逐字时间信息的歌曲，歌词会随播放推进。</p></article>
 <article><h3>音乐回忆</h3><p>按月份回顾常听的歌曲。</p></article>
 <article><h3>音源管理</h3><p>在设置里集中管理支持的音源。</p></article>
