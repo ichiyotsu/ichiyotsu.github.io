@@ -464,3 +464,6 @@ em {
 /* Hide page scrollbar chrome without disabling native scrolling. */
 :root { scrollbar-width: none; }
 :root::-webkit-scrollbar { display: none; }
+
+@font-face{font-family:"Google Sans";src:url("../fonts/google-sans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+.site-header .topbar > a.brand { font-family:"Google Sans",Inter,sans-serif; font-weight:700; }
