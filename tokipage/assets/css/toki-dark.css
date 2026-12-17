@@ -97,7 +97,7 @@ body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 /* Expanded stories show a closer view. The closed card keeps the full original. */
 .feature-note-editor { --detail-point:26%; }
 .feature-note-album { --detail-point:29%; }
-.feature-note-focus { --detail-point:32%; }
+.feature-note-focus { --detail-point:10%; }
 .feature-image-window {
   width:min(100%,390px); aspect-ratio:.85;
   overflow:hidden; border-radius:17px;
@@ -127,3 +127,11 @@ body .top nav .mega-group .mega-product .inter-diagonal { flex:none; }
 .feature-plus { transform:rotate(0deg); transition:transform 180ms cubic-bezier(.2,.75,.3,1); }
 .feature-more[open] .feature-plus { transform:rotate(45deg); }
 @media(prefers-reduced-motion:reduce) { .feature-plus { transition:none; } }
+
+/* Dissolve the three opening canvases into their own story surface. */
+.product-page main .product-hero::before {
+  content:"";display:block;position:absolute;inset:auto 0 0;
+  height:clamp(68px,12vw,190px);z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 0%,var(--toki-story-surface) 100%);
+}
+.product-page .product-hero .product-inner { z-index:1; }
