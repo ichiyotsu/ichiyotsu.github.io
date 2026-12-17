@@ -434,3 +434,6 @@ body.theme-music .product-music #product-title {
 .local-title-font button:focus-visible { outline:2px solid #b8d6f5; outline-offset:2px; }
 .local-title-font [role=status] { color:#d5d9e8; overflow-wrap:anywhere; padding-inline:4px; }
 .local-title-font [hidden] { display:none; }
+
+/* Announcement navigation is a plain text link. Retain keyboard focus. */
+body .top nav > a.about-link.announcement-link:is(:link,:visited,:hover,:active,:focus) { background:transparent; box-shadow:none; }
