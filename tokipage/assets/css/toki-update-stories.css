@@ -102,3 +102,7 @@ body main.update-detail .update-detail-body { width:min(calc(100% - 2 * var(--to
   .update-card-art > img.announcement-cover { transition:none; }
   .update-card:hover .announcement-cover { transform:none; }
 }
+
+body main.update-detail-simple .update-detail-body { padding-top:clamp(2.25rem,7vw,6.25rem); }
+.update-detail-simple h1 { margin:0 0 .8em; color:#fff; font:700 clamp(1.8rem,4vw,3.25rem)/1.12 Inter,"Noto Sans SC",sans-serif; letter-spacing:-.042em; }
+.update-detail-simple .update-detail-body > p:last-child { margin-bottom:0; }
