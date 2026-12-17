@@ -406,7 +406,7 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 /* A small handwritten subset for the TokiMusic hero phrase only. */
 @font-face {
   font-family:"TokiMusic Title Hand";
-  src:url("../fonts/tokimusic-long-cang-v1.woff2") format("woff2");
+  src:url("../fonts/tokimusic-summer-title-v1.woff") format("woff");
   font-style:normal; font-weight:400; font-display:swap;
   unicode-range:U+4F60,U+542C,U+594F,U+6309,U+6B4C,U+7684,U+8282;
 }
