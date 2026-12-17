@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&amp;display=swap">
 <link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=9">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-product-stories.css?v=1">
+<link rel="stylesheet" href="/tokipage/assets/css/toki-product-stories.css?v=2">
 <script src="/tokipage/assets/js/toki-releases.js?v=4" defer></script>
 <script src="/tokipage/assets/js/toki-menu.js?v=3" defer></script>
 </head>
@@ -25,7 +25,7 @@
 <div class="mega-panel"><div class="mega-group"><p><a class="mega-heading" href="/tokipage/software/">探索软件</a></p><a class="mega-product" href="/tokipage/software/tokinote/">TokiNote <span aria-hidden="true">↗</span></a><a class="mega-product" href="/tokipage/software/tokifonts/">TokiFonts <span aria-hidden="true">↗</span></a><a class="mega-product" href="/tokipage/software/tokimusic/" aria-current="page">TokiMusic <span aria-hidden="true">↗</span></a></div><div class="mega-group"><p>即将发布</p><a class="mega-product" href="https://github.com/ichiyotsu/TokiLive">TokiLive <span aria-hidden="true">↗</span></a></div></div></details><a class="about-link" href="/tokipage/#about">关于</a></nav></div>
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
 <main id="main" class="shell">
-<div class="music-release-strip"><span>最新正式版</span> <span id="music-live-version" data-version>0.2.1</span><a href="#downloads">前往下载 <span aria-hidden="true">›</span></a></div>
+<div class="music-release-strip"><a class="release-version-link" data-release href="https://github.com/ichiyotsu/TokiMusic/releases/tag/0.2.1" aria-label="TokiMusic 正式版发布详情">最新正式版 <span data-version>0.2.1</span></a><a href="#downloads">前往下载 <span aria-hidden="true">›</span></a></div>
 <section class="product-hero product-music lilac" data-app="music" data-android-label="Android 16+" data-repo="TokiMusic" aria-labelledby="product-title">
 <div class="music-prism" aria-hidden="true"></div>
 <div class="product-inner">
@@ -42,11 +42,7 @@
 <section class="music-story" aria-labelledby="feature-title">
 <div class="story-shell">
   <header class="story-head"><p class="story-eyebrow">在 TokiMusic 里听歌</p><h2 id="feature-title">从第一拍，<br>到下一首。</h2></header>
-  <div class="music-chapters">
-    <article class="music-chapter"><span class="chapter-count" aria-hidden="true">01</span><div><p class="story-eyebrow">播放器</p><h3>从底栏，一步到全屏。</h3><p>在 MiniPlayer 里继续听，点开看封面、调整播放进度，也可以顺手打开播放列表。</p></div></article>
-    <article class="music-chapter"><span class="chapter-count" aria-hidden="true">02</span><div><p class="story-eyebrow">歌词</p><h3>跟着每个字唱。</h3><p>有逐字时间信息时，歌词随播放亮起。听日语歌时，也可以让罗马音更醒目。</p></div></article>
-    <article class="music-chapter"><span class="chapter-count" aria-hidden="true">03</span><div><p class="story-eyebrow">媒体库</p><h3>听过的歌，不止听一遍。</h3><p>把喜欢的歌收进媒体库，按歌单、专辑或歌手找回来。</p></div></article>
-  </div>
+  <div class="music-showcases"><article class="music-showcase showcase-player"><div class="showcase-art" aria-hidden="true"><span></span><span></span><span></span></div><div class="showcase-copy"><p class="story-eyebrow">播放器</p><h3>从底栏，一步到全屏。</h3><p>从 MiniPlayer 点开全屏播放器，滑动进度条，或直接查看下一首。</p></div></article><article class="music-showcase showcase-lyrics"><div class="showcase-art" aria-hidden="true"><span>いっしょに</span><span>issho ni</span><span>一起</span></div><div class="showcase-copy"><p class="story-eyebrow">歌词</p><h3>跟着每个字唱。</h3><p>支持逐字时间信息的歌曲会随播放点亮歌词。听日语歌时，也能放大罗马音。</p></div></article><article class="music-showcase showcase-library"><div class="showcase-art" aria-hidden="true"><span></span><span></span><span></span></div><div class="showcase-copy"><p class="story-eyebrow">媒体库</p><h3>听过的歌，不止听一遍。</h3><p>把喜欢的歌收进媒体库，按歌单、专辑或歌手找回来。</p></div></article></div>
   <article class="memory-card" aria-labelledby="memory-title">
     <div class="memory-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="memory-copy">
@@ -55,8 +51,13 @@
       <p>每月最常听的 30 首，收成一张歌单。</p>
     </div>
   </article>
-  <div class="music-release-info"><a data-release href="https://github.com/ichiyotsu/TokiMusic/releases/tag/0.2.1">发布详情 ↗</a><button type="button" id="refresh" class="product-refresh" hidden>刷新版本</button><p id="release-status" role="status">显示上次核对的正式版。</p></div>
+  
 </div></section>
+<section class="product-end" aria-labelledby="download-heading"><div class="product-end-card"><h2 id="download-heading">开始使用 TokiMusic</h2><a class="button" href="#downloads">下载</a></div></section>
+<div hidden><button type="button" id="refresh" class="product-refresh" hidden>刷新版本</button><p id="release-status" role="status"></p></div>
 </main>
-<footer class="shell" id="about"><span>关于 TokiPage · 图标音符：<a href="https://fontawesome.com/license/free">Font Awesome Free / CC BY 4.0</a></span><a href="https://github.com/ichiyotsu">ichiyotsu <span aria-hidden="true">↗</span></a></footer>
+<footer class="toki-footer" id="about"><div class="toki-footer-inner">
+<div class="toki-footer-columns"><section aria-label="软件"><h2>软件</h2><ul><li><a href="/tokipage/software/tokimusic/" aria-current="page">TokiMusic</a></li><li><a href="/tokipage/software/tokifonts/">TokiFonts</a></li><li><a href="/tokipage/software/tokinote/">TokiNote</a></li></ul></section><section aria-label="网站"><h2>网站</h2><ul><li><a href="/tokipage/">TokiPage</a></li></ul></section></div>
+<div class="toki-footer-meta"><a class="toki-footer-github" href="https://github.com/ichiyotsu" aria-label="GitHub"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.25.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.2 1.15-2.98-.12-.29-.5-1.42.11-2.94 0 0 .94-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0C16.95 5.15 17.88 5.45 17.88 5.45c.61 1.52.23 2.65.11 2.94.72.78 1.15 1.76 1.15 2.98 0 4.27-2.6 5.22-5.09 5.5.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/></svg></a><small class="toki-footer-credit">图标音符：<a href="https://fontawesome.com/license/free">Font Awesome Free / CC BY 4.0</a></small><span class="toki-footer-language" lang="zh-CN" aria-label="当前语言：简体中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 中文（简体）</span></div>
+</div></footer>
 </body></html>
