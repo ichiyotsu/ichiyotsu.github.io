@@ -66,7 +66,17 @@
     downloads.replaceChildren();
     for (const [label, href] of update.files) {
       const link = document.createElement("a");
-      link.href = href; link.className = "button filled"; link.textContent = downloads.closest(".primary-only") ? (label === "Android APK" ? "下载 Android 版 ↗" : "下载 Windows 版 ↗") : label + " ↓";
+      link.href = href;
+      link.className = "button filled";
+      if (label === "Android APK" && card.dataset.androidLabel) {
+        const arrow = document.createElement("span");
+        arrow.className = "inter-diagonal";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↑";
+        link.append(card.dataset.androidLabel + " ", arrow);
+      } else {
+        link.textContent = downloads.closest(".primary-only") ? (label === "Android APK" ? "下载 Android 版 ↗" : "下载 Windows 版 ↗") : label + " ↓";
+      }
       downloads.append(link);
     }
   }

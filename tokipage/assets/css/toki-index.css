@@ -259,3 +259,31 @@ body .top-wrap.is-scrolled .top.shell:not(:has(.app-menu[open])){background:tran
   .theme-fonts .product-inner{padding-bottom:44px}
 }
 @media(prefers-reduced-motion:reduce){.music-prism{animation:none}.music-motion{display:none}}
+/* Center the primary navigation independently of the GitHub link. */
+.top.shell{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);column-gap:0}
+.top-primary{grid-column:2;display:flex;align-items:center;gap:clamp(14px,2.5vw,40px)}
+.top-primary nav{align-items:center;gap:clamp(14px,2.5vw,40px)}
+.top .brand,.top nav .about-link,.top nav .app-menu>summary,.top .github{line-height:1.2}
+.top .brand{display:inline-flex;align-items:center;min-height:36px}
+.top .github{grid-column:3;justify-self:end;margin-left:0}
+.top .brand,.top .product-top-brand{font-size:clamp(.672rem,1.08vw,1.05rem)}
+.top nav .about-link,.top nav .app-menu>summary,.top .github{font-size:clamp(.6rem,1.05vw,1.008rem)}
+.top-wrap:has(.app-menu[open]){background:#222}
+.top-wrap .mega-panel{top:100%}
+.mega-group>p{line-height:1.3}
+.top nav .mega-group a.mega-heading{display:inline;margin:0;line-height:inherit}
+@media(max-width:900px){
+  .top .brand,.top .product-top-brand,.top nav .about-link,.top nav .app-menu>summary,.top .github{font-size:.8125rem}
+}
+@media(max-width:620px){
+  .top .brand{min-height:44px}
+  .top-primary,.top-primary nav{gap:11px}
+  .top .github{min-width:42px}
+}
+@media(max-width:360px){
+  .top.shell{padding-inline:8px}
+  .top .github .github-label{display:none}
+  .top .github svg{display:block}
+}
+.theme-fonts .product-actions.primary-only .filled{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+.inter-diagonal{display:inline-block;font-family:Inter,sans-serif;line-height:1;transform:rotate(45deg)}
