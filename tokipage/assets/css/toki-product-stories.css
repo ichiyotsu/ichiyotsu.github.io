@@ -92,7 +92,6 @@
 }
 
 /* Matching product rhythm; each intro retains its own material and color. */
-.music-release-strip a.release-version-link { color:#ededf0; margin:0; }
 .product-page .companion-hero { position:relative; isolation:isolate; overflow:hidden; min-height:0; text-align:center; }
 .product-page .companion-hero .product-inner { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(16px,4.25svh,54px); min-height:max(430px,calc(91svh - var(--product-nav-height) - 44px)); padding:clamp(42px,7vh,78px) clamp(18px,5vw,92px); }
 .product-page .companion-hero .product-lockup { margin:0; }
@@ -206,7 +205,7 @@ body.product-page { --product-nav-height:calc(var(--compact-mast-height) + 2 * v
 .feature-plus::after { transform:rotate(90deg); }
 .feature-more[open] .feature-plus { transform:rotate(45deg); }
 .feature-sr { position:absolute; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
-.feature-back { position:absolute; inset:0; z-index:2; min-height:0; overflow:auto; overscroll-behavior:contain; padding-bottom:clamp(64px,6vw,82px); background:var(--feature-paper,#f3f3f5); color:var(--feature-ink,#1d1d1f); }
+.feature-back { position:absolute; inset:0; z-index:2; min-height:0; overflow:visible; padding-bottom:clamp(64px,6vw,82px); background:var(--feature-paper,#f3f3f5); color:var(--feature-ink,#1d1d1f); }
 .feature-card:has(.feature-more[open]) > .feature-face,.memory-card:has(.feature-more[open]) > :is(.memory-art,.memory-copy) { visibility:hidden; }
 .feature-centered .feature-face { grid-template-columns:minmax(0,1fr); grid-template-areas:"visual" "copy"; align-content:center; row-gap:clamp(24px,3.5vw,45px); text-align:center; }
 .feature-player { background:radial-gradient(circle at 50% 39%,#14272e 0 25%,#0b1a25 25% 32%,#07131f 32% 54%,#21323f 54.2% 54.4%,#07111a 54.6%); }

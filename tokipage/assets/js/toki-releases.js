@@ -5,6 +5,7 @@
   const button = document.getElementById("refresh");
   if (!cards.length || !status || !button) return;
   const stable = /^v?(\d+)\.(\d+)\.(\d+)$/i;
+  const beta = /^v?(\d+)\.(\d+)\.(\d+)-beta(?:[.-]?(\d+))?$/i;
   const apiRoot = "https://api.github.com/repos/ichiyotsu/";
   const cache = new Map();
   function matchesRepositoryPath(href, repo, tag, filename) {
@@ -19,12 +20,41 @@
         parts[6] === encodeURIComponent(filename);
     } catch { return false; }
   }
+  const compareBase = (a,b) => a[0]-b[0] || a[1]-b[1] || a[2]-b[2];
+  const isPublished = item => item?.draft === false && typeof item.tag_name === "string";
+  function latestBeta(releases) {
+    const publishedStable = releases
+      .filter(item => isPublished(item) && item.prerelease === false)
+      .map(item => stable.exec(item.tag_name))
+      .filter(Boolean)
+      .map(match => match.slice(1).map(Number));
+    const available = [];
+    for (const item of releases) {
+      if (!isPublished(item)) continue;
+      const match = beta.exec(item.tag_name);
+      const time = Date.parse(item.published_at);
+      if (!match || !Number.isFinite(time)) continue;
+      const base = match.slice(1,4).map(Number);
+      // A patch on an older stable line does not retire a newer beta.
+      if (publishedStable.some(numbers => compareBase(numbers,base) >= 0)) continue;
+      available.push({tag:item.tag_name,time,base,serial:Number(match[4] || 0)});
+    }
+    return available.sort((a,b) => b.time-a.time || compareBase(b.base,a.base) || b.serial-a.serial)[0];
+  }
+  function applyBeta(card, releases) {
+    const strip = card.classList.contains("product-hero") && card.closest("main").querySelector("[data-beta-strip]");
+    if (!strip) return;
+    const update = latestBeta(releases);
+    strip.hidden = !update;
+    if (!update) return;
+    strip.querySelector("[data-beta-version]").textContent = update.tag.replace(/^v/i, "");
+    strip.querySelector("[data-beta-link]").href = "https://github.com/ichiyotsu/" + card.dataset.repo + "/releases/tag/" + update.tag;
+  }
   function latest(releases, kind, repo) {
-    const pattern = stable;
     const result = [];
     for (const item of releases) {
       if (!item || item.draft !== false || item.prerelease !== false) continue;
-      const match = pattern.exec(item.tag_name);
+      const match = stable.exec(item.tag_name);
       if (!match) continue;
       const releaseURL = "https://github.com/ichiyotsu/" + repo + "/releases/tag/" + item.tag_name;
       const prefix = "https://github.com/ichiyotsu/" + repo + "/releases/download/" + item.tag_name + "/";
@@ -42,7 +72,7 @@
       if (!found.size) continue;
       result.push({numbers: match.slice(1).map(Number), version: match.slice(1).join("."), releaseURL, files: found});
     }
-    return result.sort((a,b) => b.numbers[0]-a.numbers[0] || b.numbers[1]-a.numbers[1] || b.numbers[2]-a.numbers[2])[0];
+    return result.sort((a,b) => compareBase(b.numbers,a.numbers))[0];
   }
   async function fetchRepo(repo, force) {
     const known = cache.get(repo);
@@ -58,9 +88,10 @@
     return rows;
   }
   function apply(card, update) {
-    const scope = card.classList.contains("product-hero") ? card.closest("main") : card;
-    scope.querySelector("[data-version]").textContent = update.version;
-    scope.querySelector("[data-release]").href = update.releaseURL;
+    const version = card.querySelector("[data-version]");
+    const release = card.querySelector("[data-release]");
+    if (version) version.textContent = update.version;
+    if (release) release.href = update.releaseURL;
     const downloads = card.querySelector("[data-downloads]");
     if (!update.files.size) return;
     downloads.replaceChildren();
@@ -102,6 +133,7 @@
     for (const card of cards) {
       const data = responses[repos.indexOf(card.dataset.repo)];
       if (data.status !== "fulfilled") continue;
+      applyBeta(card, data.value);
       const update = latest(data.value, card.dataset.app, card.dataset.repo);
       if (!update) continue;
       apply(card, update); verified++;

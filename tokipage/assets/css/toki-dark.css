@@ -168,16 +168,21 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 .product-page .product-hero .product-inner { z-index:1; }
 .product-page main :is(.note-story,.type-story,.music-story) { position:relative; z-index:1; background:transparent; }
 
-/* The disclosure overlays the card; it must not create a second grid row. */
+/* Details share the front's grid cell and can grow the card. Page scroll stays native. */
+.feature-card { display:grid; grid-template-columns:minmax(0,1fr); }
+.feature-card > .feature-face,
+.feature-card > .feature-more,
+.music-story .memory-card > .memory-more { grid-area:1/1; }
+.feature-card > .feature-more,
 .music-story .memory-card > .memory-more {
-  position:absolute;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
+  position:relative; inset:auto; place-self:stretch; z-index:2; pointer-events:none;
 }
-.music-story .memory-card > .memory-more summary,
-.music-story .memory-card > .memory-more[open] .feature-back { pointer-events:auto; }
-.music-story .memory-copy { grid-area:1/1; place-self:center; margin:0; text-align:center; }
+.feature-more summary,.feature-more[open] .feature-back { pointer-events:auto; }
+.feature-more::details-content { height:100%; }
+.feature-more .feature-back { position:relative; inset:auto; min-height:100%; overflow:visible; }
+.feature-more:not([open]) .feature-back { position:absolute; inset:0; }
+.music-story .memory-card { padding:0; grid-template-columns:minmax(0,1fr); }
+.music-story .memory-copy { grid-area:1/1; place-self:center; margin:0; padding:64px 26px; text-align:center; }
 
 .toki-footer-meta .toki-footer-year { grid-column:2; grid-row:1; text-align:center;justify-self:center; white-space:nowrap; }
 .toki-footer-year a { text-decoration:none; }
@@ -245,3 +250,127 @@ body.product-page main .product-hero:is(.companion-hero,.product-music) {
 .feature-card .feature-copy h3 { font-size:clamp(1.025rem,2.625vw,2.7rem); letter-spacing:-.048em; line-height:1.12; }
 .music-story .memory-copy h3 { font-size:clamp(1.2rem,3vw,2.8rem); letter-spacing:-.048em; line-height:1.12; }
 @media(max-width:360px) { .music-story .memory-copy h3 { font-size:1rem; } }
+
+/* Decorative product heroes. Keep the original silhouettes fixed and the copy legible. */
+.prism-flow { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.prism-flow path {
+  stroke-width:13; stroke-dasharray:13 112; opacity:.56;
+  animation:toki-prism-flow var(--lap) linear var(--phase) infinite;
+}
+.prism-flow path:nth-child(2n) { stroke-width:19; opacity:.48; animation-direction:reverse; }
+@keyframes toki-prism-flow { from { stroke-dashoffset:0; } to { stroke-dashoffset:-125; } }
+
+.product-note .product-hero-backdrop .companion-decoration::before {
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 27% 44% at 33% 42%,#888aff2b,transparent 100%),
+    radial-gradient(ellipse 43% 58% at 62% 58%,#487af160,transparent 100%),
+    radial-gradient(ellipse 62% 68% at 51% 69%,#293e862e,transparent 100%);
+}
+
+.font-stream { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.font-stream-lane { position:absolute; inset-inline:0; top:calc(9% + var(--row) * 16%); }
+.font-stream-belt,.font-stream-set { display:flex; width:max-content; align-items:baseline; }
+.font-stream-belt { animation:toki-font-stream var(--speed) linear var(--start) infinite; }
+.font-stream-lane:nth-child(even) .font-stream-belt { animation-direction:reverse; }
+.font-stream-set { min-width:100vw; justify-content:space-around; gap:clamp(25px,6vw,100px); padding-inline-end:clamp(25px,6vw,100px); }
+.font-stream-set bdi {
+  white-space:nowrap; color:#d7bbff64; font-weight:700; line-height:1.15;
+  font-size:clamp(1.05rem,3.4vw,3.8rem);
+}
+.font-stream-set bdi:nth-child(2n) { font-size:clamp(1.75rem,min(5.2vw,11svh),5.7rem); color:#dec7ff6e; }
+.font-stream-lane:nth-child(2n) bdi { color:#cbbcff53; }
+.font-stream-lane:nth-child(3n) bdi { color:#eccbff50; }
+.font-stream::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 45% 35% at 50% 43%,#22142bed 8%,#22142bb5 49%,transparent 100%);
+}
+@keyframes toki-font-stream { to { transform:translateX(-50%); } }
+@media(max-width:620px) {
+  .font-stream-lane:nth-child(odd) .font-stream-belt { animation-delay:calc(var(--start) - 4s); }
+  .font-stream::after { background:radial-gradient(ellipse 66% 36% at 50% 43%,#22142bf5 5%,#22142bbd 50%,transparent 100%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .prism-flow { display:none; }
+  .font-stream-belt { animation:none; transform:translateX(calc(-3vw * var(--row))); }
+  .font-stream-lane:nth-child(even) .font-stream-belt { transform:translateX(-14vw); }
+}
+
+/* The software feature illustrations demonstrate motion without adding controls or audio. */
+.stage-lyrics-lines { display:grid; overflow:hidden; }
+.demo-lyric-line { grid-area:1/1; display:grid; align-self:center; gap:.4rem; min-width:0; }
+.demo-lyric-line:not(:first-child) { visibility:hidden; }
+.demo-lyric-line strong { overflow-wrap:anywhere; }
+.demo-lyric-next { opacity:.64; }
+@media(prefers-reduced-motion:no-preference) {
+  .feature-player .feature-face .stage-signal { isolation:isolate; position:relative; }
+  .feature-player .feature-face .stage-signal::before,
+  .feature-player .feature-face .stage-signal::after {
+    content:""; position:absolute; z-index:-1; inset:0; border:1.5px solid #8bdbff;
+    border-radius:50%; pointer-events:none; animation:toki-signal-ripple 5.8s ease-in-out infinite alternate;
+  }
+  .feature-player .feature-face .stage-signal::after { animation-delay:-2.9s; border-color:#a0a9ff; }
+  .demo-lyric-line {
+    --beat:-.9s; visibility:visible;
+    animation:toki-lyric-line 12s linear var(--beat) infinite;
+  }
+  .demo-lyric-line:nth-child(2) { --beat:-8.9s; }
+  .demo-lyric-line:nth-child(3) { --beat:-4.9s; }
+  .demo-lyric-line strong {
+    color:transparent;
+    background:linear-gradient(#fff 0 0) left center / 0% 100% no-repeat, #f6d7d1a6;
+    -webkit-background-clip:text; background-clip:text;
+    animation:toki-lyric-progress 12s linear var(--beat) infinite;
+  }
+  .feature-library .stage-library i { animation:toki-cover-cycle 12s cubic-bezier(.32,.03,.24,1) infinite; }
+  .feature-library .stage-library i:nth-child(2) { animation-delay:-8s; }
+  .feature-library .stage-library i:nth-child(3) { animation-delay:-4s; }
+}
+@keyframes toki-signal-ripple {
+  from { transform:scale(1.1); opacity:.32; }
+  to { transform:scale(2.35); opacity:.025; }
+}
+@keyframes toki-lyric-line {
+  0% { transform:translateY(.65rem); opacity:0; visibility:visible; }
+  5%,28% { transform:translateY(0); opacity:1; }
+  33.33%,100% { transform:translateY(-.65rem); opacity:0; visibility:hidden; }
+}
+@keyframes toki-lyric-progress {
+  0%,5% { background-size:0% 100%; }
+  29%,100% { background-size:100% 100%; }
+}
+@keyframes toki-cover-cycle {
+  0%,24%,100% { z-index:1; transform:translate(-32%,3%) rotate(-12deg); }
+  28% { z-index:3; transform:translate(-54%,13%) rotate(-11deg); }
+  33.33%,57% { z-index:3; transform:translate(4%,16%) rotate(-2deg); }
+  62% { z-index:2; transform:translate(51%,0%) rotate(15deg); }
+  66.67%,91% { z-index:2; transform:translate(31%,-14%) rotate(13deg); }
+  96% { z-index:1; transform:translate(0%,-33%) rotate(-4deg); }
+}
+
+/* A second set of eight Memory covers, staggered at the edges of the card. */
+@media(prefers-reduced-motion:no-preference) {
+  .memory-art span::after {
+    content:""; position:absolute; inset:0; border-radius:inherit; background:var(--alternate);
+    animation:toki-memory-cover 15s ease-in-out var(--memory-beat,0s) infinite;
+  }
+}
+.memory-art span:nth-child(1) { --alternate:radial-gradient(circle at 70% 70%,#edcda9 0 16%,#da775a 17% 32%,#3e283e 33%); }
+.memory-art span:nth-child(2) { --alternate:repeating-linear-gradient(64deg,#718fd9 0 8%,#aabffd 9% 15%,#332e64 16% 24%); --memory-beat:-1.7s; }
+.memory-art span:nth-child(3) { --alternate:conic-gradient(from 63deg at 35% 60%,#fed591 0 17%,#b65362 17% 45%,#633757 45% 73%,#e18078 73%); --memory-beat:-.45s; }
+.memory-art span:nth-child(4) { --alternate:radial-gradient(circle at 66% 44%,#cef7e1 0 16%,#7ecab5 17% 32%,#125870 33% 49%,#0f253a 50%); --memory-beat:-2.7s; }
+.memory-art span:nth-child(5) { --alternate:repeating-conic-gradient(from 40deg at 42% 56%,#f69c52 0deg 25deg,#a44452 26deg 51deg,#fdd996 51deg 60deg); --memory-beat:-1s; }
+.memory-art span:nth-child(6) { --alternate:linear-gradient(152deg,#0e2b48 0 35%,#58719e 35% 56%,#c1c3f0 56% 67%,#648aca 67%); --memory-beat:-3.2s; }
+.memory-art span:nth-child(7) { --alternate:repeating-radial-gradient(circle at 30% 45%,#b8f1d2 0 8%,#548975 9% 15%,#265866 16% 22%); --memory-beat:-.65s; }
+.memory-art span:nth-child(8) { --alternate:radial-gradient(ellipse at 66% 29%,#faf5ae 0 11%,transparent 12%),linear-gradient(17deg,#302952 0 45%,#715291 46% 65%,#ad7faa 66% 100%); --memory-beat:-2s; }
+@keyframes toki-memory-cover {
+  0%,35%,100% { opacity:0; }
+  42%,90% { opacity:1; }
+}
+/* Library sleeves and the three monthly Memory jackets are deliberately different illustrations. */
+.memory-card .stage-library i { background:repeating-linear-gradient(151deg,#a9dfd6 0 8%,#3b9b9e 8% 19%,#173b57 19% 25%); }
+.memory-card .stage-library i:nth-child(2) { background:conic-gradient(from 25deg at 49% 54%,#d7a46a 0 26%,#67445e 26% 53%,#f0c785 53% 76%,#aa6766 76%); }
+.memory-card .stage-library i:nth-child(3) {
+  background:radial-gradient(circle at 69% 29%,#ffedaa 0 9%,transparent 10%),
+    linear-gradient(149deg,#202548 0 44%,#7779ac 44% 56%,#a197d5 56% 64%,#514477 64% 100%);
+}
