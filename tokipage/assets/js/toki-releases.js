@@ -68,7 +68,11 @@
       const link = document.createElement("a");
       link.href = href;
       link.className = "button filled";
-      const platformLabel = label === "Android APK" ? card.dataset.androidLabel : card.dataset.windowsLabel;
+      const android = label === "Android APK";
+      const supportedOS = android ? card.dataset.androidLabel : card.dataset.windowsLabel;
+      const showVersion = card.hasAttribute(android ? "data-android-version" : "data-windows-version");
+      if (showVersion && supportedOS) link.title = "支持 " + supportedOS;
+      const platformLabel = showVersion ? (android ? "Android " : "Windows ") + update.version : supportedOS;
       if (platformLabel) {
         const arrow = document.createElement("span");
         arrow.className = "inter-diagonal";
@@ -76,7 +80,15 @@
         arrow.textContent = "↑";
         link.append(platformLabel + " ", arrow);
       } else {
-        link.textContent = downloads.closest(".primary-only") ? (label === "Android APK" ? "下载 Android 版 ↗" : "下载 Windows 版 ↗") : label + " ↓";
+        if (downloads.closest(".primary-only")) {
+          const arrow = document.createElement("span");
+          arrow.className = "inter-diagonal";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↑";
+          link.append((label === "Android APK" ? "下载 Android 版 " : "下载 Windows 版 "), arrow);
+        } else {
+          link.textContent = label + " ↓";
+        }
       }
       downloads.append(link);
     }
