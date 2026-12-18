@@ -985,6 +985,65 @@
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} body{transition:none} }
 </style>
+<style id="space-visual-20261218">
+/* TEM-4 Space visual refresh. Existing controls and data flow are unchanged. */
+html:root {
+  --space-wash:rgba(92,111,192,.11);
+  --space-edge:rgba(48,58,97,.14);
+  --space-shadow:0 10px 32px rgba(32,42,76,.07);
+  --bg:#f2f4f8;
+  --bg-soft:#e9edf6;
+  --card:#fff;
+  --text:#161c2d;
+  --muted:#535e75;
+  --faint:#5c6982;
+  --line:#cbd2e1;
+  --hairline:var(--space-edge);
+  --topbar-bg:rgba(244,246,251,.88);
+  --topbar-border:var(--space-edge);
+  --seg-track:#e4e9f4;
+  --seg-text:#47546c;
+  --seg-sel-bg:#344c99;
+  --seg-sel-text:#fff;
+}
+html:root[data-theme="dark"] {
+  --space-wash:rgba(179,191,255,.13);
+  --space-edge:rgba(201,210,238,.16);
+  --space-shadow:0 12px 32px rgba(0,0,0,.20);
+  --bg:#0e0f13;
+  --bg-soft:#161821;
+  --card:#191b22;
+  --text:#f4f5f8;
+  --muted:#b6becd;
+  --faint:#a4aec1;
+  --line:#383d4b;
+  --topbar-bg:rgba(19,21,30,.87);
+  --seg-track:#2a2e3d;
+  --seg-text:#c7cfdf;
+  --seg-sel-bg:#becbff;
+  --seg-sel-text:#1e2c56;
+}
+body {
+  background:radial-gradient(ellipse min(790px,100vw) 340px at 42% 0%,var(--space-wash),transparent 94%),var(--bg);
+}
+.topbar {
+  background:var(--topbar-bg);
+  border-color:var(--space-edge);
+  box-shadow:var(--space-shadow);
+}
+.view-switch:not(.has-thumb) button[aria-pressed="true"] {background:var(--seg-sel-bg);color:var(--seg-sel-text)}
+.view-switch button:not([aria-pressed="true"]):hover {color:var(--text)}
+.week-nav {border-color:var(--space-edge);box-shadow:var(--space-shadow)}
+.matrix-wrap,.subject,.cal-wrap {
+  background:var(--card);
+  box-shadow:inset 0 0 0 1px var(--space-edge),var(--space-shadow);
+}
+.wnav-btn:focus-visible,.view-switch button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:430px) {
+  .matrix-wrap,.subject,.cal-wrap {border-radius:18px}
+  .cal-wrap {padding-inline:10px}
+}
+</style>
 </head>
 <body>
 
