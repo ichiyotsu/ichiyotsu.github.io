@@ -7,6 +7,9 @@
   --font-field:#1b1b1b;
   --font-selected:#333;
   --font-accent:#d1ee8c;
+  /* Match the masthead and footer frame; leave the product hero full bleed. */
+  width:calc(100% - 2 * var(--toki-frame-gutter));
+  margin-inline:auto;
   padding:clamp(2.75rem,6vw,5.5rem) 0 clamp(4rem,10vw,8rem);
   color:var(--font-ink);
 }
@@ -70,6 +73,7 @@
 }
 @media(max-width:39rem){
   .font-tool-line{gap:.45rem}
+  .font-action-line{flex-wrap:wrap}
   .font-search,.font-sort{padding-inline:.65rem;gap:.4rem}
   .font-browser button{padding-inline:.65rem}
   .font-filter-panel{grid-template-columns:minmax(0,1fr)}
