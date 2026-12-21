@@ -10,6 +10,8 @@
  "联系我们": "Contact",
  "网站数据": "Site analytics",
  "网站": "Website",
+ "即将上线": "Coming Soon",
+ "TokiLive 直播弹幕工具，即将上线。": "TokiLive live stream chat. Coming soon.",
  "直播弹幕，随时看": "Live chat, wherever you watch",
  "TokiLive 直播弹幕工具，Coming Soon。": "TokiLive live stream chat. Coming soon.",
  "主导航": "Main navigation",
