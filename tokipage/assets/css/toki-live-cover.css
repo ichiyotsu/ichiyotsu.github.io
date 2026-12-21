@@ -1,0 +1,9 @@
+.toki-live-shell{width:min(calc(100% - 2rem),84rem);margin:clamp(.5rem,2vw,1.5rem) auto clamp(3rem,8vw,7rem)}
+.toki-live-cover{position:relative;isolation:isolate;min-height:clamp(29rem,77svh,54rem);display:grid;place-items:center;overflow:hidden;border-radius:clamp(1.25rem,3vw,2.5rem);text-align:center;color:#f8f6ff;background:radial-gradient(ellipse 55% 48% at 50% 66%,#252143 0%,#16152d 41%,transparent 82%),linear-gradient(170deg,#121021,#090a14 68%,#120e22)}
+.toki-live-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 75%,rgba(8,8,15,.48));pointer-events:none;z-index:-1}
+.toki-live-signal{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.toki-live-cover-copy{display:grid;justify-items:center;gap:clamp(1.4rem,3vw,2.5rem);padding:2rem 1rem;align-self:start;margin-top:clamp(3.4rem,13svh,8rem)}
+.toki-live-cover-copy h1{margin:0;color:inherit;font:700 clamp(3.45rem,11vw,9rem)/.96 Inter,system-ui,sans-serif;letter-spacing:-.073em}
+.toki-live-soon{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:.65rem 1.15rem;border:0;border-radius:999px;font:650 .89rem/1.2 Inter,system-ui,sans-serif;background:#f2edff;color:#191324}
+.toki-live-soon:disabled{opacity:1;cursor:default}
+@media(max-width:550px){.toki-live-shell{width:calc(100% - 1.2rem)}.toki-live-cover{min-height:clamp(25rem,68svh,39rem)}.toki-live-cover-copy{margin-top:clamp(3rem,12svh,6rem)}}
