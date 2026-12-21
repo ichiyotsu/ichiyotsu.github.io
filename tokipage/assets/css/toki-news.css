@@ -1,5 +1,4 @@
 .toki-news{box-sizing:border-box;margin:0 auto;width:min(100%,var(--content-max,82rem));padding:clamp(3.4rem,8vw,7rem) clamp(1.15rem,5vw,4.5rem) clamp(4.8rem,9vw,9rem)}
-.toki-news h1{margin:0 0 clamp(1.8rem,4vw,3rem);font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700;line-height:1.06;letter-spacing:-.055em}
 .news-toolbar:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.72rem 1rem;margin-bottom:clamp(1.25rem,3vw,2rem)}
 .news-filters,.news-layouts{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
 .news-toolbar button{font:inherit;font-size:.87rem;color:inherit;background:transparent;border:0;min-height:44px;padding:.45rem .9rem;border-radius:999px;cursor:pointer}
@@ -26,3 +25,5 @@
 @media(max-width:850px){.news-entries:not([data-layout=list]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.news-entries:not([data-layout=list]){grid-template-columns:1fr;gap:1.7rem}.news-entry-copy{padding-top:.84rem}}
 @media(prefers-reduced-motion:reduce){.news-media img{transition:none}.news-entry-link:hover img{transform:none}}
+
+body .top nav > a.announcement-link[aria-current="page"]{color:var(--mast-text,#fff);background:transparent;box-shadow:none}
