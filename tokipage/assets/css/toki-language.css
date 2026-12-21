@@ -1,10 +1,31 @@
 .toki-language{position:relative;justify-self:end;z-index:3}
 .toki-footer .toki-language>summary{list-style:none;cursor:pointer;display:inline-flex;gap:.46rem;align-items:center;justify-content:center;min-height:44px}
 .toki-language>summary::-webkit-details-marker{display:none}
-.toki-language>summary:focus-visible,.toki-language-popover button:focus-visible{outline:2px solid #f5f5f7;outline-offset:2px}
-.toki-language-popover{position:absolute;inset-inline-end:0;bottom:calc(100% + .45rem);display:grid;min-width:min(13rem,72vw);padding:.35rem;border:1px solid #38383a;border-radius:.9rem;background:#202022;color:#f5f5f6;box-shadow:0 .5rem 1.5rem #0006}
+.toki-language>summary:focus-visible,.toki-language-dialog button:focus-visible,.toki-language-dialog input:focus-visible{outline:2px solid #f5f5f7;outline-offset:3px}
 .toki-language:not([open]) .toki-language-popover{display:none}
-.toki-language-popover button{margin:0;width:100%;min-height:44px;padding:.46rem .7rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;border:0;background:transparent;border-radius:.55rem;color:inherit;text-align:start;font:500 .9rem/1.3 Inter,system-ui,sans-serif}
-.toki-language-popover button:is(:hover,:focus-visible){background:#343436}
-.toki-language-popover button[aria-pressed=true]::after{content:"";width:.45rem;height:.25rem;rotate:-45deg;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+.toki-language-dialog{position:fixed;inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;width:min(26.5rem,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);border:0;background:transparent;color:#f7f7f8;overflow:visible;font:500 1rem/1.35 Inter,system-ui,sans-serif}
+.toki-language-dialog[open]{display:grid;gap:.6rem;animation:toki-language-in .29s cubic-bezier(.2,.75,.22,1) both}
+.toki-language-dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);animation:toki-language-dim .24s ease both}
+.toki-language-dialog.is-closing{pointer-events:none;animation:toki-language-out .17s ease-in both}
+.toki-language-dialog.is-closing::backdrop{animation:toki-language-undim .17s ease-in both}
+.toki-language-pane{display:grid;max-height:calc(100dvh - 100px);overflow:auto;border-radius:.75rem;background:#202021;box-shadow:0 1rem 2rem #0005}
+header.toki-language-head{position:sticky;inset-block-start:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.86rem 1.2rem .86rem 1.45rem;border-bottom:1px solid #424242;background:#202021}
+.toki-language-head h2{margin:0;font-size:1.03rem;letter-spacing:0}
+.toki-language-dialog .toki-language-close{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;color:inherit;background:#363637;font:400 1.4rem/1 Inter,system-ui,sans-serif}
+.toki-language-dialog .toki-language-close:hover{background:#464647}
+.toki-language-dialog .toki-language-popover{display:grid;padding:.42rem .62rem;max-height:55dvh;overflow:auto}
+.toki-language-dialog .toki-language-popover button{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:100%;min-height:62px;margin:0;padding:.55rem .82rem;border:0;border-radius:.52rem;color:inherit;background:transparent;text-align:start;font:550 1rem/1.35 Inter,system-ui,sans-serif}
+.toki-language-dialog .toki-language-popover button:is(:hover,:focus-visible){background:#303031}
+.toki-language-popover button[aria-pressed=true]::after{content:"✓";display:grid;place-items:center;width:2.1rem;height:2.1rem;flex:0 0 auto;border-radius:50%;color:#fff;background:#101010}
+.toki-language-empty{margin:0;padding:.7rem 1.45rem 1.35rem;color:#b6b6ba;font-size:.9rem}
+.toki-language-search{display:flex;align-items:center;gap:.75rem;min-height:56px;padding:.2rem 1.3rem;border-radius:999px;background:#232324;box-shadow:0 1rem 2rem #0004}
+.toki-language-search-icon{position:relative;flex:0 0 auto;width:.84rem;height:.84rem;border:1.5px solid #ddd;border-radius:50%}
+.toki-language-search-icon::after{content:"";position:absolute;width:.34rem;height:1.5px;background:#ddd;right:-.28rem;bottom:-.08rem;rotate:45deg}
+.toki-language-search input{width:100%;min-height:44px;padding:0 .15rem;border:0;border-radius:.38rem;background:transparent;color:inherit;font:inherit}
+.toki-language-search input::placeholder{color:#b3b3b7}
+@keyframes toki-language-in{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toki-language-out{to{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes toki-language-dim{from{opacity:0}to{opacity:1}}
+@keyframes toki-language-undim{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.toki-language-dialog[open],.toki-language-dialog::backdrop{animation:none}}
 html[lang=en] .product-lockup h1{font-family:Inter,system-ui,sans-serif!important}

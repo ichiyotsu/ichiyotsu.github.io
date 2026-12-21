@@ -13,7 +13,7 @@
  "主导航": "Main navigation",
  "页面路径": "Breadcrumb",
  "TokiPage 首页": "TokiPage home",
- "TokiPage 2026，素材许可": "TokiPage 2026, credits",
+ "ichiyotsu 2026，素材许可": "ichiyotsu 2026, credits",
  "素材许可": "Credits",
  "素材许可 · TokiPage": "Credits · TokiPage",
  "关于 · TokiPage": "About · TokiPage",
@@ -221,9 +221,65 @@
  const label = menu.querySelector("[data-language-label]");
  const group = menu.querySelector(".toki-language-popover");
  const choices = Array.from(menu.querySelectorAll("button[data-locale]"));
+  const surface = document.createElement("dialog");
+ surface.className = "toki-language-dialog";
+ surface.setAttribute("aria-labelledby","toki-language-dialog-title");
+ surface.innerHTML = '<div class="toki-language-pane"><header class="toki-language-head"><h2 id="toki-language-dialog-title"></h2><button class="toki-language-close" type="button">×</button></header></div><div class="toki-language-search"><span aria-hidden="true" class="toki-language-search-icon"></span><input type="search" autocomplete="off" spellcheck="false"></div>';
+ const title = surface.querySelector("h2");
+ const search = surface.querySelector("input");
+ const closeBtn = surface.querySelector(".toki-language-close");
+ const empty = document.createElement("p");
+ empty.className = "toki-language-empty";
+ empty.hidden = true;
+ empty.setAttribute("role","status");
+ surface.querySelector(".toki-language-pane").append(group,empty);
+ document.body.append(surface);
+ summary.setAttribute("aria-haspopup","dialog");
+ summary.setAttribute("aria-expanded","false");
+ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+ let closing = false;
+ function closePicker(){
+   if(!surface.open || closing) return;
+   const finish = () => {
+     if(!surface.open) return;
+     surface.close();
+     surface.classList.remove("is-closing");
+     summary.setAttribute("aria-expanded","false");
+     closing = false;
+     summary.focus({preventScroll:true});
+   };
+   if(reduced.matches){finish();return;}
+   closing = true;
+   surface.classList.add("is-closing");
+   surface.addEventListener("animationend",event=>{if(event.target===surface)finish();},{once:true});
+   window.setTimeout(finish,220);
+ }
+ function filterPicker(){
+   const query = search.value.trim().toLocaleLowerCase();
+   let matches = 0;
+   for(const b of choices){
+     const names = b.dataset.locale==="en" ? "English 英语 英文" : "简体中文 中文 简中 simplified chinese";
+     b.hidden = !names.toLocaleLowerCase().includes(query);
+     if(!b.hidden)matches++;
+   }
+   empty.hidden = matches !== 0;
+ }
+ summary.addEventListener("click",event=>{
+   event.preventDefault();
+   if(surface.open){closePicker();return;}
+   search.value = "";
+   filterPicker();
+   surface.showModal();
+   summary.setAttribute("aria-expanded","true");
+   closeBtn.focus({preventScroll:true});
+ });
+ closeBtn.addEventListener("click",closePicker);
+ surface.addEventListener("cancel",event=>{event.preventDefault();closePicker();});
+ surface.addEventListener("click",event=>{if(event.target===surface)closePicker();});
+ search.addEventListener("input",filterPicker);
  const memo = new WeakMap(), attributeMemo = new WeakMap();
  const dataKey = "tokipage.locale";
- const excluded = "script,style,template,pre,code,svg,.font-sample,[data-toki-language],[contenteditable=true]";
+ const excluded = "script,style,template,pre,code,svg,.font-sample,[data-toki-language],.toki-language-dialog,[contenteditable=true]";
  const attrs = ["aria-label","placeholder","title","alt"];
  const asEN = new Intl.NumberFormat("en");
  let locale = "zh-CN", observer;
@@ -288,6 +344,11 @@
    label.textContent = locale === "en" ? "English" : "简体中文";
    summary.setAttribute("aria-label",locale === "en" ? "Language: English" : "语言：简体中文");
    group.setAttribute("aria-label",locale === "en" ? "Language" : "语言");
+   title.textContent = locale === "en" ? "Choose a language" : "输入语言";
+   search.placeholder = locale === "en" ? "Search" : "搜索";
+   search.setAttribute("aria-label",locale === "en" ? "Search languages" : "搜索语言");
+   closeBtn.setAttribute("aria-label",locale === "en" ? "Close" : "关闭");
+   empty.textContent = locale === "en" ? "No languages found" : "没有匹配的语言";
    for(const button of choices) {
      const code = button.dataset.locale;
      button.setAttribute("aria-pressed",String(code === locale));
@@ -307,11 +368,9 @@
  });
  for(const button of choices) button.addEventListener("click",() => {
    try { localStorage.setItem(dataKey,button.dataset.locale); } catch (_) {}
-   menu.open = false;
    select(button.dataset.locale);
-   summary.focus();
+   closePicker();
  });
- document.addEventListener("pointerdown",event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&menu.open){menu.open=false;summary.focus();event.preventDefault();}});
+
  select(locale);
 })();
