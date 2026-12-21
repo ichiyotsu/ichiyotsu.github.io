@@ -1,53 +1,78 @@
 (() => {
   "use strict";
   const header = document.querySelector(".top");
-  const mast = header.closest(".top-wrap");
+  const mast = header?.closest(".top-wrap");
   const syncScroll = () => mast?.classList.toggle("is-scrolled", window.scrollY > 8);
   syncScroll();
-  window.addEventListener("scroll", syncScroll, {passive:true});
+  window.addEventListener("scroll", syncScroll, { passive: true });
   window.addEventListener("pageshow", syncScroll);
-  const menu = header?.querySelector(".app-menu");
-  const switcher = menu?.querySelector("summary");
-  if (!menu || !switcher) return;
-  let closeTimer = 0, pinned = false;
-  function cancelClose() { clearTimeout(closeTimer); }
-  function close() { cancelClose(); menu.open = false; pinned = false; }
-  function togglePinned() {
+  if (!header) return;
+
+  const menus = Array.from(header.querySelectorAll("details.app-menu"));
+  let active = null;
+  let pinned = false;
+  let closeTimer = 0;
+  const cancelClose = () => clearTimeout(closeTimer);
+  function close() {
     cancelClose();
-    if (menu.open && pinned) close();
-    else { menu.open = true; pinned = true; }
+    menus.forEach(menu => { menu.open = false; });
+    active = null;
+    pinned = false;
   }
-  switcher.addEventListener("click", event => {
-    event.preventDefault();
-    togglePinned();
-  });
-  switcher.addEventListener("keydown", event => {
-    if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
+  function show(menu, pin) {
+    close();
+    active = menu;
+    pinned = pin;
+    menu.open = true;
+  }
+  for (const menu of menus) {
+    const trigger = menu.querySelector("summary");
+    if (!trigger) continue;
+    trigger.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") {
+        cancelClose();
+        if (active !== menu) show(menu, false);
+      }
+    });
+    // A native summary click also fires for Enter and Space.
+    trigger.addEventListener("click", event => {
       event.preventDefault();
-      togglePinned();
-    }
-  });
-  switcher.addEventListener("pointerenter", event => {
-    if (event.pointerType === "mouse") { cancelClose(); menu.open = true; }
-  });
-  menu.addEventListener("pointerenter", cancelClose);
+      if (menu.classList.contains("about-menu") && event.detail > 0
+          && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        window.location.assign("/tokipage/about/");
+        return;
+      }
+      if (active === menu && pinned) close();
+      else show(menu, true);
+    });
+    menu.addEventListener("pointerenter", cancelClose);
+  }
   header.addEventListener("pointerleave", event => {
-    if (pinned || event.pointerType !== "mouse" || menu.contains(document.activeElement)) return;
+    if (!active || pinned || event.pointerType !== "mouse" || active.contains(document.activeElement)) return;
+    cancelClose();
     closeTimer = setTimeout(close, 125);
   });
   header.addEventListener("pointerenter", cancelClose);
+  header.querySelectorAll("nav > a").forEach(link => {
+    link.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" && !pinned && !active?.contains(document.activeElement)) close();
+    });
+  });
   document.addEventListener("pointerdown", event => {
-    if (menu.open && !header.contains(event.target)) close();
+    if (active && !header.contains(event.target)) close();
   });
   document.addEventListener("focusin", event => {
-    if (menu.open && !header.contains(event.target)) close();
+    if (active && !header.contains(event.target)) close();
   });
   header.addEventListener("click", event => {
     if (event.target.closest("a")) close();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.open) {
-      close(); switcher.focus(); event.preventDefault();
+    if (event.key === "Escape" && active) {
+      const trigger = active.querySelector("summary");
+      close();
+      trigger?.focus();
+      event.preventDefault();
     }
   });
   window.addEventListener("pageshow", close);

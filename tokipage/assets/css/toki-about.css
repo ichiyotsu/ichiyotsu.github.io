@@ -1,0 +1,9 @@
+.toki-about{width:min(100% - 2rem,74rem);margin-inline:auto;padding:clamp(3rem,9vw,8rem) 0 clamp(4rem,10vw,9rem)}
+.toki-about h1{font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.12;letter-spacing:-.055em;margin:0 0 clamp(2rem,6vw,5rem)}
+.toki-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,6vw,6rem)}
+.toki-about-grid section{min-width:0;border-top:1px solid rgba(255,255,255,.17);padding-top:1.1rem;scroll-margin-top:6rem}
+.toki-about-grid h2,.toki-about-caption{font-size:1rem;margin:0 0 .8rem;color:#b9b9bf}
+.toki-about-grid a{display:block;width:max-content;max-width:100%;font-size:clamp(1.55rem,3.8vw,2.55rem);line-height:1.28;padding:.22em 0;text-decoration:none}
+.toki-about-grid a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.17em}
+.toki-about-number{margin:0 0 .35rem;font:700 clamp(2.65rem,8.5vw,6.25rem)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:620px){.toki-about-grid{grid-template-columns:1fr}.toki-about{padding-top:3rem}}
