@@ -111,3 +111,12 @@ body main.update-detail-simple .update-detail-body { padding-top:clamp(2.25rem,7
 .update-detail-simple .update-detail-body section:last-child { margin-bottom:0; }
 .update-detail-simple .update-detail-body h2 { color:#f3f3f7; font-size:clamp(1.12rem,2.3vw,1.45rem); line-height:1.4; }
 .update-detail-simple .update-detail-body p { line-height:1.85; }
+
+/* Footer breadcrumb, only rendered by announcement articles. */
+.toki-footer .news-crumbs{display:block;border-top:1px solid rgba(255,255,255,.17);margin:0 0 clamp(.7rem,2vw,1.45rem);padding:0}
+.toki-footer .news-crumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .55rem;margin:0;padding:0;list-style:none;color:#b4b4b9;font-size:.86rem;line-height:1.4}
+.toki-footer .news-crumbs li{display:inline-flex;align-items:center;min-width:0;gap:.55rem;padding:0;margin:0;overflow-wrap:anywhere}
+.toki-footer .news-crumbs a{color:#e7e7ea;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.toki-footer .news-crumbs a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+.toki-footer .news-crumb-icon{width:17px;height:17px;object-fit:contain;display:block}
+.toki-footer .news-crumb-chevron{width:5px;height:5px;flex:0 0 auto;transform:rotate(45deg);border-top:1px solid #929297;border-right:1px solid #929297;margin-inline:.1rem .2rem}
