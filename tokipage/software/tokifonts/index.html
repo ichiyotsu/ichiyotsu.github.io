@@ -18,10 +18,10 @@
 <script src="/tokipage/assets/js/toki-menu.js?v=5" defer></script>
 <script src="/tokipage/assets/js/toki-site-version.js?v=2" defer></script>
 <link rel="stylesheet" href="/tokipage/assets/css/toki-dark.css?v=16">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-font-browser-v1.css?v=2">
-<script src="/tokipage/assets/js/toki-font-browser-v1.js" defer></script>
+<link rel="stylesheet" href="/tokipage/assets/css/toki-font-browser-v1.css?v=3">
+<script src="/tokipage/assets/js/toki-font-browser-v1.js?v=2" defer></script>
 <link rel="stylesheet" href="/tokipage/assets/css/toki-language.css?v=2">
-<script defer src="/tokipage/assets/js/toki-language.js?v=2"></script>
+<script defer src="/tokipage/assets/js/toki-language.js?v=3"></script>
 </head>
 <body class="product-page theme-fonts">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -43,14 +43,28 @@
 <div class="product-inner"><div class="product-lockup"><p class="music-wordmark"><img src="/tokipage/assets/icons/tokifonts-launcher.svg" alt="" width="48" height="48">TokiFonts</p><h1 id="product-title">挑一款喜欢的字体</h1></div>
 <div class="product-actions primary-only" id="downloads"><div class="downloads" data-downloads><a class="button filled" href="https://github.com/ichiyotsu/TokiFonts/releases/download/v0.1.14/TokiFonts-0.1.14.apk" title="支持 Android 16–17">Android 0.1.14 <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div>
 </div></section>
-<section class="font-browser" id="font-browser" aria-labelledby="font-browser-title">
-  <div class="font-browser-head"><h2 id="font-browser-title">浏览字体</h2><p>各有各的笔画，试一段自己的文字。</p><p class="font-scope">仅展示开源字体。未覆盖的字符会使用系统字体；输入的文字只在本机预览。</p></div>
+<section class="font-browser" id="font-browser" data-font-view="row" aria-labelledby="font-browser-title">
+  <h2 id="font-browser-title" class="font-sr">浏览字体</h2>
   <form class="font-tools" id="font-tools" role="search" aria-label="字体筛选">
-    <label><span>搜索字体</span><input id="font-query" type="search" placeholder="字体名或文件名" autocomplete="off"></label>
-    <label><span>预览文字</span><input id="font-specimen-text" maxlength="80" placeholder="输入文字，在所有字体中预览" autocomplete="off"></label>
+    <div class="font-tool-line font-search-line">
+      <label class="font-search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><span class="font-sr">搜索字体</span><input id="font-query" type="search" placeholder="搜索字体" autocomplete="off"></label>
+      <label class="font-sort"><span>排序</span><select id="font-sort"><option value="">默认</option><option value="asc">名称 A–Z</option><option value="desc">名称 Z–A</option></select></label>
+    </div>
+    <div class="font-tool-line font-action-line">
+      <button id="font-filter-toggle" type="button" aria-expanded="false" aria-controls="font-filters"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/></svg>筛选</button>
+      <div class="font-views" role="group" aria-label="字体展示布局">
+        <button type="button" data-font-mode="row" aria-pressed="true"><span aria-hidden="true">☰</span> 列表</button>
+        <button type="button" data-font-mode="grid" aria-pressed="false"><span aria-hidden="true">⊞</span> 网格</button>
+        <button type="button" data-font-mode="sample" aria-pressed="false"><span aria-hidden="true">Aa</span> 试样</button>
+      </div>
+    </div>
+    <div class="font-filter-panel" id="font-filters" hidden>
     <label><span>文字系统</span><select id="font-script"><option value="">全部</option><option value="sc">简中（已核实）</option><option value="tc">繁体中文</option><option value="ja">日文</option><option value="ko">韩文</option><option value="latin">拉丁字母</option></select></label>
     <label><span>字体分类</span><select id="font-category"><option value="">全部</option><option value="sc">简体中文（已核实）</option><option value="cjk">东亚字体</option><option value="multiscript">多文字字体</option><option value="sans">无衬线 / 界面</option><option value="serif">衬线 / 阅读</option><option value="display">展示 / 海报</option><option value="handwriting">手写 / 书法</option><option value="mono">等宽 / 编程</option></select></label>
-    <label class="font-size-tool"><span>字号 <output for="font-size" id="font-size-value">40 px</output></span><input id="font-size" type="range" min="20" max="72" step="2" value="40"></label>
+    <label><span>预览文字</span><input id="font-specimen-text" maxlength="80" placeholder="输入文字，在所有字体中预览" autocomplete="off"></label>
+    <label class="font-size-tool"><span>字号 <output for="font-size" id="font-size-value">64 px</output></span><input id="font-size" type="range" min="20" max="96" step="2" value="64"></label>
+      <p>预览只在本机进行。字体不含的字符会以系统字体显示。</p>
+    </div>
   </form>
   <div class="font-results-bar"><p id="font-count" role="status">正在载入字体目录…</p><button id="font-reset" type="button" hidden>重置</button></div>
   <div id="font-results" class="font-results"></div>

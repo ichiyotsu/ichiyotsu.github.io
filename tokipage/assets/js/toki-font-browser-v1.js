@@ -6,6 +6,21 @@
   const form = get("font-tools"), query = get("font-query"), specimen = get("font-specimen-text");
   const script = get("font-script"), category = get("font-category"), size = get("font-size");
   const grid = get("font-results"), count = get("font-count"), reset = get("font-reset"), more = get("font-more");
+  const sort = get("font-sort"), filters = get("font-filters"), toggle = get("font-filter-toggle");
+  const modes = root.querySelectorAll("[data-font-mode]");
+  const collator = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
+  function setFilters(open) {
+    filters.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.addEventListener("click", () => setFilters(filters.hidden));
+  filters.addEventListener("keydown", event => {
+    if (event.key === "Escape") { setFilters(false); toggle.focus(); }
+  });
+  for (const mode of modes) mode.addEventListener("click", () => {
+    root.dataset.fontView = mode.dataset.fontMode;
+    for (const button of modes) button.setAttribute("aria-pressed", String(button === mode));
+  });
   const step = 12;
   const ref = "8fbdbbbb272fabd88bfb4a6f0b348dfd563d93e2";
   const raw = "https://raw.githubusercontent.com/ichiyotsu/TokiFonts/" + ref + "/Fonts/OFL/";
@@ -95,7 +110,9 @@
     license.href = docs + linkPath(row.path.slice(0,row.path.lastIndexOf("/")) + "/OFL.txt");
     for (const link of [file,license]) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
     links.append(file,license);
-    card.append(el("h3","",row.name),el("p","font-meta",row.name === row.en ? meta : row.en + " · " + meta),sample,placeholder,links);
+    const header = el("header","font-result-heading");
+    header.append(el("h3","",row.name),el("p","font-meta",row.name === row.en ? meta : row.en + " · " + meta),links);
+    card.append(header,sample,placeholder);
     grid.append(card);
     cards.set(card,[row,card,sample,placeholder]);
     if (observer) observer.observe(card); else schedule(row,card,sample,placeholder);
@@ -119,13 +136,14 @@
       && (!script.value || (script.value === "sc" ? row.section === "sc" : row.tags.includes(tag)))
       && tokens.every(token => row.keywords.includes(token))
     );
+    if (sort.value) matches.sort((a,b) => (sort.value === "asc" ? 1 : -1) * collator.compare(a.en,b.en));
     shown = 0;
     next();
     if (!matches.length) grid.append(el("p","font-empty","没有匹配的字体，换个名字或清除筛选试试。"));
     updateReset();
   }
   function updateReset() {
-    reset.hidden = !query.value && !specimen.value && !script.value && !category.value && size.value === "40";
+    reset.hidden = !query.value && !specimen.value && !script.value && !category.value && !sort.value && size.value === size.defaultValue;
   }
   const updateSize = () => {
     root.style.setProperty("--font-specimen-size", Number(size.value) + "px");
@@ -136,6 +154,7 @@
   query.addEventListener("input", filter);
   script.addEventListener("change", filter);
   category.addEventListener("change", filter);
+  sort.addEventListener("change", filter);
   specimen.addEventListener("input", () => { for (const [row,,sample] of cards.values()) applySpecimen(row,sample); updateReset(); });
   size.addEventListener("input", updateSize);
   more.addEventListener("click", () => {
