@@ -3,47 +3,36 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>TokiLive · TokiPage</title>
-<meta name="description" content="TokiLive · Coming Soon">
+<meta name="description" content="TokiLive 直播弹幕工具，Coming Soon。 ">
 <link rel="canonical" href="https://ichiyotsu.github.io/tokipage/software/tokilive/">
 <link rel="icon" href="/tokipage/assets/icons/site-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/tokipage/assets/css/toki-index.css?v=17">
 <link rel="stylesheet" href="/tokipage/assets/css/toki-product-stories.css?v=6">
 <link rel="stylesheet" href="/tokipage/assets/css/toki-dark.css?v=16">
-<link rel="stylesheet" href="/tokipage/assets/css/toki-live-cover.css?v=1">
+<link rel="stylesheet" href="/tokipage/assets/css/toki-live-cover.css?v=2">
 <script src="/tokipage/assets/js/toki-menu.js?v=5" defer></script>
 <script src="/tokipage/assets/js/toki-site-version.js?v=2" defer></script>
 <link rel="stylesheet" href="/tokipage/assets/css/toki-language.css?v=2">
-<script defer src="/tokipage/assets/js/toki-language.js?v=2"></script>
+<script defer src="/tokipage/assets/js/toki-language.js?v=3"></script>
 </head>
-<body>
+<body class="product-page theme-live">
 <a class="skip" href="#main">跳到主要内容</a>
 <div class="top-wrap"><header class="top shell"><div class="top-primary"><a class="brand" href="/tokipage/">TokiPage</a>
 <nav aria-label="主导航"><a class="about-link announcement-link" href="/tokipage/news/">公告</a><details class="app-menu" data-current="true">
 <summary>软件 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="mega-panel"><div class="mega-group"><p><span class="mega-heading">探索软件</span></p><a class="mega-product" href="/tokipage/software/tokinote/">TokiNote <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokifonts/">TokiFonts <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokimusic/">TokiMusic <span class="inter-diagonal" aria-hidden="true">↑</span></a></div><div class="mega-group"><p>即将发布</p><a class="mega-product" href="/tokipage/software/tokilive/" aria-current="page">TokiLive <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div></details><details class="app-menu about-menu"><summary>关于</summary><div class="mega-panel"><div class="mega-group"><p><span class="mega-heading">联系我们</span></p><a class="mega-product" href="https://github.com/ichiyotsu">GitHub <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="https://xhslink.com/o/7YBPROABUB0">RedNote <span class="inter-diagonal" aria-hidden="true">↑</span></a></div><div class="mega-group"><p>网站数据</p><a class="mega-product" href="/tokipage/about/#analytics">Analytics <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div></details></nav></div>
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
-<main id="main" class="toki-live-shell">
-  <section class="toki-live-cover" aria-labelledby="toki-live-title">
-    <svg class="toki-live-signal" viewBox="0 0 1200 730" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="live-flow" x1="88" y1="450" x2="1112" y2="285" gradientUnits="userSpaceOnUse"><stop stop-color="#96b8ff" stop-opacity="0"/><stop offset=".29" stop-color="#9fa3ff" stop-opacity=".74"/><stop offset=".54" stop-color="#e4c8ff"/><stop offset=".76" stop-color="#bdb4ff" stop-opacity=".78"/><stop offset="1" stop-color="#a286ff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="live-horizon" x1="0" y1="440" x2="1200" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#c1b6fd" stop-opacity="0"/><stop offset=".5" stop-color="#c1b6fd" stop-opacity=".32"/><stop offset="1" stop-color="#c1b6fd" stop-opacity="0"/></linearGradient>
-        <radialGradient id="live-orbit"><stop offset=".48" stop-color="#c2afff" stop-opacity="0"/><stop offset=".88" stop-color="#c2afff" stop-opacity=".20"/><stop offset="1" stop-color="#c2afff" stop-opacity="0"/></radialGradient>
-        <filter id="live-glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-        <path id="live-wave" d="M-12 460C96 461 162 474 236 439S330 356 389 395s83 120 137 51 63-152 98-107 41 121 93 69 60-102 111-74 101 81 176 39 114-39 207-28"/>
-      </defs>
-      <ellipse cx="600" cy="415" rx="409" ry="200" fill="url(#live-orbit)" opacity=".62"/>
-      <g stroke="url(#live-horizon)"><ellipse cx="600" cy="415" rx="408" ry="199"/><ellipse cx="600" cy="415" rx="479" ry="229" opacity=".55"/><ellipse cx="600" cy="415" rx="544" ry="252" opacity=".25"/></g>
-      <use href="#live-wave" stroke="url(#live-flow)" stroke-width="28" filter="url(#live-glow)" opacity=".66"/>
-      <use href="#live-wave" stroke="url(#live-flow)" stroke-width="2.5"/>
-      <use href="#live-wave" stroke="url(#live-flow)" transform="translate(0 26)" stroke-width="1.2" opacity=".5"/>
-      <use href="#live-wave" stroke="url(#live-flow)" transform="translate(0 52)" stroke-width=".9" opacity=".27"/>
-    </svg>
-    <div class="toki-live-cover-copy">
-      <h1 id="toki-live-title">TokiLive</h1>
-      <button type="button" class="toki-live-soon" disabled>Coming Soon</button>
-    </div>
-  </section>
+<main id="main" class="shell">
+<section class="product-hero companion-hero product-live" aria-labelledby="product-title">
+<div class="product-hero-backdrop" aria-hidden="true"><div class="live-danmaku"><div class="live-danmaku-lane live-danmaku-lane-1"><div class="live-danmaku-track"><span>开播了！</span><span>晚上好</span><span>Hello live</span><span>同频打卡</span><span>刚刚上线</span><span>开播了！</span><span>晚上好</span><span>Hello live</span><span>同频打卡</span><span>刚刚上线</span></div></div>
+<div class="live-danmaku-lane live-danmaku-lane-2"><div class="live-danmaku-track"><span>一起看直播</span><span>前排</span><span>弹幕来了</span><span>Welcome in</span><span>来了来了</span><span>一起看直播</span><span>前排</span><span>弹幕来了</span><span>Welcome in</span><span>来了来了</span></div></div>
+<div class="live-danmaku-lane live-danmaku-lane-3"><div class="live-danmaku-track"><span>收到</span><span>直播间见</span><span>Nice stream</span><span>热闹起来了</span><span>收到</span><span>直播间见</span><span>Nice stream</span><span>热闹起来了</span></div></div>
+<div class="live-danmaku-lane live-danmaku-lane-4"><div class="live-danmaku-track"><span>晚好！</span><span>Live now</span><span>正在围观</span><span>再聊一会儿</span><span>晚好！</span><span>Live now</span><span>正在围观</span><span>再聊一会儿</span></div></div></div></div>
+<div class="product-inner">
+  <div class="product-lockup"><p class="music-wordmark"><img src="/tokipage/assets/icons/tokilive-launcher.svg" alt="" width="48" height="48">TokiLive</p><h1 id="product-title">直播弹幕，随时看</h1></div>
+  <div class="product-actions primary-only"><div class="downloads"><button class="button filled toki-live-soon" type="button" disabled>Coming Soon</button></div></div>
+</div>
+</section>
 </main>
 <footer class="toki-footer" id="about"><div class="toki-footer-inner">
 <div class="toki-footer-columns"><section aria-label="软件"><h2>软件</h2><ul><li><a href="/tokipage/software/tokimusic/">TokiMusic</a></li><li><a href="/tokipage/software/tokifonts/">TokiFonts</a></li><li><a href="/tokipage/software/tokinote/">TokiNote</a></li></ul></section><section aria-label="网站"><h2>网站</h2><ul><li><a href="/tokipage/">TokiPage</a></li></ul></section></div>
