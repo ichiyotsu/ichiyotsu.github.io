@@ -11,9 +11,9 @@
   const shortcut = form.querySelector(".toki-search-shortcut");
   const status = form.querySelector("#toki-search-status");
   const products = [
-    {key:"tokimusic", name:"TokiMusic", description:"播放器、逐字歌词与音乐回忆", keywords:"音乐 歌词 播放 播放器 罗马音 歌单 音源 媒体库 音乐回忆 新歌 music 安卓 android"},
-    {key:"tokifonts", name:"TokiFonts", description:"字体搜索、预览与下载", keywords:"字体 字形 字体库 简中 中文 开源 字体预览 字体下载 更换 ttf fonts 安卓 android"},
-    {key:"tokinote", name:"TokiNote", description:"笔记、相册与专注计时", keywords:"笔记 日记 专注 相册 计时 文档 PDF Word 番茄钟 统计 分组 notes 安卓 android windows"}
+    {key:"tokimusic", name:"TokiMusic", description:"播放器、逐字歌词与音乐回忆", keywords:"音乐 歌词 播放 播放器 罗马音 歌单 音源 媒体库 音乐回忆 新歌 music lyrics player romanization playlist artist album library memories 安卓 android"},
+    {key:"tokifonts", name:"TokiFonts", description:"字体搜索、预览与下载", keywords:"字体 字形 字体库 简中 中文 开源 字体预览 字体下载 更换 ttf fonts typeface specimen preview font download family 安卓 android"},
+    {key:"tokinote", name:"TokiNote", description:"笔记、相册与专注计时", keywords:"笔记 日记 专注 相册 计时 文档 PDF Word 番茄钟 统计 分组 notes journal photo album focus timer documents 安卓 android windows"}
   ];
   const normalize = value => value.normalize("NFKC").toLocaleLowerCase().trim();
   const href = entry => {
