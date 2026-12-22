@@ -7,28 +7,28 @@
 <title>ichiyotsu</title>
 <link rel="canonical" href="https://ichiyotsu.github.io/">
 <style>
+@font-face{font-family:Inter;src:url("/assets/fonts/inter-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("/tokipage/assets/fonts/inter-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--pad:clamp(16px,1.8vw,29px);--gap:clamp(10px,1.1vw,17px);--radius:clamp(22px,2.55vw,40px);--card-title:clamp(31px,3.8vw,62px)}
 body{margin:0;background:#050505;color:#fff;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:-.035em}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .page{width:min(95%,1680px);margin:auto;padding:4svh 0 6.5svh}
-.mast{position:relative;isolation:isolate;overflow:hidden;width:min(39%,582px);height:clamp(54px,8.5svh,76px);margin:0 auto 2.6svh;display:flex;align-items:center;justify-content:center;gap:.65em;border:1px solid #ffffff10;border-radius:999px;background:rgba(33,33,40,.7);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);font-size:clamp(.88rem,1.3vw,1.2rem);font-weight:650}
-.mast::before{content:"";position:absolute;inset:-45% -20%;z-index:-1;background:radial-gradient(ellipse at 18% 110%,#66429899,transparent 56%),radial-gradient(ellipse at 90% -35%,#274d7288,transparent 52%);filter:blur(26px)}
 .mast small{font-size:inherit;font-weight:400;color:#c1c1c7}
 .frame{min-height:510px;height:min(78.4svh,790px);display:grid;grid-template-columns:minmax(0,.805fr) minmax(0,1.47fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"studio page design tools" "contact page motto motto";gap:var(--gap);padding:clamp(11px,.95vw,16px);background:#202020;border-radius:var(--radius);}
 .tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);min-width:0;border-radius:var(--radius);transition:filter .25s ease}
 .tile h2{font-size:var(--card-title);font-weight:700;letter-spacing:-.055em;line-height:.98;margin:0}
-.studio{grid-area:studio;background:linear-gradient(151deg,#1b7a79 0%,#28548d 53%,#152c53 100%);justify-content:flex-end}
-.pagecard{grid-area:page;background:radial-gradient(ellipse at 15% 0%,#c86aad55 0%,transparent 56%),linear-gradient(145deg,#8050bb 0%,#5c378d 51%,#ab456c 100%);padding:clamp(21px,2vw,31px)}
+.studio{grid-area:studio;--tile-fill:linear-gradient(151deg,#1b7a79 0%,#28548d 53%,#152c53 100%);justify-content:flex-end}
+.pagecard{grid-area:page;--tile-fill:radial-gradient(ellipse at 15% 0%,#c86aad55 0%,transparent 56%),linear-gradient(145deg,#8050bb 0%,#5c378d 51%,#ab456c 100%);padding:clamp(21px,2vw,31px)}
 .pagecard header{display:flex;align-items:center;justify-content:space-between;font-size:clamp(23px,2.25vw,36px);line-height:1;font-weight:700;letter-spacing:-.055em}
 .pagecard svg{width:clamp(26px,3vw,46px);height:auto;flex:none}
 .pagecard:hover{filter:brightness(1.1)}
-.design{grid-area:design;background:linear-gradient(155deg,#5167ce 0%,#4651a0 51%,#2f275f 100%)}
+.design{grid-area:design;--tile-fill:linear-gradient(155deg,#5167ce 0%,#4651a0 51%,#2f275f 100%)}
 .design h2{white-space:nowrap;font-size:clamp(27px,3.65vw,60px)}
 .tools{grid-area:tools;display:grid;grid-template-rows:minmax(0,.9fr) minmax(0,1fr);gap:var(--gap);min-width:0}
-.gittool{background:linear-gradient(145deg,#bd7650 0%,#9d4f58 56%,#70324e 100%)}
-.more{background:linear-gradient(140deg,#788d35 0%,#4b763b 45%,#276252 100%);justify-content:flex-end}
+.gittool{--tile-fill:linear-gradient(145deg,#bd7650 0%,#9d4f58 56%,#70324e 100%)}
+.more{--tile-fill:linear-gradient(140deg,#788d35 0%,#4b763b 45%,#276252 100%);justify-content:flex-end}
 .contact{grid-area:contact;padding:clamp(10px,.9vw,14px) var(--pad);min-width:0}
 .contact h2{font-size:clamp(21px,2.25vw,36px);margin:0 0 clamp(14px,1.8vw,29px);font-weight:700;line-height:1.1}
 .contact ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,2.12vw,34px);line-height:1.03;letter-spacing:-.055em}
@@ -40,7 +40,6 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 @media (max-width:800px){
  :root{--gap:12px;--radius:26px;--pad:19px;--card-title:clamp(32px,6.8vw,54px)}
  .page{width:calc(100% - 24px);padding:3svh 0 4svh}
- .mast{width:min(76%,420px);height:54px;margin-bottom:18px}
  .frame{height:auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;grid-template-areas:"page page" "studio design" "tools tools" "motto motto" "contact contact";padding:10px}
  .pagecard{min-height:clamp(310px,62vw,450px);padding:22px}
  .pagecard header{font-size:clamp(23px,6vw,32px)}
@@ -57,11 +56,24 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 }
 @media(max-width:350px){:root{--pad:14px;--gap:9px;--radius:22px}.pagecard{padding:17px}.design h2{font-size:21px}.contact ul{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tile{background:#222126}
+.tile::after{content:"";position:absolute;inset:-5px;z-index:-2;pointer-events:none;background:var(--tile-fill);opacity:.84;filter:blur(4px)}
+/* A fine monochrome grain softens the existing gradient surfaces. */
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.12;mix-blend-mode:soft-light}
+/* Work homepage: plain identity centered within a seamless black fade. */
+.page{padding:clamp(110px,15.2svh,145px) 0 0}
+@media(max-width:800px){.page{padding-bottom:2.5svh}}
+.work-mast{position:fixed;z-index:10;inset:0 0 auto;height:clamp(110px,15.2svh,145px);display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(to bottom,#050505 0%,rgba(5,5,5,.98) 36%,rgba(5,5,5,.71) 65%,rgba(5,5,5,.20) 91%,transparent 100%);font-size:clamp(18px,1.7vw,28px);font-weight:700;letter-spacing:-.035em}
+.work-mast span{margin-top:-8px}
+.work-footer{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 0 4px;color:#aaa;font-size:.85rem;font-weight:400;letter-spacing:0}
+.design h2{font-size:clamp(27px,3.45vw,57px)}
+@media(max-width:800px){.page{padding-top:96px}.work-mast{height:96px;font-size:21px}.design h2{font-size:clamp(23px,5.65vw,44px)}.work-footer{min-height:48px}}
+@media(max-width:350px){.design h2{font-size:21px}}
 </style>
 </head>
 <body>
 <div class="page">
-  <header class="mast"><span>ichiyotsu</span><small>· Work</small></header>
+  <header class="work-mast"><span>ichiyotsu</span></header>
   <main class="frame" id="work" aria-label="Work homepage">
     <section class="tile studio" aria-label="Toki Studios"><h2>Toki<br>Studios</h2></section>
     <a class="tile pagecard" href="https://ichiyotsu.github.io/tokipage/" aria-label="Open TokiPage">
@@ -72,5 +84,6 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
     <section class="contact" aria-label="Contact"><h2>Contact</h2><ul><li><a href="https://github.com/ichiyotsu">GitHub</a></li><li><span class="placeholder" title="Contact link to be provided">Discord</span></li><li><span class="placeholder" title="Contact link to be provided">Instagram</span></li></ul></section>
     <section class="motto" aria-label="Motto"><p>Sakura ga… daisuki yo!</p></section>
   </main>
+<footer class="work-footer">ichiyotsu 2026</footer>
 </div>
 </body></html>
