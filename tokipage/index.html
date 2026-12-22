@@ -21,6 +21,24 @@
 <link rel="stylesheet" href="/tokipage/assets/css/toki-update-stories.css?v=6">
 <link rel="stylesheet" href="/tokipage/assets/css/toki-language.css?v=3">
 <script defer src="/tokipage/assets/js/toki-language.js?v=2"></script>
+<style>
+/* Homepage-only: keep the updates below the first visible viewport. */
+.toki-search-main {
+  --home-mast-height:calc(var(--compact-mast-height) + 2 * var(--toki-mast-block));
+  min-height:0;
+  padding:0 var(--toki-frame-gutter) clamp(60px,11svh,115px);
+}
+.toki-search-hero {
+  display:grid;
+  place-items:center;
+  min-height:calc(100vh - var(--home-mast-height));
+  min-height:calc(100svh - var(--home-mast-height));
+  min-height:calc(100dvh - var(--home-mast-height));
+  padding-block:16px;
+}
+.toki-search-hero .toki-search { min-width:0; }
+.toki-search-main > .update-home { margin-top:clamp(32px,6vh,72px); }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -30,6 +48,7 @@
 <div class="mega-panel"><div class="mega-group"><p><span class="mega-heading">探索软件</span></p><a class="mega-product" href="/tokipage/software/tokinote/">TokiNote <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokifonts/">TokiFonts <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="/tokipage/software/tokimusic/">TokiMusic <span class="inter-diagonal" aria-hidden="true">↑</span></a></div><div class="mega-group"><p>即将发布</p><a class="mega-product" href="/tokipage/software/tokilive/">TokiLive <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div></details><details class="app-menu about-menu"><summary>关于</summary><div class="mega-panel"><div class="mega-group"><p><span class="mega-heading">联系我们</span></p><a class="mega-product" href="https://github.com/ichiyotsu">GitHub <span class="inter-diagonal" aria-hidden="true">↑</span></a><a class="mega-product" href="https://xhslink.com/o/7YBPROABUB0">RedNote <span class="inter-diagonal" aria-hidden="true">↑</span></a></div><div class="mega-group"><p>网站数据</p><a class="mega-product" href="/tokipage/about/#analytics">Analytics <span class="inter-diagonal" aria-hidden="true">↑</span></a></div></div></details></nav></div>
 <a class="github" href="https://github.com/ichiyotsu" aria-label="GitHub"><span class="github-label" aria-hidden="true">GitHub</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></header></div>
 <main id="main" class="toki-search-main" aria-label="TokiPage 搜索">
+  <div class="toki-search-hero">
   <form class="toki-search" role="search" action="/tokipage/">
     <div class="toki-search-input">
       <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.25 15.25 4.25 4.25"/></svg>
@@ -44,6 +63,18 @@
     </div>
     <p class="feature-sr" id="toki-search-status" role="status"></p>
   </form>
+  </div>
+<script>
+(() => {
+  const mast = document.querySelector(".top-wrap");
+  const home = document.querySelector(".toki-search-main");
+  if (!mast || !home) return;
+  const measure = () => home.style.setProperty("--home-mast-height", mast.getBoundingClientRect().height + "px");
+  measure();
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(mast);
+  window.addEventListener("resize", measure, {passive:true});
+})();
+</script>
 <section class="update-home" id="updates" aria-label="公告" tabindex="-1"><div class="update-home-grid"><a class="update-card update-note" href="/tokipage/updates/tokinote-0.4.0/"><div class="update-card-art" aria-hidden="true"><img class="announcement-cover" src="/tokipage/assets/art/announcement-note-gradient-v1.svg" width="1440" height="810" loading="lazy" decoding="async" alt=""></div><div class="update-card-copy"><p><strong>TokiNote 0.4.0</strong><span>即将推出</span></p><p class="update-card-summary">底部搜索、专注计时，以及 Word 和 PDF 导入。</p></div></a>
 <a class="update-card update-fonts" href="/tokipage/updates/tokifonts-0.1.14/"><div class="update-card-art" aria-hidden="true"><img class="announcement-cover" src="/tokipage/assets/art/announcement-fonts-gradient-v1.svg" width="1440" height="810" loading="lazy" decoding="async" alt=""></div><div class="update-card-copy"><p><strong>TokiFonts 0.1.14</strong><span>已发布</span></p><p class="update-card-summary">新增 499 个开源字体家族，支持离线预览。</p></div></a>
 <a class="update-card update-music" href="/tokipage/updates/tokimusic-0.2.1/"><div class="update-card-art" aria-hidden="true"><img class="announcement-cover" src="/tokipage/assets/art/announcement-music-gradient-v1.svg" width="1440" height="810" loading="lazy" decoding="async" alt=""></div><div class="update-card-copy"><p><strong>TokiMusic 0.2.1</strong><span>已发布</span></p><p class="update-card-summary">全屏播放器、逐字歌词和每月音乐回忆。</p></div></a></div></section>
