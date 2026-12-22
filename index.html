@@ -15,6 +15,7 @@ body{margin:0;background:#050505;color:#fff;font-family:Inter,"Helvetica Neue",A
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .page{width:min(95%,1680px);margin:auto;padding:4svh 0 6.5svh}
+@font-face{font-family:"Google Sans";src:url("/tokipage/assets/fonts/google-sans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 .mast small{font-size:inherit;font-weight:400;color:#c1c1c7}
 .frame{min-height:510px;height:min(78.4svh,790px);display:grid;grid-template-columns:minmax(0,.805fr) minmax(0,1.47fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"studio page design tools" "contact page motto motto";gap:var(--gap);padding:clamp(11px,.95vw,16px);background:#202020;border-radius:var(--radius);}
 .tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);min-width:0;border-radius:var(--radius);transition:filter .25s ease}
@@ -68,7 +69,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .page{padding:clamp(110px,15.2svh,145px) 0 0}
 @media(max-width:800px){.page{padding-bottom:2.5svh}}
 .work-mast{position:fixed;z-index:10;inset:0 0 auto;height:clamp(110px,15.2svh,145px);display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(to bottom,#050505 0%,rgba(5,5,5,.98) 36%,rgba(5,5,5,.71) 65%,rgba(5,5,5,.20) 91%,transparent 100%);font-size:clamp(18px,1.7vw,28px);font-weight:700;letter-spacing:-.035em}
-.work-mast span{margin-top:-8px}
+.work-mast span{margin-top:-8px;font-family:"Google Sans",Inter,sans-serif}
 .work-footer{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 0 4px;color:#aaa;font-size:.85rem;font-weight:400;letter-spacing:0}
 .design h2{font-size:clamp(27px,3.45vw,57px)}
 @media(max-width:800px){.page{padding-top:96px}.work-mast{height:96px;font-size:21px}.design h2{font-size:clamp(23px,5.65vw,44px)}.work-footer{min-height:48px}}
@@ -77,16 +78,16 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 </head>
 <body>
 <div class="page">
-  <header class="work-mast"><span>ichiyotsu</span></header>
+  <header class="work-mast"><span>ichiyotsu.work</span></header>
   <main class="frame" id="work" aria-label="Work homepage">
     <section class="tile studio" aria-label="Toki Studios"><h2>Toki<br>Studios</h2></section>
     <a class="tile pagecard" href="https://ichiyotsu.github.io/tokipage/" aria-label="Open TokiPage">
-      <header><span>ichiyotsu</span><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 29 29 7M8 7h21v21" stroke="currentColor" stroke-width="4.5"/></svg></header><h2>TokiPage</h2>
+      <header><span>Website</span><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 29 29 7M8 7h21v21" stroke="currentColor" stroke-width="4.5"/></svg></header><h2>TokiPage</h2>
     </a>
     <section class="tile design"><h2>Codesign.</h2></section>
     <div class="tools"><section class="tile gittool"><h2>GitTool</h2></section><section class="tile more"><h2>More…</h2></section></div>
     <section class="contact" aria-label="Contact"><h2>Contact</h2><ul><li><a href="https://github.com/ichiyotsu">GitHub<span class="contact-arrow" aria-hidden="true">↗</span></a></li><li><span class="placeholder" title="Contact link to be provided">Discord</span></li><li><span class="placeholder" title="Contact link to be provided">Instagram</span></li></ul></section>
-    <section class="motto" aria-label="Motto"><p>Sakura ga… daisuki yo!</p></section>
+    <section class="motto" aria-label="Motto"><p>Sakura ga…<br>daisuki yo!</p></section>
   </main>
 <footer class="work-footer">ichiyotsu 2026</footer>
 </div>
