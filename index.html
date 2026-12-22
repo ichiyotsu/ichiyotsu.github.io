@@ -32,7 +32,11 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .contact{grid-area:contact;padding:clamp(10px,.9vw,14px) var(--pad);min-width:0}
 .contact h2{font-size:clamp(21px,2.25vw,36px);margin:0 0 clamp(14px,1.8vw,29px);font-weight:700;line-height:1.1}
 .contact ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,2.12vw,34px);line-height:1.03;letter-spacing:-.055em}
-.contact a:hover{text-decoration:underline;text-underline-offset:4px}
+.contact a{display:inline-flex;align-items:center;gap:.18em;text-decoration:none;white-space:nowrap}
+.contact .contact-arrow{font-size:.72em;line-height:1;letter-spacing:0;opacity:0;transform:translate(-.12em,.12em);transition:opacity .16s ease,transform .16s ease}
+.contact a:hover .contact-arrow,.contact a:focus-visible .contact-arrow{opacity:1;transform:none}
+@media(hover:none){.contact .contact-arrow{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.contact .contact-arrow{transform:none;transition:none}}
 .contact .placeholder{color:#cfcfd1}
 .motto{grid-area:motto;padding:clamp(10px,.9vw,14px) 0 0;min-width:0;align-self:start}
 .motto p{margin:0;font-weight:700;font-size:clamp(32px,3.9vw,63px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
@@ -81,7 +85,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
     </a>
     <section class="tile design"><h2>Codesign.</h2></section>
     <div class="tools"><section class="tile gittool"><h2>GitTool</h2></section><section class="tile more"><h2>More…</h2></section></div>
-    <section class="contact" aria-label="Contact"><h2>Contact</h2><ul><li><a href="https://github.com/ichiyotsu">GitHub</a></li><li><span class="placeholder" title="Contact link to be provided">Discord</span></li><li><span class="placeholder" title="Contact link to be provided">Instagram</span></li></ul></section>
+    <section class="contact" aria-label="Contact"><h2>Contact</h2><ul><li><a href="https://github.com/ichiyotsu">GitHub<span class="contact-arrow" aria-hidden="true">↗</span></a></li><li><span class="placeholder" title="Contact link to be provided">Discord</span></li><li><span class="placeholder" title="Contact link to be provided">Instagram</span></li></ul></section>
     <section class="motto" aria-label="Motto"><p>Sakura ga… daisuki yo!</p></section>
   </main>
 <footer class="work-footer">ichiyotsu 2026</footer>
