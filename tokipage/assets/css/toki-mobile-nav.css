@@ -1,0 +1,34 @@
+/* TokiPage mobile navigation. Desktop navigation and page content remain unchanged. */
+.toki-mobile-actions,.toki-mobile-menu{display:none}
+@media(max-width:740px){
+ html.toki-mobile-ready body .top.shell{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:56px;padding-block:0;padding-inline:var(--toki-frame-gutter,18px);gap:8px}
+ html.toki-mobile-ready body .top.shell .top-primary{grid-column:1;min-width:0}
+ html.toki-mobile-ready body .top.shell .top-primary nav,html.toki-mobile-ready body .top.shell > .github{display:none}
+ html.toki-mobile-ready body .top .brand{font-size:1.25rem;min-height:48px;color:#fff}
+ .toki-mobile-actions,.toki-mobile-menu-actions{display:flex;grid-column:2;align-items:center;gap:2px;justify-content:flex-end}
+ .toki-mobile-icon{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#ddd;cursor:pointer}
+ .toki-mobile-icon svg{display:block;width:22px;height:22px}
+ .toki-mobile-icon:focus-visible,.toki-mobile-menu a:focus-visible,.toki-mobile-menu button:focus-visible{outline:2px solid #bbb;outline-offset:-2px}
+ html.toki-mobile-nav-open{overflow:hidden;overscroll-behavior:none}
+ .toki-mobile-menu[open]{position:fixed;inset:0;margin:0;display:flex;flex-direction:column;width:100%;max-width:none;height:100vh;height:100svh;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden;color-scheme:dark;animation:toki-mobile-open .2s ease-out}
+ .toki-mobile-menu::backdrop{background:#000}
+ .toki-mobile-menu-header{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:64px;padding:max(8px,env(safe-area-inset-top)) 18px 8px;gap:8px}
+ .toki-mobile-menu-brand{font-family:"Google Sans",Inter,sans-serif;font-size:1.25rem;font-weight:700;color:#fff;justify-self:start}
+ .toki-mobile-menu-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,4vh,42px) 18px max(24px,env(safe-area-inset-bottom));scrollbar-width:none}
+ .toki-mobile-menu-scroll::-webkit-scrollbar{display:none}
+ .toki-mobile-panel{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:0;background:transparent}
+ .toki-mobile-panel[hidden]{display:none}
+ .toki-mobile-row{display:flex;align-items:center;justify-content:flex-start;gap:.52em;width:100%;min-height:52px;padding:.18em 0;text-align:start;border:0;background:transparent;border-radius:0;color:#fff;font:inherit;font-size:clamp(2rem,6.4vw,2.75rem);font-weight:700;letter-spacing:-.035em;line-height:1.2}
+ .toki-mobile-row svg{flex:none;width:.55em;height:.55em;color:#aaa}
+ .toki-mobile-row:hover{color:#ccc}
+ .toki-mobile-menu .toki-mobile-row[aria-current]{background:transparent;color:#fff}
+ .toki-mobile-row span.inter-diagonal{font-size:.66em;display:inline-block;margin-inline-start:-.22em}
+ .toki-mobile-separator{margin:clamp(24px,5vh,54px) 0 clamp(19px,3vh,34px);height:1px;background:#353535;border:0;width:100%}
+ .toki-mobile-group-label{font-size:.9rem;color:#aaa;margin:0 0 8px;font-weight:700}
+ .toki-mobile-panel .toki-mobile-group-label:not(:first-child){margin-top:22px}
+ .toki-mobile-back{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;margin:0 0 14px;padding:0;border:0;background:none;color:#bbb;font:inherit;font-size:1rem}
+ .toki-mobile-back svg{width:18px;height:18px}
+ .toki-mobile-panel h2{font:inherit;font-size:clamp(2.1rem,7vw,2.9rem);line-height:1.2;margin:0 0 22px}
+ @keyframes toki-mobile-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+ @media(prefers-reduced-motion:reduce){.toki-mobile-menu[open]{animation:none}}
+}
