@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas · 2026</title>
+  <meta name="description" content="圣诞快乐，愿这个冬天的每一束光都与你相遇。">
+  <meta name="theme-color" content="#071613">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://ichiyotsu.github.io/festival26/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f8d78f' d='M32 4l7.2 19.5 20.8.7-16.4 13 5.7 20.1L32 45 14.7 57.3l5.7-20.1L4 24.2l20.8-.7z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: #071613;
+      color: #f6f1e4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: radial-gradient(ellipse at 50% 38%, #21473a 0%, #112d27 32%, #091c19 57%, #071613 78%);
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .night {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .night::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 55%, transparent 20%, #030e0d35 72%, #01090766 100%);
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #f1f3e8;
+      opacity: .48;
+      animation: snow var(--period) var(--delay) linear infinite;
+      will-change: transform;
+    }
+    .flake:nth-child(3n) { opacity: .28; }
+    .flake:nth-child(5n) { opacity: .64; }
+    @keyframes snow {
+      from { transform: translate3d(0,-4vh,0); }
+      to { transform: translate3d(var(--drift),112vh,0); }
+    }
+    main {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 28px 20px calc(34px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .scene {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      max-width: 100%;
+      gap: clamp(12px,2.3svh,24px);
+    }
+    .tree {
+      display: block;
+      width: min(82vw, 440px, 57svh);
+      max-width: 100%;
+      height: auto;
+      overflow: visible;
+      animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .star-halo { transform-box: fill-box; transform-origin: center; animation: starlight 4.6s ease-in-out infinite; }
+    .star { animation: star-shine 4.6s ease-in-out infinite; }
+    @keyframes starlight {
+      0%,100% { transform: scale(.85);opacity:.56; }
+      50% { transform: scale(1.16);opacity:.92; }
+    }
+    @keyframes star-shine {
+      0%,100% { opacity:.92; }
+      50% { opacity:1; }
+    }
+    .bulb {
+      animation: twinkle var(--speed,4.1s) var(--offset,0s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:.5; }
+      50% { opacity:1; }
+    }
+    .greeting {
+      animation: greet .95s .15s cubic-bezier(.2,.8,.2,1) both;
+      max-width: 100%;
+    }
+    h1 {
+      margin: 0;
+      font-weight: 650;
+      font-size: clamp(31px,5vw,53px);
+      line-height: 1.13;
+      letter-spacing: -.048em;
+      color: #f7f0df;
+      text-wrap: balance;
+    }
+    .season {
+      margin: 13px 0 0;
+      color: #d5d8c7;
+      font-size: clamp(13px,2.7vw,16px);
+      line-height: 1.7;
+      letter-spacing: .11em;
+    }
+    .year {
+      display: inline-block;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: #98b9a9;
+      letter-spacing: .26em;
+      margin-top: 17px;
+      line-height: 1;
+    }
+    @keyframes arrive { from { opacity:0; transform: translateY(12px) scale(.98); } to { opacity:1;transform:none; } }
+    @keyframes greet { from { opacity:0;transform:translateY(8px); } to { opacity:1;transform:none; } }
+    @media(max-width: 400px) {
+      main { padding-inline: 14px; }
+      h1 { font-size: clamp(29px,9vw,36px); }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      main { padding-block: 14px; }
+      .scene { grid-template-columns:auto minmax(0,1fr); gap:clamp(18px,5vw,48px); }
+      .tree { width:min(43vw,290px,82svh); }
+      h1 { font-size:clamp(28px,4vw,44px); }
+      .season { margin-top:9px; }
+      .year { margin-top:12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation:none !important; }
+      .flake { top:var(--still); will-change:auto; opacity:.3; }
+      .star-halo { opacity:.76; }
+      .bulb { opacity:.9; }
+    }
+  </style>
+</head>
+<body>
+  <div class="night" aria-hidden="true">
+    <span class="flake" style="--x:3.6%;--size:2.5px;--period:19s;--delay:-13.7s;--drift:20px;--still:11%"></span>
+    <span class="flake" style="--x:9.8%;--size:1.8px;--period:15s;--delay:-6.2s;--drift:-24px;--still:48%"></span>
+    <span class="flake" style="--x:14.4%;--size:3.5px;--period:23s;--delay:-16.0s;--drift:28px;--still:85%"></span>
+    <span class="flake" style="--x:19.6%;--size:2px;--period:17s;--delay:-12.4s;--drift:-32px;--still:25%"></span>
+    <span class="flake" style="--x:23.2%;--size:2.8px;--period:20s;--delay:-8.1s;--drift:36px;--still:62%"></span>
+    <span class="flake" style="--x:28.5%;--size:1.7px;--period:24s;--delay:-19.3s;--drift:-20px;--still:2%"></span>
+    <span class="flake" style="--x:33.6%;--size:3px;--period:21s;--delay:-4.2s;--drift:24px;--still:39%"></span>
+    <span class="flake" style="--x:38.8%;--size:1.8px;--period:22s;--delay:-10.5s;--drift:-28px;--still:76%"></span>
+    <span class="flake" style="--x:43.2%;--size:2.6px;--period:18s;--delay:-14.2s;--drift:32px;--still:16%"></span>
+    <span class="flake" style="--x:47.8%;--size:1.8px;--period:23s;--delay:-3.5s;--drift:-36px;--still:53%"></span>
+    <span class="flake" style="--x:52.9%;--size:2.2px;--period:20s;--delay:-16.7s;--drift:20px;--still:90%"></span>
+    <span class="flake" style="--x:57.4%;--size:3.1px;--period:24s;--delay:-7.1s;--drift:-24px;--still:30%"></span>
+    <span class="flake" style="--x:62.7%;--size:1.7px;--period:16s;--delay:-10.2s;--drift:28px;--still:67%"></span>
+    <span class="flake" style="--x:67.6%;--size:2.5px;--period:21s;--delay:-2.3s;--drift:-32px;--still:7%"></span>
+    <span class="flake" style="--x:72.9%;--size:1.9px;--period:18s;--delay:-14s;--drift:36px;--still:44%"></span>
+    <span class="flake" style="--x:77.8%;--size:3.2px;--period:22s;--delay:-18.4s;--drift:-20px;--still:81%"></span>
+    <span class="flake" style="--x:82.1%;--size:2px;--period:20s;--delay:-8s;--drift:24px;--still:21%"></span>
+    <span class="flake" style="--x:86.7%;--size:2.6px;--period:23s;--delay:-16.2s;--drift:-28px;--still:58%"></span>
+    <span class="flake" style="--x:92.4%;--size:1.7px;--period:16s;--delay:-3.9s;--drift:32px;--still:95%"></span>
+    <span class="flake" style="--x:96%;--size:3px;--period:21s;--delay:-14.8s;--drift:-36px;--still:35%"></span>
+    <span class="flake" style="--x:21.8%;--size:1.5px;--period:30s;--delay:-16.5s;--drift:20px;--still:72%"></span>
+    <span class="flake" style="--x:74.1%;--size:1.5px;--period:26s;--delay:-9.2s;--drift:-24px;--still:12%"></span>
+    <span class="flake" style="--x:6%;--size:1.8px;--period:27s;--delay:-4.8s;--drift:28px;--still:49%"></span>
+    <span class="flake" style="--x:90.4%;--size:1.6px;--period:28s;--delay:-14.8s;--drift:-32px;--still:86%"></span>
+  </div>
+  <main>
+    <div class="scene">
+      <svg class="tree" viewBox="0 0 420 430" width="420" height="430" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="pine-back" x1="0" x2="1" y1="0" y2=".92" gradientUnits="objectBoundingBox">
+            <stop stop-color="#376f54"/><stop offset=".62" stop-color="#22543f"/><stop offset="1" stop-color="#183e31"/>
+          </linearGradient>
+          <linearGradient id="pine-middle" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#488264"/><stop offset=".56" stop-color="#2b634a"/><stop offset="1" stop-color="#23513c"/>
+          </linearGradient>
+          <linearGradient id="pine-top" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#6a9a76"/><stop offset=".58" stop-color="#44785a"/><stop offset="1" stop-color="#2d634a"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" x2="1" y1="0" y2="0">
+            <stop stop-color="#855b3e"/><stop offset="1" stop-color="#513625"/>
+          </linearGradient>
+          <radialGradient id="star-glow">
+            <stop stop-color="#ffe4a0" stop-opacity=".65"/><stop offset=".46" stop-color="#e9b965" stop-opacity=".18"/><stop offset="1" stop-color="#e9b965" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ground">
+            <stop stop-color="#040b09" stop-opacity=".55"/><stop offset="1" stop-color="#040b09" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft-gold" x="-90%" y="-90%" width="280%" height="280%">
+            <feGaussianBlur stdDeviation="2.8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <ellipse cx="210" cy="386" rx="157" ry="28" fill="url(#ground)"/>
+        <rect x="194" y="317" width="32" height="64" rx="8" fill="url(#wood)"/>
+        <!-- Tiered, softly asymmetric evergreen silhouette. -->
+        <path fill="url(#pine-back)" d="M210 145C236 203 278 248 308 254Q289 259 277 253C304 295 343 322 376 327Q365 341 342 341Q326 341 305 335Q284 350 259 344Q245 357 210 355Q175 357 161 344Q136 350 115 335Q94 341 78 341Q55 341 44 327C77 322 116 295 143 253Q131 259 112 254C142 248 184 203 210 145Z"/>
+        <path fill="url(#pine-middle)" d="M210 98C228 144 257 184 279 190Q270 196 253 192C274 229 303 253 334 258Q319 271 294 268Q274 275 252 268Q240 282 210 278Q180 282 168 268Q146 275 126 268Q101 271 86 258C117 253 146 229 167 192Q150 196 141 190C163 184 192 144 210 98Z"/>
+        <path fill="url(#pine-middle)" d="M210 70C227 111 247 136 264 145Q254 150 245 148C262 174 279 192 298 197Q285 210 265 206Q250 216 234 210Q225 220 210 217Q195 220 186 210Q170 216 155 206Q135 210 122 197C141 192 158 174 175 148Q166 150 156 145C173 136 193 111 210 70Z"/>
+        <path fill="url(#pine-top)" d="M210 57C221 90 241 113 260 123Q247 133 234 129Q225 143 210 140Q195 143 186 129Q173 133 160 123C179 113 199 90 210 57Z"/>
+        <!-- A restrained warm string of lights follows the branch tiers. -->
+        <g fill="none" stroke="#e3c481" stroke-width="1.3" stroke-linecap="round" opacity=".42">
+          <path d="M174 122C195 134 226 134 247 121"/>
+          <path d="M143 184C178 209 246 207 282 184"/>
+          <path d="M112 247C162 278 263 272 309 248"/>
+          <path d="M83 314C145 349 276 348 337 315"/>
+        </g>
+        <g fill="#f5d28d" filter="url(#soft-gold)">
+          <circle class="bulb" style="--speed:4.1s;--offset:-.8s" cx="175" cy="123" r="2.5"/>
+          <circle class="bulb" style="--speed:4.7s;--offset:-1.9s" cx="211" cy="130" r="2.7"/>
+          <circle class="bulb" style="--speed:3.9s;--offset:-2.8s" cx="246" cy="122" r="2.5"/>
+          <circle class="bulb" style="--speed:4.6s;--offset:-.7s" cx="146" cy="186" r="2.8"/>
+          <circle class="bulb" style="--speed:4.4s;--offset:-3.4s" cx="183" cy="201" r="2.9"/>
+          <circle class="bulb" style="--speed:3.8s;--offset:-1.2s" cx="227" cy="202" r="3"/>
+          <circle class="bulb" style="--speed:4.9s;--offset:-2.1s" cx="264" cy="194" r="2.8"/>
+          <circle class="bulb" style="--speed:4.2s;--offset:-3.3s" cx="116" cy="250" r="2.7"/>
+          <circle class="bulb" style="--speed:5.1s;--offset:-1.7s" cx="159" cy="264" r="3.1"/>
+          <circle class="bulb" style="--speed:4.5s;--offset:-.5s" cx="209" cy="267" r="3"/>
+          <circle class="bulb" style="--speed:4.1s;--offset:-2.5s" cx="259" cy="264" r="3.2"/>
+          <circle class="bulb" style="--speed:4.8s;--offset:-4.1s" cx="305" cy="251" r="2.8"/>
+          <circle class="bulb" style="--speed:4.7s;--offset:-1.5s" cx="86" cy="316" r="2.7"/>
+          <circle class="bulb" style="--speed:4.2s;--offset:-3.6s" cx="132" cy="331" r="2.9"/>
+          <circle class="bulb" style="--speed:5.2s;--offset:-2.1s" cx="185" cy="340" r="3.2"/>
+          <circle class="bulb" style="--speed:4.6s;--offset:-.3s" cx="237" cy="340" r="3"/>
+          <circle class="bulb" style="--speed:3.9s;--offset:-2.7s" cx="288" cy="332" r="3"/>
+          <circle class="bulb" style="--speed:4.8s;--offset:-3.2s" cx="334" cy="317" r="2.7"/>
+        </g>
+        <!-- Flat ornaments, muted cranberry and champagne. -->
+        <g>
+          <circle cx="204" cy="104" r="6.5" fill="#d6b875"/>
+          <circle cx="193" cy="159" r="7" fill="#b86759"/>
+          <circle cx="242" cy="163" r="7.5" fill="#e0c887"/>
+          <circle cx="166" cy="227" r="8" fill="#d9cb9f"/>
+          <circle cx="257" cy="230" r="7.8" fill="#b86759"/>
+          <circle cx="220" cy="239" r="6.5" fill="#b7caac"/>
+          <circle cx="124" cy="302" r="7" fill="#c97565"/>
+          <circle cx="175" cy="298" r="8.7" fill="#e0c887"/>
+          <circle cx="237" cy="300" r="7.5" fill="#c97565"/>
+          <circle cx="290" cy="297" r="9" fill="#cfb875"/>
+          <g fill="#fff0cb" opacity=".4">
+            <circle cx="202" cy="102" r="1.8"/><circle cx="191" cy="157" r="2"/><circle cx="239" cy="161" r="2"/>
+            <circle cx="163" cy="224" r="2.1"/><circle cx="254" cy="227" r="2"/><circle cx="218" cy="237" r="1.8"/>
+            <circle cx="122" cy="300" r="1.7"/><circle cx="172" cy="295" r="2.6"/><circle cx="235" cy="298" r="2"/>
+            <circle cx="287" cy="293" r="2.5"/>
+          </g>
+        </g>
+        <circle class="star-halo" cx="210" cy="37" r="54" fill="url(#star-glow)"/>
+        <path class="star" fill="#ffe0a0" stroke="#ffedc0" stroke-width=".7" stroke-linejoin="round" d="M210 11L216.7 28.3L235.2 29.2L220.7 41L225.6 58.9L210 48.7L194.4 58.9L199.3 41L184.8 29.2L203.3 28.3Z"/>
+      </svg>
+      <header class="greeting">
+        <h1 lang="en">Merry Christmas.</h1>
+        <p class="season">圣诞快乐，愿冬日有光。</p>
+        <span class="year">2026</span>
+      </header>
+    </div>
+  </main>
+</body>
+</html>
