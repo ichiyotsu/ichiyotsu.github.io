@@ -564,12 +564,50 @@
       "name": "太原市",
       "province": "山西省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 3848.88,
+      "growth": 1,
+      "source": {
+        "url": "https://feng.ifeng.com/c/8xoBEVaMotO",
+        "title": "太原经济三季报出炉（太原日报据市统计局、国家统计局太原调查队）",
+        "date": "2026-11-05",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 36.38,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://feng.ifeng.com/c/8xoBEVaMotO",
+          "title": "太原经济三季报出炉（太原日报据市统计局、国家统计局太原调查队）",
+          "date": "2026-11-05",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 995.98,
+        "growth": -6.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://feng.ifeng.com/c/8xoBEVaMotO",
+          "title": "太原经济三季报出炉（太原日报据市统计局、国家统计局太原调查队）",
+          "date": "2026-11-05",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2816.52,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://feng.ifeng.com/c/8xoBEVaMotO",
+          "title": "太原经济三季报出炉（太原日报据市统计局、国家统计局太原调查队）",
+          "date": "2026-11-05",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "大同市",
@@ -2510,9 +2548,14 @@
       "name": "舟山市",
       "province": "浙江省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 1648,
+      "growth": -2.9,
+      "source": {
+        "url": "https://hzjl.sh.gov.cn/n1315/20261118/4767893c649c42218bae94957aa86ca2.html",
+        "title": "上海市政府合作交流办公室·长三角城市三季报：新动能挑大梁（解放日报）",
+        "date": "2026-11-18",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": {
         "value": 118.1,
@@ -2533,6 +2576,18 @@
           "date": "2026-08-04",
           "type": "官方发布",
           "note": "原文19.9万元，按元换算保留发布精度"
+        }
+      },
+      "secondaryIndustry": {
+        "value": null,
+        "growth": -12.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://hzjl.sh.gov.cn/n1315/20261118/4767893c649c42218bae94957aa86ca2.html",
+          "title": "上海市政府合作交流办公室·长三角城市三季报：新动能挑大梁（解放日报）",
+          "date": "2026-11-18",
+          "type": "官方数据转述",
+          "note": "原文仅列同比增速，绝对值未核实。"
         }
       }
     },
@@ -2599,7 +2654,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 179.9,
+        "growth": 2.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9699620.html",
+          "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4202.2,
+        "growth": 10.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9699620.html",
+          "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 6797.9,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9699620.html",
+          "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 4097.24,
+        "growth": 0.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9699620.html",
+          "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "芜湖市",
@@ -2764,7 +2863,43 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 161.8,
+        "growth": 1.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况_凤凰网",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "来源：安庆发布、合肥发布、阜阳统计、美好滁州原文转发。"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1073.8,
+        "growth": 7.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况_凤凰网",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "来源：安庆发布、合肥发布、阜阳统计、美好滁州原文转发。"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1397.1,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况_凤凰网",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "来源：安庆发布、合肥发布、阜阳统计、美好滁州原文转发。"
+        }
+      }
     },
     {
       "name": "黄山市",
@@ -2791,18 +2926,100 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 151,
+        "growth": 2.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9700806.html",
+          "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1690.8,
+        "growth": 4.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9700806.html",
+          "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1627.2,
+        "growth": 5.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9700806.html",
+          "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 1298.65,
+        "growth": 2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://api.app.anhuinews.com/appcontent/9700806.html",
+          "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "阜阳市",
       "province": "安徽省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 3122.5,
+      "growth": 5.7,
+      "source": {
+        "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+        "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况（阜阳统计原文转发）",
+        "date": "2026-10-29",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 243.3,
+        "growth": 2.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况（阜阳统计原文转发）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 974.7,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况（阜阳统计原文转发）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1904.5,
+        "growth": 6.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+          "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况（阜阳统计原文转发）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "宿州市",
@@ -2887,7 +3104,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 104.7,
+        "growth": 2.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuancheng.gov.cn/Content/show/1735619.html",
+          "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 768,
+        "growth": 3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuancheng.gov.cn/Content/show/1735619.html",
+          "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 844,
+        "growth": 5.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuancheng.gov.cn/Content/show/1735619.html",
+          "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 662.7,
+        "growth": 1.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuancheng.gov.cn/Content/show/1735619.html",
+          "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "福州市",
@@ -3691,7 +3952,52 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 295.1,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.taian.gov.cn/art/2026/11/24/art_46884_10303409.html",
+          "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1201.4,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.taian.gov.cn/art/2026/11/24/art_46884_10303409.html",
+          "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1630.3,
+        "growth": 7.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.taian.gov.cn/art/2026/11/24/art_46884_10303409.html",
+          "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 1.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.taian.gov.cn/art/2026/11/24/art_46884_10303409.html",
+          "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文仅列同比增速，绝对值未核实。"
+        }
+      }
     },
     {
       "name": "威海市",
@@ -3717,7 +4023,40 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 186,
+        "growth": 4.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.weihai.gov.cn/art/2026/11/4/art_12007_6723265.html",
+          "title": "威海市统计局 统计分析 2026年前三季度全市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1180.21,
+        "growth": 4.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.weihai.gov.cn/art/2026/11/4/art_12007_6723265.html",
+          "title": "威海市统计局 统计分析 2026年前三季度全市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1814.54,
+        "growth": 6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.weihai.gov.cn/art/2026/11/4/art_12007_6723265.html",
+          "title": "威海市统计局 统计分析 2026年前三季度全市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "日照市",
@@ -4043,7 +4382,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 221.96,
+        "growth": 3.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1310715.html",
+          "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1207.24,
+        "growth": 3.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1310715.html",
+          "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1422,
+        "growth": 8.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1310715.html",
+          "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1100.73,
+        "growth": 3.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1310715.html",
+          "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "焦作市",
@@ -4227,7 +4610,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 413.74,
+        "growth": 3.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjfx/article9ad9d77fbe594b9d871e08e520c6e089.html",
+          "title": "2026年前三季度周口市经济运行情况_周口市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 956.7,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjfx/article9ad9d77fbe594b9d871e08e520c6e089.html",
+          "title": "2026年前三季度周口市经济运行情况_周口市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1558.37,
+        "growth": 7.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjfx/article9ad9d77fbe594b9d871e08e520c6e089.html",
+          "title": "2026年前三季度周口市经济运行情况_周口市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1644.12,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjfx/article9ad9d77fbe594b9d871e08e520c6e089.html",
+          "title": "2026年前三季度周口市经济运行情况_周口市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "驻马店市",
@@ -4553,7 +4980,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 158.97,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zzs/202612/t20261211_34123950.html",
+          "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1412.91,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zzs/202612/t20261211_34123950.html",
+          "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1552.27,
+        "growth": 3.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zzs/202612/t20261211_34123950.html",
+          "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1026.8,
+        "growth": 0.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zzs/202612/t20261211_34123950.html",
+          "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "湘潭市",
@@ -4569,7 +5040,52 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 130.84,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/xts/202612/t20261211_34123915.html",
+          "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1181.83,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/xts/202612/t20261211_34123915.html",
+          "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1062.62,
+        "growth": 2.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/xts/202612/t20261211_34123915.html",
+          "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 1.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/xts/202612/t20261211_34123915.html",
+          "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文仅列同比增速，绝对值未核实。"
+        }
+      }
     },
     {
       "name": "衡阳市",
@@ -4746,7 +5262,40 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 308.17,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031006/202611/8ad1715609a04f46911330c3e2deae4f.shtml",
+          "title": "永州市2026年前三季度地区生产总值初步核算结果_数据发布_市统计局_永州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 583.79,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031006/202611/8ad1715609a04f46911330c3e2deae4f.shtml",
+          "title": "永州市2026年前三季度地区生产总值初步核算结果_数据发布_市统计局_永州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1125.61,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031006/202611/8ad1715609a04f46911330c3e2deae4f.shtml",
+          "title": "永州市2026年前三季度地区生产总值初步核算结果_数据发布_市统计局_永州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "怀化市",
@@ -4762,7 +5311,52 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 196.26,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hhs/202612/t20261211_34123974.html",
+          "title": "湖南省统计局 · 前三季度怀化经济形势分析",
+          "date": "2026-11-20",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 458.05,
+        "growth": 1.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hhs/202612/t20261211_34123974.html",
+          "title": "湖南省统计局 · 前三季度怀化经济形势分析",
+          "date": "2026-11-20",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 996.42,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hhs/202612/t20261211_34123974.html",
+          "title": "湖南省统计局 · 前三季度怀化经济形势分析",
+          "date": "2026-11-20",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": -0.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hhs/202612/t20261211_34123974.html",
+          "title": "湖南省统计局 · 前三季度怀化经济形势分析",
+          "date": "2026-11-20",
+          "type": "官方发布",
+          "note": "原文仅列同比增速，绝对值未核实。"
+        }
+      }
     },
     {
       "name": "娄底市",
@@ -4778,7 +5372,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 179.03,
+        "growth": 3.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/lds/202612/t20261211_34123940.html",
+          "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
+          "date": "2026-11-17",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 661.44,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/lds/202612/t20261211_34123940.html",
+          "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
+          "date": "2026-11-17",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 952.05,
+        "growth": 4.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/lds/202612/t20261211_34123940.html",
+          "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
+          "date": "2026-11-17",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 720.45,
+        "growth": 0.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/lds/202612/t20261211_34123940.html",
+          "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
+          "date": "2026-11-17",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "广州市",
@@ -5083,7 +5721,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 86.35,
+        "growth": -9.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2581021.html",
+          "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 828.58,
+        "growth": 2.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2581021.html",
+          "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1317.28,
+        "growth": 1.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2581021.html",
+          "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1142.03,
+        "growth": 1.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2581021.html",
+          "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "佛山市",
@@ -5134,7 +5816,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 232.24,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/tjfx/content/post_3576226.html",
+          "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1394.89,
+        "growth": 6.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/tjfx/content/post_3576226.html",
+          "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1525.51,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/tjfx/content/post_3576226.html",
+          "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 987.22,
+        "growth": 0.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/tjfx/content/post_3576226.html",
+          "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "湛江市",
@@ -5160,7 +5886,52 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 475.38,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2242300.html",
+          "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1017.26,
+        "growth": 4.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2242300.html",
+          "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1399.89,
+        "growth": 1.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2242300.html",
+          "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": -0.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2242300.html",
+          "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文仅列同比增速，绝对值未核实。"
+        }
+      }
     },
     {
       "name": "茂名市",
@@ -6214,7 +6985,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 161.2,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.yuxi.gov.cn/yxszfxxgk/tjxx/20261026/1686423.html",
+          "title": "玉溪市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 912.6,
+        "growth": 1.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.yuxi.gov.cn/yxszfxxgk/tjxx/20261026/1686423.html",
+          "title": "玉溪市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1052.9,
+        "growth": 4.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.yuxi.gov.cn/yxszfxxgk/tjxx/20261026/1686423.html",
+          "title": "玉溪市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 633.43,
+        "growth": -3.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.yuxi.gov.cn/yxszfxxgk/tjxx/20261026/1686423.html",
+          "title": "玉溪市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "保山市",
@@ -6403,7 +7218,52 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 131.05,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.baoji.gov.cn/sjgk/tjfx/sjtjfx/202610/t20261027_1312705.html",
+          "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 638.71,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.baoji.gov.cn/sjgk/tjfx/sjtjfx/202610/t20261027_1312705.html",
+          "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1012.09,
+        "growth": 5.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.baoji.gov.cn/sjgk/tjfx/sjtjfx/202610/t20261027_1312705.html",
+          "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 7.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.baoji.gov.cn/sjgk/tjfx/sjtjfx/202610/t20261027_1312705.html",
+          "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文仅列同比增速，绝对值未核实。"
+        }
+      }
     },
     {
       "name": "咸阳市",
@@ -6847,12 +7707,54 @@
       "name": "哈密市",
       "province": "新疆维吾尔自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 972.0217,
+      "growth": 10.2,
+      "source": {
+        "url": "https://www.hami.gov.cn/hami/c120172/202611/738404c58d424c53bc28559963334fd7.shtml",
+        "title": "哈密市人民政府·2026年三季度哈密市生产总值",
+        "date": "2026-11-04",
+        "type": "官方发布",
+        "note": "原表金额单位万元，除以10000换算亿元。"
+      },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 39.7531,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hami.gov.cn/hami/c120172/202611/738404c58d424c53bc28559963334fd7.shtml",
+          "title": "哈密市人民政府·2026年三季度哈密市生产总值",
+          "date": "2026-11-04",
+          "type": "官方发布",
+          "note": "原表金额单位万元，除以10000换算亿元。"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 692.8966,
+        "growth": 13.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hami.gov.cn/hami/c120172/202611/738404c58d424c53bc28559963334fd7.shtml",
+          "title": "哈密市人民政府·2026年三季度哈密市生产总值",
+          "date": "2026-11-04",
+          "type": "官方发布",
+          "note": "原表金额单位万元，除以10000换算亿元。"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 239.372,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hami.gov.cn/hami/c120172/202611/738404c58d424c53bc28559963334fd7.shtml",
+          "title": "哈密市人民政府·2026年三季度哈密市生产总值",
+          "date": "2026-11-04",
+          "type": "官方发布",
+          "note": "原表金额单位万元，除以10000换算亿元。"
+        }
+      }
     }
   ],
   "annualAvailable": false,
