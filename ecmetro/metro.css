@@ -74,3 +74,21 @@ footer{margin:18px var(--edge) 40px;color:#888;font-size:12px}
 .design-lines{margin-top:35px}.design-lines .operating{font-size:22px;letter-spacing:0}
 @media(max-width:900px){.design-grid{grid-template-columns:1fr}.design-card{max-width:680px}.design-sample{max-width:400px}}
 @media(max-width:640px){.directory{margin-top:50px}.portal-list{margin-top:24px;gap:12px}.portal-list li a{grid-template-columns:42px minmax(0,1fr) 22px;gap:12px;padding:17px 15px}.portal-id{font-size:26px}.portal-name{font-size:21px}.portal-name small{font-size:13px}.portal-arrow{font-size:21px}.portal-description{font-size:15px}}
+
+/* Brand lockup from the creator's revised EC Metro and EC Trans references. */
+.wordmark:has(.brand-en){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-decoration:none;line-height:1;width:max-content;max-width:65vw}
+.brand-en{display:block;font-size:inherit;font-weight:700;line-height:1;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:4px;transform:scaleX(.89)}
+.brand-cn{display:block;color:#b8b8b8;font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.12;margin-top:2px;white-space:nowrap}
+.brand-cn.spaced{letter-spacing:.33em;padding-left:.33em}
+@media(max-width:1023px){.brand-cn{font-size:23px}.brand-en{text-decoration-thickness:4px;text-underline-offset:3px}}
+@media(max-width:640px){.brand-cn{font-size:19px}.wordmark:has(.brand-en){gap:4px}.brand-en{text-decoration-thickness:4px;text-underline-offset:3px}}
+@media(max-width:350px){.brand-cn{font-size:17px}}
+
+/* Rajdhani by Indian Type Foundry — official Google Fonts TTF, SIL OFL 1.1. */
+@font-face{font-family:Rajdhani;src:url("/ecdesign/fonts/Rajdhani-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Rajdhani;src:url("/ecdesign/fonts/Rajdhani-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+.wordmark,.status-glyph,.menu summary,.number,.portal-id,.sample-gradient span{font-family:Rajdhani,Inter,"Arial Narrow",sans-serif;letter-spacing:-.025em}
+.wordmark:not(:has(.brand-en)),.brand-en,.status-glyph{transform:none}
+.brand-cn{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.portal-description{font-family:Rajdhani,Inter,sans-serif;font-weight:600;letter-spacing:.03em}
+.design-lines .operating{font-family:Rajdhani,Inter,sans-serif;font-weight:700;letter-spacing:0}
