@@ -442,9 +442,15 @@
       "name": "呼和浩特市",
       "province": "内蒙古自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 3325.7,
+      "growth": 4.6,
+      "source": {
+        "url": "https://finance.sina.cn/2026-11-03/detail-inixnitu2159290.d.html",
+        "title": "呼和浩特市第三产业成为稳增长主动力",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "原报道保留一位小数"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -591,12 +597,45 @@
       "name": "沈阳市",
       "province": "辽宁省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "gdp": 6804.1,
+      "growth": 1.8,
+      "source": {
+        "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202610/t20261023_5107403.html",
+        "title": "2026年前三季度沈阳市地区生产总值统一核算结果",
+        "date": "2026-10-23",
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 6614.3,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202510/t20251027_4925885.html",
+          "title": "2025年前三季度沈阳市地区生产总值统一核算结果",
+          "date": "2025-10-27",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 927.6,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202605/t20260515_5027160.html",
+          "title": "2025年末沈阳市常住人口927.6万人",
+          "date": "2026-05-15",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 98281,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.shenyang.gov.cn/wssy/syjj/jjzl/202111/t20211102_605270.html",
+          "title": "综合",
+          "date": "2026-05-19",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "大连市",
@@ -632,7 +671,17 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 732.8,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://fstjj.fushun.gov.cn/sjjd/004001/20251027/b380de2d-d085-418e-9e42-806069b6eefe.html",
+          "title": "2025年前三季度抚顺市经济运行资料",
+          "date": "2025-10-27",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -643,9 +692,28 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 757.8,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.benxi.gov.cn/publicity/ywgz/xxfb/tjxx/134431",
+          "title": "2025年前三季度本溪市统计信息",
+          "date": "2025-10-24",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": {
+        "value": 82562,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.benxi.gov.cn/sq/jjfz1/fzgk",
+          "title": "本溪市人民政府：发展概况",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "丹东市",
@@ -736,10 +804,25 @@
       "name": "盘锦市",
       "province": "辽宁省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 1016,
+      "growth": -1.9,
+      "source": {
+        "url": "https://panjin.gov.cn/html/1755/2026-10-27/content-153870.html",
+        "title": "2026年1-9月份全市国民经济主要指标",
+        "date": "2026-10-27",
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 1029.2,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.panjin.gov.cn/2025_10/29_10/content-540038.html",
+          "title": "2025年前三季度全市经济运行情况",
+          "date": "2025-10-29",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -1007,7 +1090,16 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 988.7,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.ljjgdj.gov.cn/system/202607/131221.html",
+          "title": "哈尔滨概况",
+          "date": "2026-07-20",
+          "type": "官方数据转述"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -1122,7 +1214,16 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 119,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.heihe.gov.cn/hhs/c103137/202604/c11_352062.shtml",
+          "title": "2025年黑河市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -1574,10 +1675,25 @@
       "name": "温州市",
       "province": "浙江省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 7896.8,
+      "growth": 5.9,
+      "source": {
+        "url": "https://www.66wz.com/wendu/system/2026/10/27/105861193.shtml",
+        "title": "前三季度温州经济运行情况出炉",
+        "date": "2026-10-27",
+        "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 7414.4,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://news.hangzhou.com.cn/zjnews/content/2025-10/30/content_9113363.htm",
+          "title": "冲刺“万亿俱乐部”，温州迎来了关键时刻！",
+          "date": "2025-10-30",
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": {
         "value": 990.2,
         "period": "2025年末常住人口",
@@ -1594,10 +1710,25 @@
       "name": "嘉兴市",
       "province": "浙江省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 6142.76,
+      "growth": 6.8,
+      "source": {
+        "url": "https://data.people.com.cn/rmrb/20261203/6/719f5c2ee058488c8b9d3231fb595a18_print.html",
+        "title": "浙江嘉兴 锚定“万亿”目标 描绘“共富”画卷",
+        "date": "2026-12-03",
+        "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 5658.15,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://zj.people.com.cn/n2/2025/1028/c186327-41392897.html",
+          "title": "嘉兴经济“三季报”彰显高质量发展成色",
+          "date": "2025-10-28",
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": {
         "value": 561.3,
         "period": "2025年末常住人口",
@@ -1659,9 +1790,14 @@
       "name": "金华市",
       "province": "浙江省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 5639.2,
+      "growth": 6.1,
+      "source": {
+        "url": "https://www.sina.cn/news/detail/5358663834535224.html",
+        "title": "金华市人民政府新闻办公室：前三季度金华经济运行稳中有进",
+        "date": "2026-10-27",
+        "type": "官方发布"
+      },
       "previousGdp": null,
       "population": {
         "value": 726.9,
@@ -1679,10 +1815,25 @@
       "name": "衢州市",
       "province": "浙江省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 1851.69,
+      "growth": 6,
+      "source": {
+        "url": "https://finance.sina.cn/2026-10-27/detail-iniwqtpe2310615.d.html?wm=3049_0015",
+        "title": "我市GDP同比增长6.0%",
+        "date": "2026-10-27",
+        "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 1731.51,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://zj.people.com.cn/BIG5/n2/2025/1027/c186327-41391745.html",
+          "title": "衢州前三季度经济成绩单出炉",
+          "date": "2025-10-27",
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": {
         "value": 229.7,
         "period": "2025年末常住人口",
@@ -1713,7 +1864,17 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": {
+        "value": 199000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://zjzd.stats.gov.cn/gjtjjzsdcd/dcxx/dcfx/art/2026/art_4b8d5a97ecb64f3290f0873d59de21a0.html",
+          "title": "“十四五”时期舟山经济社会发展报告",
+          "date": "2026-08-04",
+          "type": "官方发布",
+          "note": "原文19.9万元，按元换算保留发布精度"
+        }
+      }
     },
     {
       "name": "台州市",
@@ -1753,7 +1914,16 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": {
+        "value": 90769,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://zjzd.stats.gov.cn/gjtjjlsdcd/dcsj/tjgb/art/2026/art_e7a6a6aeec4b49e4ae29551e5500abdd.html",
+          "title": "2025年丽水市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "合肥市",
@@ -1817,7 +1987,16 @@
       "source": null,
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": {
+        "value": 58154,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.huainan.gov.cn/zxfbyjd/551865247.html",
+          "title": "淮南市2025年国民经济和社会发展统计公报",
+          "date": "2026-07-10",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "马鞍山市",
@@ -2070,9 +2249,14 @@
       "name": "莆田市",
       "province": "福建省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 2610.29,
+      "growth": 3.9,
+      "source": {
+        "url": "https://fjnews.fjsen.com/wap/2026-10/29/content_32275391.htm",
+        "title": "福建多地公布前三季度经济运行情况",
+        "date": "2026-10-29",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -2156,9 +2340,14 @@
       "name": "宁德市",
       "province": "福建省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 3198.76,
+      "growth": 6.2,
+      "source": {
+        "url": "https://fjnews.fjsen.com/wap/2026-10/29/content_32275391.htm",
+        "title": "福建多地公布前三季度经济运行情况",
+        "date": "2026-10-29",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -2205,9 +2394,14 @@
       "name": "九江市",
       "province": "江西省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 3236.57,
+      "growth": 3.1,
+      "source": {
+        "url": "https://www.thepaper.cn/newsDetail_forward_34411963",
+        "title": "3236.57亿元！2026年前三季度九江经济成绩单出炉",
+        "date": null,
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -2294,7 +2488,17 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 1641.39,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://jx.ifeng.com/c/8nzD9cYb83p",
+          "title": "抚州前三季度GDP增长6.2% 增速位居全省第二",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -2376,7 +2580,17 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 3902.42,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13077_n_1605682682.9561/doc_6904733bcc7df6a9a1a89ed3.html",
+          "title": "2025年前三季度淄博经济运行情况",
+          "date": "2025-10-31",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -2411,20 +2625,49 @@
       "name": "烟台市",
       "province": "山东省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
-      "population": null,
+      "gdp": 8832.18,
+      "growth": 5.7,
+      "source": {
+        "url": "https://tjj.yantai.gov.cn/col/col117/art/2026/art_1beb28e7742c4e65b49c2c38d8523957.html",
+        "title": "2026年前三季度全市经济运行保持平稳",
+        "date": "2026-10-30",
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 8223.52,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.yantai.gov.cn/art/2025/11/4/art_43177_3295069.html",
+          "title": "烟台市2025年09月月报--分区市资料",
+          "date": "2025-11-04",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 700.05,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.yantai.gov.cn/col/col43176/art/2026/art_e32aa66a577f49e5a90c3246a32e166f.html",
+          "title": "2025年烟台市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
       "perCapitaGdp": null
     },
     {
       "name": "潍坊市",
       "province": "山东省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 6650.9,
+      "growth": 5.8,
+      "source": {
+        "url": "https://www.thepaper.cn/newsDetail_forward_34399673",
+        "title": "潍坊前三季度经济观察：稳健向好 进中攀升",
+        "date": "2026-11-03",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -2511,9 +2754,14 @@
       "name": "日照市",
       "province": "山东省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 2147.64,
+      "growth": 6,
+      "source": {
+        "url": "https://www.rznews.cn/viscms/jinritoutiao1112/20261104/823354.html",
+        "title": "动能积聚，稳中有进显韧性——日照2026年前三季度经济观察",
+        "date": "2026-11-04",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -3701,9 +3949,14 @@
       "name": "清远市",
       "province": "广东省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 1737.02,
+      "growth": 5.6,
+      "source": {
+        "url": "https://www.thepaper.cn/newsDetail_forward_34340996",
+        "title": "前三季度清远GDP增长5.6% 创近五年同期最好水平",
+        "date": null,
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -3841,9 +4094,14 @@
       "name": "柳州市",
       "province": "广西壮族自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 2419.9,
+      "growth": 5.9,
+      "source": {
+        "url": "https://www.thepaper.cn/newsDetail_forward_34332066",
+        "title": "生产总值2419.90亿元！柳州经济前三季度运行稳健",
+        "date": "2026-10-26",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4058,9 +4316,14 @@
       "name": "自贡市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 1563.03,
+      "growth": 5.7,
+      "source": {
+        "url": "https://www.zgm.cn/content/6ad96f59dc12c",
+        "title": "前三季度自贡GDP同比增长5.7% 经济发展韧性和活力持续提升",
+        "date": null,
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4085,9 +4348,14 @@
       "name": "泸州市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 2318.21,
+      "growth": 5.5,
+      "source": {
+        "url": "https://www.stcn.com/article/detail/4230348.html",
+        "title": "泸州2026年前三季度GDP为2318.21亿元 同比增长5.5%",
+        "date": "2026-10-21",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4096,9 +4364,14 @@
       "name": "德阳市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 2574.3,
+      "growth": 4.2,
+      "source": {
+        "url": "https://stcn.com/article/detail/4319398.html",
+        "title": "成都都市圈GDP达2.44万亿元 同比增长4.9%",
+        "date": "2026-11-03",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4160,9 +4433,14 @@
       "name": "内江市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 1374.45,
+      "growth": 6.8,
+      "source": {
+        "url": "https://www.scnj.tv/wap/showplay.php?id=2000602",
+        "title": "内江前三季度GDP为1374.45亿元，同比增长6.8%",
+        "date": null,
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4171,10 +4449,25 @@
       "name": "乐山市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 1946.38,
+      "growth": 4.6,
+      "source": {
+        "url": "https://www.leshan.gov.cn/lsswszf/zfgb/index_868686728306821/rBoA12rxmIOAdhLNACnaBilejQ4387.pdf#page=25",
+        "title": "2026年1–9月乐山市主要经济指标",
+        "date": null,
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 1931.24,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.leshan.gov.cn/lsswszf/tjfx/92337852/2025110616444761754000000.html",
+          "title": "2025年前三季度乐山市地区生产总值",
+          "date": "2025-11-06",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -4268,9 +4561,14 @@
       "name": "巴中市",
       "province": "四川省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 792.67,
+      "growth": 5.2,
+      "source": {
+        "url": "https://bazhong.scol.com.cn/tjxw/202610/83343446.html",
+        "title": "前三季度巴中实现地区生产总值792.67亿元 同比增长5.2%",
+        "date": "2026-10-21",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4295,12 +4593,35 @@
       "name": "贵阳市",
       "province": "贵州省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 4399,
+      "growth": 4.3,
+      "source": {
+        "url": "https://www.sohu.com/a/1094197996_119665",
+        "title": "贵阳2026年前三季度GDP4399亿元，同比增长4.3%",
+        "date": null,
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 666.89,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://finance.sina.com.cn/roll/2026-05-10/doc-inhxktnp7804876.shtml",
+          "title": "《2025年贵阳市国民经济和社会发展统计公报》发布",
+          "date": "2026-05-10",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 90995,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.sohu.com/a/1020627425_119665",
+          "title": "《2025年贵阳市国民经济和社会发展统计公报》发布",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "六盘水市",
@@ -4366,12 +4687,35 @@
       "name": "昆明市",
       "province": "云南省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 6750.5,
+      "growth": 2.5,
+      "source": {
+        "url": "https://www.kunming.cn/news/c/2026-10-28/14083035.shtml",
+        "title": "今年前三季度昆明市地区生产总值达6750.50亿 同比增长2.5%",
+        "date": "2026-10-28",
+        "type": "官方数据转述"
+      },
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 874.4,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.yntv.cn/news/20260522/1779436592799806.html",
+          "title": "去年净增5.7万人！昆明最新人口突破874.4万",
+          "date": "2026-05-22",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 98855,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://yn.yunnan.cn/system/2026/05/23/034020027.shtml",
+          "title": "《昆明市2025年国民经济和社会发展统计公报》发布",
+          "date": "2026-05-23",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "曲靖市",
@@ -4404,9 +4748,15 @@
       "name": "保山市",
       "province": "云南省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 929.4479,
+      "growth": 1.2,
+      "source": {
+        "url": "https://www.baoshan.gov.cn/info/4230/10419714.htm",
+        "title": "保山市2026年1-9月国民经济主要指标",
+        "date": "2026-10-28",
+        "type": "官方发布",
+        "note": "原表9294479万元，换算亿元"
+      },
       "previousGdp": null,
       "population": null,
       "perCapitaGdp": null
@@ -4631,10 +4981,25 @@
       "name": "榆林市",
       "province": "陕西省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 6134.01,
+      "growth": 5.8,
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202610303916822226.html",
+        "title": "第一财经：“中西部非省会第一城”GDP增量大幅领先省会",
+        "date": "2026-10-30",
+        "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 5654.11,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://finance.eastmoney.com/a/202610303916822226.html",
+          "title": "第一财经：“中西部非省会第一城”GDP增量大幅领先省会",
+          "date": "2026-10-30",
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -4667,7 +5032,17 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 2821.6,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.gsjb.com/system/2025/11/18/031279241.shtml",
+          "title": "前三季度兰州市地区生产总值2821.6亿元 同比增长5.4%",
+          "date": "2025-11-18",
+          "type": "官方数据转述",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
