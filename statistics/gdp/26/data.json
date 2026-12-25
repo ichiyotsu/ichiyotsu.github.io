@@ -1,6 +1,3044 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-25",
   "period": "2026年前三季度",
-  "cities": [],
-  "annualAvailable": false
+  "cities": [
+    {
+      "name": "北京市",
+      "province": "北京市",
+      "kind": "直辖市",
+      "gdp": 40468.4,
+      "growth": 5.2,
+      "source": {
+        "url": "https://open.beijing.gov.cn/html/kfdt/sddt/2026/11/1793948884502.html",
+        "title": "开放北京",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "天津市",
+      "province": "天津市",
+      "kind": "直辖市",
+      "gdp": 14101.4,
+      "growth": 4.8,
+      "source": {
+        "url": "https://www.tj.gov.cn/sq/zfsj/sjfb/202610/t20261021_7637849.html",
+        "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
+        "date": "2026-10-21",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "上海市",
+      "province": "上海市",
+      "kind": "直辖市",
+      "gdp": 43306.62,
+      "growth": 5.5,
+      "source": {
+        "url": "https://www.shanghai.gov.cn/nw31406/20261022/ea5b7c450ae94ac78b472b3cc82a25d1.html",
+        "title": "2026年前三季度上海市国民经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "重庆市",
+      "province": "重庆市",
+      "kind": "直辖市",
+      "gdp": 25711.51,
+      "growth": 4.3,
+      "source": {
+        "url": "https://www.cqrd.gov.cn/web/article/1562766656927367168/web/content_1562766656927367168.html",
+        "title": "重庆市人大 · 经济运行稳中有进 新质生产力加速积蓄",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "石家庄市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": 6565.3,
+      "growth": 4.5,
+      "source": {
+        "url": "https://tjj.sjz.gov.cn/columns/4c5c649f-848b-4f58-9c2c-27e2ec5771b3/202611/13/a76ca1a6-fb4c-4a6d-8fc9-f3ae9b8b9c29.html",
+        "title": "前三季度石家庄市经济运行总体平稳",
+        "date": null,
+        "type": "官方发布",
+        "note": "原发布口径含辛集市"
+      }
+    },
+    {
+      "name": "唐山市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "秦皇岛市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "邯郸市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "邢台市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "保定市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": 3612.6,
+      "growth": 4.2,
+      "source": {
+        "url": "https://www.thepaper.cn/newsDetail_forward_34345529",
+        "title": "GDP3612.6亿，增4.2%！保定前三季度经济成绩单出炉_澎湃号·政务_澎湃新闻-The Paper",
+        "date": null,
+        "type": "官方数据转述",
+        "note": "原发布口径含定州市"
+      }
+    },
+    {
+      "name": "张家口市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "承德市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "沧州市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "廊坊市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "衡水市",
+      "province": "河北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "太原市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "大同市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "阳泉市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "长治市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "晋城市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "朔州市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "晋中市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "运城市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": 1642.3,
+      "growth": 4.6,
+      "source": {
+        "url": "https://www.yuncheng.gov.cn/doc/2026/10/30/642616.shtml",
+        "title": "前三季度运城市经济运行总体平稳-运城市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "忻州市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "临汾市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "吕梁市",
+      "province": "山西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "呼和浩特市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "包头市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "乌海市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "赤峰市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": 1650.6,
+      "growth": 4.5,
+      "source": {
+        "url": "https://www.chifeng.gov.cn/sj/tjsj_68421/ztjjyx/202610/t20261030_2840359.html",
+        "title": "三次产业协同发力 经济发展保持平稳运行",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "通辽市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": 1150.6,
+      "growth": 4.3,
+      "source": {
+        "url": "https://www.tongliao.gov.cn/xwzx/jrgz/202610/t20261028_1079392.html?slb=true",
+        "title": "通辽市统计局 · 2026年前三季度全市GDP运行分析报告",
+        "date": "2026-10-29",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "鄂尔多斯市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": 4837.1,
+      "growth": 5.6,
+      "source": {
+        "url": "https://www.hjqzfw.gov.cn/ncdt/jreeds/202611/t20261105_2091245.html",
+        "title": "今日鄂尔多斯_鄂尔多斯市人民政府",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "呼伦贝尔市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "巴彦淖尔市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": 877.9,
+      "growth": 4.6,
+      "source": {
+        "url": "https://tjj.bynr.gov.cn/tjjfbyjd/202611/t20261105_614947.html",
+        "title": "前三季度全市经济稳步向好_ 巴彦淖尔市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "乌兰察布市",
+      "province": "内蒙古自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "沈阳市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "大连市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": 7726.7,
+      "growth": 5.3,
+      "source": {
+        "url": "https://finance.sina.cn/2026-10-23/detail-iniweiyu8097903.d.html?wm=3049_0015",
+        "title": "增长5.3%！大连公布前三季度经济数据|国家统计局|地区生产总值|大连市|辽宁省|百分点_手机新浪网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "鞍山市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "抚顺市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "本溪市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "丹东市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "锦州市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "营口市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": 1178.5,
+      "growth": 0.5,
+      "source": {
+        "url": "https://tjj.yingkou.gov.cn/govxxgk/tjj/2026-10-23/5a7e1329-13d0-4b10-a1c7-88cb609ffe86.html",
+        "title": "2026年前三季度营口市地区生产总值统一核算结果_营口市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "阜新市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": 473.8,
+      "growth": 0.4,
+      "source": {
+        "url": "https://www.fuxin.gov.cn/content/2026/1113843.html",
+        "title": "2026年前三季度阜新市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "辽阳市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "盘锦市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "铁岭市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "朝阳市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": 859.4,
+      "growth": 0.5,
+      "source": {
+        "url": "https://www.chaoyang.gov.cn/html/CYSZF/202610/0179332157744664.html",
+        "title": "〖数据发布〗2026年前三季度朝阳市地区生产总值统一核算结果-统计工作-朝阳市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "葫芦岛市",
+      "province": "辽宁省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "长春市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 5850.76,
+      "growth": 1.8,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "吉林市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 1373.42,
+      "growth": 3.9,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "四平市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 471.56,
+      "growth": 2.5,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "辽源市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 430.11,
+      "growth": 2.9,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "通化市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 441.09,
+      "growth": 2.8,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "白山市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 422.78,
+      "growth": 2.4,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "松原市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 686.18,
+      "growth": 1.5,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "白城市",
+      "province": "吉林省",
+      "kind": "地级市",
+      "gdp": 453.19,
+      "growth": 2.7,
+      "source": {
+        "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202612/t20261210_3693816.html",
+        "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
+        "date": "2026-12-10",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "哈尔滨市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "齐齐哈尔市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "鸡西市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "鹤岗市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": 280.3,
+      "growth": 3,
+      "source": {
+        "url": "https://ura.hgns.gov.cn/hegang/tjfx/202611/97007.shtml",
+        "title": "2026年前三季度鹤岗市地区生产总值统一核算结果-鹤岗市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "双鸭山市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "大庆市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "伊春市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "佳木斯市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "七台河市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "牡丹江市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "黑河市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "绥化市",
+      "province": "黑龙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "南京市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 14959.14,
+      "growth": 5.3,
+      "source": {
+        "url": "https://tjj.nanjing.gov.cn/njstjj/202610/t20261026_6025349.html",
+        "title": "2026年前三季度南京经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "无锡市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 12608.02,
+      "growth": 5,
+      "source": {
+        "url": "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202610/t20261029_8596760.shtml",
+        "title": "前三季度无锡经济稳中向新_中共江苏省委新闻网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "徐州市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 7591.45,
+      "growth": 5.1,
+      "source": {
+        "url": "https://zgjssw.gov.cn/shixianchuanzhen/xuzhou/202610/t20261031_8597075.shtml",
+        "title": "中共江苏省委新闻网 · 徐州市前三季度经济运行总体平稳、稳中有进",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "常州市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 8449,
+      "growth": 5.4,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "苏州市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 21190.9,
+      "growth": 5.6,
+      "source": {
+        "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202610/c9be54b583e646fd9e3c3c90ddef7251.shtml",
+        "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "南通市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 9970,
+      "growth": 5.2,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "连云港市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 3601.24,
+      "growth": 4.5,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "淮安市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 4306.58,
+      "growth": 4.8,
+      "source": {
+        "url": "https://tjj.huaian.gov.cn/col/11847_682474/content/17934624/17944752540233XFN0EV0.html",
+        "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "盐城市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 6127.8,
+      "growth": 5.2,
+      "source": {
+        "url": "https://tjj.yancheng.gov.cn/art/2026/10/29/art_1773_4463783.html",
+        "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "扬州市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 6154.92,
+      "growth": 4.9,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "镇江市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 4463.56,
+      "growth": 5.3,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "泰州市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 5597.34,
+      "growth": 4.5,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "宿迁市",
+      "province": "江苏省",
+      "kind": "地级市",
+      "gdp": 3800.92,
+      "growth": 5.4,
+      "source": {
+        "url": "https://news.10jqka.com.cn/20261103/c681417437.shtml",
+        "title": "现代快报 · 江苏十三市前三季度GDP出炉（来源：江苏统计、人民网江苏）",
+        "date": "2026-11-03",
+        "type": "官方数据转述",
+        "note": "部分城市数值按发布精度显示"
+      }
+    },
+    {
+      "name": "杭州市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": 18128,
+      "growth": 5.2,
+      "source": {
+        "url": "https://www.hzzx.gov.cn/cshz/content/2026-10/28/content_9357605.htm",
+        "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
+        "date": "2026-10-28",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "宁波市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": 14434,
+      "growth": 5.3,
+      "source": {
+        "url": "https://gxt.hunan.gov.cn/gxt/xxgk_71033/gzdt/xintszs/202611/t20261120_34107289.html",
+        "title": "宁波：抖擞“精气神”，奋起“挑大梁” - 湖南省工业和信息化厅",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "温州市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "嘉兴市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "湖州市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "绍兴市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": 6944,
+      "growth": 6.4,
+      "source": {
+        "url": "https://www.sohu.com/a/1092989215_121106994",
+        "title": "绍兴市统计局4位处长权威解读前三季度主要经济数据_同比增长_全市_服务业",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "金华市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "衢州市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "舟山市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "台州市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "丽水市",
+      "province": "浙江省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "合肥市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 11180,
+      "growth": 6.5,
+      "source": {
+        "url": "https://api.app.anhuinews.com/appcontent/9699620.html",
+        "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "芜湖市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 4282,
+      "growth": 5.8,
+      "source": {
+        "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41386681.html",
+        "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "蚌埠市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "淮南市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "马鞍山市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "淮北市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 1126.45,
+      "growth": 3.9,
+      "source": {
+        "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/58059438.html",
+        "title": "2026年前三季度淮北市经济运行情况_淮北市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "铜陵市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "安庆市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 2632.7,
+      "growth": 5.2,
+      "source": {
+        "url": "https://ah.ifeng.com/c/8xcXKWubRg8",
+        "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况_凤凰网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "黄山市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "滁州市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 3469,
+      "growth": 5.2,
+      "source": {
+        "url": "https://api.app.anhuinews.com/appcontent/9700806.html",
+        "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "阜阳市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "宿州市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 2064.1,
+      "growth": 3.8,
+      "source": {
+        "url": "https://ah.people.com.cn/n2/2026/1104/c375162-41741181.html",
+        "title": "前三季度宿州市生产总值2064.1亿元",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "六安市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 1930.8,
+      "growth": 5.3,
+      "source": {
+        "url": "https://tjj.luan.gov.cn/sjla/jdsj/5505946.html",
+        "title": "前三季度六安市GDP增长5.3%_六安市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "亳州市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "池州市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 998.3,
+      "growth": 5.7,
+      "source": {
+        "url": "https://ah.ifeng.com/c/8xYxOrDB2eM",
+        "title": "同比增长5.7%！前三季度池州经济运行情况发布_凤凰网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "宣城市",
+      "province": "安徽省",
+      "kind": "地级市",
+      "gdp": 1716.7,
+      "growth": 4.3,
+      "source": {
+        "url": "https://www.xuancheng.gov.cn/Content/show/1735619.html",
+        "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "福州市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": 10723.5,
+      "growth": 5.1,
+      "source": {
+        "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202610/t20261029_5387384.htm",
+        "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "厦门市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": 6931.51,
+      "growth": 5.1,
+      "source": {
+        "url": "https://m.fznews.com.cn/dsxw/20261030/gz130sy340.shtml",
+        "title": "福建多地公布前三季度经济运行情况",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "莆田市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "三明市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": 1880.54,
+      "growth": 0.8,
+      "source": {
+        "url": "https://www.sm.gov.cn/zw/tjxx/tjjd/202610/t20261030_2330519.htm",
+        "title": "解读：2026年前三季度三明市经济运行简况 _ 统计解读 _ 三明市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "泉州市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": 10445.8,
+      "growth": 4,
+      "source": {
+        "url": "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/202610/t20261027_3338806.htm",
+        "title": "最新！泉州前三季度GDP公布！-泉州要闻-泉州动态-政务公开-泉州市人民政府",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "漳州市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "南平市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "龙岩市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "宁德市",
+      "province": "福建省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "南昌市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": 6101.93,
+      "growth": 3,
+      "source": {
+        "url": "https://jxx.nc.gov.cn/jxxrmzf/bmqtfdxxvs/202611/4e6f2318c06f4d19a2f1f7d05c2f5d14.shtml",
+        "title": "南昌市政府 · 2026年前三季度全市经济运行情况（来源：市统计局）",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "景德镇市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "萍乡市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "九江市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "新余市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "鹰潭市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "赣州市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": 4018.3,
+      "growth": 4.6,
+      "source": {
+        "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202610/d2bc660a46944d018e391e1b6b141930.shtml",
+        "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "吉安市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": 2380.9,
+      "growth": 3.3,
+      "source": {
+        "url": "https://jx.ifeng.com/c/8xYkoh5jQGN",
+        "title": "平稳运行！前三季度吉安经济成绩单出炉_凤凰网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "宜春市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "抚州市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "上饶市",
+      "province": "江西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "济南市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 11100.5,
+      "growth": 5.5,
+      "source": {
+        "url": "https://jntj.jinan.gov.cn/col/col57210/art/2026/art_dc8545448bfd45b6919d7bcb0d23253a.html",
+        "title": "2026年前三季度济南市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "青岛市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 14168.3,
+      "growth": 5.5,
+      "source": {
+        "url": "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261031_10765939.shtml",
+        "title": "2026年前三季度青岛市经济运行情况发布_青岛政务网",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "淄博市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "枣庄市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "东营市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 3674.64,
+      "growth": 5.9,
+      "source": {
+        "url": "https://news.dongyingnews.cn/system/2026/11/26/010901999.shtml",
+        "title": "河海之间 见证这片土地的生长——东营高质量发展观察-新闻中心-东营网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "烟台市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "潍坊市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "济宁市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 5045,
+      "growth": 6,
+      "source": {
+        "url": "https://tjj.jining.gov.cn/art/2026/10/31/art_6811_2707496.html",
+        "title": "前三季度经济运行稳中有进",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "泰安市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 3126.8,
+      "growth": 5.8,
+      "source": {
+        "url": "https://tjj.taian.gov.cn/art/2026/11/24/art_46884_10303409.html",
+        "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "威海市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 3180.76,
+      "growth": 5.3,
+      "source": {
+        "url": "https://tjj.weihai.gov.cn/art/2026/11/4/art_12007_6723265.html",
+        "title": "威海市统计局 统计分析 2026年前三季度全市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "日照市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "临沂市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 5500.7,
+      "growth": 5.6,
+      "source": {
+        "url": "https://tjj.linyi.gov.cn/info/1261/16378.htm",
+        "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "德州市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "聊城市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "滨州市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 2728.59,
+      "growth": 5.3,
+      "source": {
+        "url": "https://binzhou.sdnews.com.cn/bz/202611/t20261106_4762842.htm",
+        "title": "前三季度滨州生产总值实现2728.59亿元 - 滨州频道",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "菏泽市",
+      "province": "山东省",
+      "kind": "地级市",
+      "gdp": 4013.22,
+      "growth": 5.3,
+      "source": {
+        "url": "https://kandian.sina.cn/article_6192937794_17120bb4202002wvx8.html",
+        "title": "时评 | 菏泽召开全市民营企业座谈会：把当好“店小二”作为分内职责",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "郑州市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 11862.1,
+      "growth": 4.9,
+      "source": {
+        "url": "https://tjj.zhengzhou.gov.cn/tjxx/10313501.jhtml",
+        "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "开封市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2251.84,
+      "growth": 4.8,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "洛阳市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 4735.1,
+      "growth": 5,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "平顶山市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2281.62,
+      "growth": 4.7,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "安阳市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2128,
+      "growth": 4,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "鹤壁市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 891.02,
+      "growth": 5.4,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "新乡市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2851.2,
+      "growth": 6,
+      "source": {
+        "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1310715.html",
+        "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "焦作市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 1966.1,
+      "growth": 5.1,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "濮阳市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 1640.6,
+      "growth": 4.7,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "许昌市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2879.9,
+      "growth": 5.8,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "漯河市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 1575.7,
+      "growth": 5.6,
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202610283911461730.html",
+        "title": "漯河市前三季度GDP增长5.6％ _ 东方财富网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "三门峡市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 1283.11,
+      "growth": 5.3,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/pc/article.html?artid=290777%3Frecid%3D1",
+        "title": "三门峡市前三季度GDP增长5.3％",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "南阳市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 4003.71,
+      "growth": 5.5,
+      "source": {
+        "url": "https://app.dahecube.com/nweb/news/20261031/291509nee35541ab41.htm?artid=291509",
+        "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
+        "date": "2026-10-31",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "商丘市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2699.5,
+      "growth": 5.6,
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202610293915001240.html",
+        "title": "商丘市前三季度GDP增长5.6％ _ 东方财富网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "信阳市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2508.48,
+      "growth": 5.3,
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202610253907157058.html",
+        "title": "信阳市前三季度GDP同比增长5.3％ _ 东方财富网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "周口市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2928.8,
+      "growth": 5.4,
+      "source": {
+        "url": "https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjfx/article9ad9d77fbe594b9d871e08e520c6e089.html",
+        "title": "2026年前三季度周口市经济运行情况_周口市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "驻马店市",
+      "province": "河南省",
+      "kind": "地级市",
+      "gdp": 2761.95,
+      "growth": 5.5,
+      "source": {
+        "url": "https://finance.eastmoney.com/a/202610293913890227.html",
+        "title": "驻马店市前三季度GDP增长5.5％ _ 东方财富网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "武汉市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": 16714.43,
+      "growth": 5.6,
+      "source": {
+        "url": "https://tjj.wuhan.gov.cn/ztzl_49/xwfbh/202610/t20261023_2867422.shtml",
+        "title": "武汉市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "黄石市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "十堰市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": 2117.9,
+      "growth": 5.4,
+      "source": {
+        "url": "https://sywb.10yan.com/html/20261103/223040.html",
+        "title": "前三季度GDP同比增长5.4%－十堰晚报数字报|十堰晚报电子版 - 十堰地区权威网络新闻媒体",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "宜昌市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "襄阳市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "鄂州市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": 1128.36,
+      "growth": 4.2,
+      "source": {
+        "url": "https://www.ezhou.gov.cn/gk/xxgkml/tjxx/tjsj/202611/t20261118_795584.html",
+        "title": "2026年前三季度鄂州市GDP同比增长4.2%",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "荆门市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "孝感市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "荆州市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "黄冈市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "咸宁市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "随州市",
+      "province": "湖北省",
+      "kind": "地级市",
+      "gdp": 1224.55,
+      "growth": 4.1,
+      "source": {
+        "url": "https://www.suizhou.gov.cn/zwgk/xxgk/tjxx/tjfx/202610/t20261030_1462895.shtml",
+        "title": "2026年前三季度随州市经济运行情况-随州市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "长沙市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 12239.13,
+      "growth": 1.6,
+      "source": {
+        "url": "https://finance.sina.cn/2026-10-29/detail-iniwwpnw2794894.d.html",
+        "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
+        "date": "2026-10-29",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "株洲市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 3124.15,
+      "growth": 4,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zzs/202612/t20261211_34123950.html",
+        "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "湘潭市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 2375.29,
+      "growth": 3.4,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/xts/202612/t20261211_34123915.html",
+        "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "衡阳市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 3471.67,
+      "growth": 3.7,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202612/t20261211_34123978.html",
+        "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "邵阳市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "岳阳市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "常德市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "张家界市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 512.03,
+      "growth": 2.7,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zjj/202612/t20261211_34123926.html",
+        "title": "湖南省统计局 - 前三季度张家界经济运行情况分析",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "益阳市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "郴州市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "永州市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 2017.57,
+      "growth": 3,
+      "source": {
+        "url": "https://tjj.yzcity.gov.cn/tjj/031006/202611/8ad1715609a04f46911330c3e2deae4f.shtml",
+        "title": "永州市2026年前三季度地区生产总值初步核算结果_数据发布_市统计局_永州市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "怀化市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 1650.72,
+      "growth": 3.7,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hhs/202612/t20261211_34123974.html",
+        "title": "湖南省统计局 · 前三季度怀化经济形势分析",
+        "date": "2026-11-20",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "娄底市",
+      "province": "湖南省",
+      "kind": "地级市",
+      "gdp": 1792.52,
+      "growth": 4.3,
+      "source": {
+        "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/lds/202612/t20261211_34123940.html",
+        "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
+        "date": "2026-11-17",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "广州市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 24851,
+      "growth": 5.7,
+      "source": {
+        "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_11068392.html",
+        "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
+        "date": "2026-10-26",
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "韶关市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "深圳市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 30250.85,
+      "growth": 6,
+      "source": {
+        "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_13036775.html",
+        "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "珠海市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 3558.96,
+      "growth": 5.9,
+      "source": {
+        "url": "https://tjj.zhuhai.gov.cn/tjsj/tjzl/tjfx/content/post_3953545.html",
+        "title": "珠海市统计局网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "汕头市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 2232.21,
+      "growth": 1.5,
+      "source": {
+        "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2581021.html",
+        "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "佛山市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 9535.2,
+      "growth": 0.1,
+      "source": {
+        "url": "https://news.southcn.com/node_54a44f01a2/8497aa3403.shtml",
+        "title": "南方网 · 前三季度佛山GDP：9535.20亿元（佛山市统计局发布）",
+        "date": "2026-10-30",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "江门市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 3152.64,
+      "growth": 4.9,
+      "source": {
+        "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/tjfx/content/post_3576226.html",
+        "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "湛江市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 2892.54,
+      "growth": 2.9,
+      "source": {
+        "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2242300.html",
+        "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "茂名市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 3008.49,
+      "growth": 2.2,
+      "source": {
+        "url": "https://www.maoming.gov.cn/zwgk/sjfb/tjfx/content/post_1659981.html",
+        "title": "2026年前三季度茂名经济运行简况 茂名市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "肇庆市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "惠州市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 4712.55,
+      "growth": 3.7,
+      "source": {
+        "url": "https://www.huizhou.gov.cn/zwgk/tjxx/jjyxjk/content/post_5882102.html",
+        "title": "2026年前三季度惠州经济运行简况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "梅州市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 1194.4,
+      "growth": 6.3,
+      "source": {
+        "url": "https://mzrb.meizhou.cn/html/2026-10/25/content_415321.htm",
+        "title": "前三季度我市经济运行稳中有进- 梅州日报数字报",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "汕尾市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 1175.6,
+      "growth": 4.8,
+      "source": {
+        "url": "https://www.shanwei.gov.cn/swtjj/tjsj/tjkx/content/post_1305615.html",
+        "title": "统计分析_汕尾统计信息网",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "河源市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 1037.78,
+      "growth": 1,
+      "source": {
+        "url": "https://www.heyuan.gov.cn/zwgk/tjsj/tjyb/content/post_722829.html",
+        "title": "2026年1-9月河源主要经济指标情况-河源市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "阳江市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 1207.81,
+      "growth": 2.7,
+      "source": {
+        "url": "https://www.yangjiang.gov.cn/yj/zwgk/sjfb/tjfx/content/post_988673.html",
+        "title": "2026年前三季度阳江市经济运行简况_阳江市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "清远市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "东莞市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 9956.96,
+      "growth": 5.5,
+      "source": {
+        "url": "https://foshan.ifeng.com/c/8xj5Bb5yX5t",
+        "title": "凤凰网佛山 · 广东地市公开数据（东莞GDP及增速）",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "中山市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 3203.45,
+      "growth": 5.2,
+      "source": {
+        "url": "https://stats.zs.gov.cn/zwgk/tjxx/tjzl/content/post_2660952.html",
+        "title": "中山市统计局政务网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "潮州市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "揭阳市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "云浮市",
+      "province": "广东省",
+      "kind": "地级市",
+      "gdp": 1008.06,
+      "growth": 5.9,
+      "source": {
+        "url": "https://www.yunfu.gov.cn/zwgk/tjxx/content/post_2050929.html",
+        "title": "2026年前三季度云浮市经济运行简况 云浮市人民政府门户网站",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "南宁市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "柳州市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "桂林市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "梧州市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "北海市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "防城港市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "钦州市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "贵港市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "玉林市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "百色市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "贺州市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "河池市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "来宾市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "崇左市",
+      "province": "广西壮族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "海口市",
+      "province": "海南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "三亚市",
+      "province": "海南省",
+      "kind": "地级市",
+      "gdp": 745.05,
+      "growth": 3,
+      "source": {
+        "url": "https://tjj.sanya.gov.cn/tjjsite/gzdt/202610/e6b945dfdc8b45e58756cfa71fc16fca.shtml",
+        "title": "2026年前三季度三亚市经济运行情况——经济承压前行 动能向新向优_工作动态_ 三亚市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "三沙市",
+      "province": "海南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "儋州市",
+      "province": "海南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "成都市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 19421.9,
+      "growth": 5,
+      "source": {
+        "url": "https://www.cnfin.com/hg-lb/detail/20261026/4486476_1.html",
+        "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
+        "date": "2026-10-26",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "自贡市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "攀枝花市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 1104.14,
+      "growth": 5.1,
+      "source": {
+        "url": "https://www.eeo.com.cn/2026/1027/1075990.shtml",
+        "title": "前三季度四川攀枝花GDP同比增长5.1% - 经济观察网 － 专业财经新闻网站",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "泸州市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "德阳市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "绵阳市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 3403.8,
+      "growth": 5.6,
+      "source": {
+        "url": "https://finance.sina.cn/7x24/2026-10-23/detail-iniweqhu4913304.d.html?wm=3049_0015",
+        "title": "绵阳：2026年前三季度GDP达3403.8亿元 同比增长5.6%|国内生产总值|地区生产总值|绵阳市|四川省|光伏电池_手机新浪网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "广元市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "遂宁市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 1496.75,
+      "growth": 5.4,
+      "source": {
+        "url": "https://www.suining.gov.cn/gongkai/show/736b556910550ef3baa7d288ffc301e9.html",
+        "title": "2026年前三季度遂宁市经济形势新闻发布稿 - 遂宁市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "内江市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "乐山市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "南充市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 2206.88,
+      "growth": 3.5,
+      "source": {
+        "url": "https://www.nanchong.gov.cn/tjj/xwdt/bmxx/202610/t20261023_2368345.html",
+        "title": "2026年前三季度南充市主要经济指标完成情况-南充市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "眉山市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 1566.18,
+      "growth": 5.8,
+      "source": {
+        "url": "https://meishan.scol.com.cn/sjschd/202610/83343871.html",
+        "title": "GDP同比增长5.8% 2026前三季度眉山经济数据出炉_四川在线",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "宜宾市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 2923.66,
+      "growth": 4.9,
+      "source": {
+        "url": "https://www.cnfin.com/hg-lb/detail/20261023/4485471_1.html",
+        "title": "前三季度四川宜宾GDP同比增长4.9% - 中国金融信息网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "广安市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "达州市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 2237.6,
+      "growth": 5,
+      "source": {
+        "url": "https://exm.dzrm.cn/cms/content/492331016",
+        "title": "2237.6亿元！达州2026年前三季度地区生产总值出炉",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "雅安市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "巴中市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "资阳市",
+      "province": "四川省",
+      "kind": "地级市",
+      "gdp": 870.5,
+      "growth": 5.3,
+      "source": {
+        "url": "https://cbgc.scol.com.cn/news/8080526",
+        "title": "GDP同比增长5.3%！2026年前三季度资阳经济“成绩单”出炉|川观新闻",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "贵阳市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "六盘水市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "遵义市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": 4109.92,
+      "growth": 5,
+      "source": {
+        "url": "https://finance.sina.cn/2026-10-29/detail-iniwwtuv8839685.d.html?cid=76729&node_id=76729&vt=4",
+        "title": "多彩贵州网官方账号 · 遵义市2026年前三季度GDP公布",
+        "date": "2026-10-29",
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "安顺市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "毕节市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "铜仁市",
+      "province": "贵州省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "昆明市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "曲靖市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "玉溪市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": 2126.7,
+      "growth": 3.2,
+      "source": {
+        "url": "https://www.yuxi.gov.cn/yxszfxxgk/tjxx/20261026/1686423.html",
+        "title": "玉溪市政府信息公开",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "保山市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "昭通市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "丽江市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "普洱市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "临沧市",
+      "province": "云南省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "拉萨市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "日喀则市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "昌都市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "林芝市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "山南市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "那曲市",
+      "province": "西藏自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "西安市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": 9946.15,
+      "growth": 2.1,
+      "source": {
+        "url": "https://tjj.xa.gov.cn/tjsj/tjxx/2122984219269439490.html",
+        "title": "〖数据发布〗2026年前三季度西安市经济运行情况--西安市统计局",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "铜川市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "宝鸡市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": 1781.85,
+      "growth": 5,
+      "source": {
+        "url": "https://www.baoji.gov.cn/sjgk/tjfx/sjtjfx/202610/t20261027_1312705.html",
+        "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "咸阳市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "渭南市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "延安市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "汉中市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "榆林市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "安康市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "商洛市",
+      "province": "陕西省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "兰州市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "嘉峪关市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": 333.7,
+      "growth": 2.6,
+      "source": {
+        "url": "https://www.jyg.gov.cn/tjj/tjgz/tjfx/art/2026/art_1ce9e1c5391a451781606884bddb5c5b.html",
+        "title": "2026年前三季度嘉峪关市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "金昌市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "白银市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": 650.3,
+      "growth": 6.8,
+      "source": {
+        "url": "https://gansu.gscn.com.cn/system/2026/11/02/013576696.shtml",
+        "title": "稳中有进 向新向优——前三季度白银市经济运行态势透视_白银_中国甘肃网",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "天水市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "武威市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "张掖市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": 604.38,
+      "growth": 6.4,
+      "source": {
+        "url": "https://www.zhangye.gov.cn/tjj/ztzl/tjfx/202610/t20261026_1599503.html",
+        "title": "张掖市统计局-2026年前三季度张掖市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "平凉市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": 579.79,
+      "growth": 6.2,
+      "source": {
+        "url": "https://tjj.pingliang.gov.cn/zfxxgk/fdzdgknr/tjsj/yjdsj/art/2026/art_95b4fd3cf09743e99c4ed95d57e24e5f.html",
+        "title": "2026年前三季度平凉市经济运行情况",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "酒泉市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "庆阳市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "定西市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "陇南市",
+      "province": "甘肃省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "西宁市",
+      "province": "青海省",
+      "kind": "地级市",
+      "gdp": 1491.57,
+      "growth": 3.4,
+      "source": {
+        "url": "https://www.qhszgh.com/index.php?c=show&id=41046",
+        "title": "青海省总工会 · 西宁前三季度经济账单（西宁市统计局发布）",
+        "date": null,
+        "type": "官方数据转述"
+      }
+    },
+    {
+      "name": "海东市",
+      "province": "青海省",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "银川市",
+      "province": "宁夏回族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "石嘴山市",
+      "province": "宁夏回族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "吴忠市",
+      "province": "宁夏回族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "固原市",
+      "province": "宁夏回族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "中卫市",
+      "province": "宁夏回族自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "乌鲁木齐市",
+      "province": "新疆维吾尔自治区",
+      "kind": "地级市",
+      "gdp": 3597.55,
+      "growth": 3.2,
+      "source": {
+        "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202610/9333fa5d1d754a63b2e7a567a0def016.shtml",
+        "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
+        "date": null,
+        "type": "官方发布"
+      }
+    },
+    {
+      "name": "克拉玛依市",
+      "province": "新疆维吾尔自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "吐鲁番市",
+      "province": "新疆维吾尔自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    },
+    {
+      "name": "哈密市",
+      "province": "新疆维吾尔自治区",
+      "kind": "地级市",
+      "gdp": null,
+      "growth": null,
+      "source": null
+    }
+  ],
+  "annualAvailable": false,
+  "rosterSource": "https://www.stats.gov.cn/english//Statisticaldata/annualdata/",
+  "coverageNote": "2025年末行政区划：中国大陆293个地级市与4个直辖市。不含其他地级行政区、县级市及港澳台单独统计口径。GDP为现价亿元，增速为不变价同比。第一批数据仍在持续补充，每条来源可追溯，缺项不代表未发布；排名仅限本站已经核实数据，不能视作完整全国排名。"
 }
