@@ -1,0 +1,14 @@
+/* TokiChat shares the standard product-cover geometry; chat art is decorative. */
+body.theme-chat .product-chat .product-hero-backdrop{background:radial-gradient(ellipse at 50% 60%,#31554f 0%,#1a3339 55%,#111925 100%)}
+.chat-cover-art{position:absolute;inset:0;background:url("../art/announcement-chat-gradient-v1.svg") center/cover no-repeat;opacity:.65;pointer-events:none;mask-image:radial-gradient(ellipse at center,#000 0%,#000 47%,transparent 94%)}
+.theme-chat .product-chat .product-hero-backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(13,20,25,.66) 0%,rgba(13,20,25,.10) 72%);pointer-events:none}
+.product-chat .toki-chat-soon:disabled{opacity:1;cursor:default}
+.chat-story{width:min(100%,76rem);margin:0 auto;padding:clamp(3.5rem,10vw,8rem) var(--toki-frame-gutter,1rem) clamp(4rem,10vw,8rem);box-sizing:border-box;color:#f7f7f8}
+.chat-story-head{max-width:46rem;margin:0 auto clamp(2rem,6vw,4.5rem);text-align:center}
+.chat-story-head h2{font-size:clamp(1.7rem,4.6vw,3.8rem);letter-spacing:-.04em;line-height:1.14;margin:0 0 .42em;text-wrap:balance}
+.chat-story-head p,.chat-story-card p{color:#bfcbd0;line-height:1.7;margin:0;text-wrap:pretty}
+.chat-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2.4vw,1.5rem)}
+.chat-story-card{min-width:0;min-height:14rem;box-sizing:border-box;border:1px solid #829d9e30;border-radius:clamp(12px,2vw,25px);padding:clamp(1.1rem,3.2vw,2rem);background:linear-gradient(150deg,#243942 0%,#171f29 100%)}
+.chat-story-mark{display:block;color:#b7dedb;font-size:.9rem;letter-spacing:.09em;margin-bottom:1.65rem}
+.chat-story-card h3{font-size:clamp(1.17rem,2.1vw,1.65rem);line-height:1.24;margin:0 0 .6em;letter-spacing:-.02em}
+@media(max-width:720px){.chat-story-grid{grid-template-columns:minmax(0,1fr)}.chat-story-card{min-height:0}.chat-cover-art{background-size:auto 100%}}

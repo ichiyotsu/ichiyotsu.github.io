@@ -69,3 +69,7 @@ body.product-page main .toki-product-cover .product-actions a.filled:hover { bac
     font-size:clamp(1.25rem,5.1vw,1.85rem);
   }
 }
+
+/* Keep release-specific migration notices close to the download action. */
+body.product-page main .toki-product-cover .product-release-notice { max-width:40rem; margin:0; padding:.65rem 1rem; border-radius:1rem; color:#f3f3f5; background:rgba(13,14,22,.65); font-size:clamp(.82rem,1.1vw,.95rem); line-height:1.55; text-wrap:pretty; }
+.product-release-notice a { text-decoration:underline; text-underline-offset:3px; }

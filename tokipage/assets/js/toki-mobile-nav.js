@@ -15,7 +15,7 @@
     menu:svg('<path d="M4 9h16M4 15h16"/>'),
     close:svg('<path d="m6 6 12 12M18 6 6 18"/>'),
     next:svg('<path d="m9 5 7 7-7 7"/>'),
-    back:svg('<path d="m14 5-7 7 7 7M7 12h14"/>')
+    back:svg('<path d="m14 5-7 7 7 7"/>')
   };
   function node(tag, cls, text) {
     const el = document.createElement(tag);
@@ -78,11 +78,12 @@
     panel.id=id;panel.hidden=true;
     const back=node("button","toki-mobile-back");
     back.type="button";back.innerHTML=icons.back;
-    back.append(node("span","","返回菜单"));
-    const heading=node("h2","",title);
+    back.append(node("span","",title));
+    const heading=node("h2","toki-mobile-subtitle");
     heading.id=id+"-title";
+    heading.append(back);
     panel.setAttribute("aria-labelledby",heading.id);
-    panel.append(back,heading);
+    panel.append(heading);
     return {panel,back};
   }
   const subApps=makeSub("toki-mobile-apps","软件");
