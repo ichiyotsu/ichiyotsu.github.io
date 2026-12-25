@@ -1,5 +1,9 @@
 "use strict";
-(function(){const lines={A:["A1","A2","X","A3"],B:["B1","X","B2"]};const graph=new Map();for(const [line,stations] of Object.entries(lines)){for(let i=0;i<stations.length;i++){if(!graph.has(stations[i])) graph.set(stations[i],[]);if(i>0)graph.get(stations[i]).push({node:stations[i-1],line});if(i<stations.length-1)graph.get(stations[i]).push({node:stations[i+1],line});}}
-function route(start,end){if(!graph.has(start)||!graph.has(end))return null;const queue=[{node:start,stops:[start],segments:[]}];const seen=new Set([start]);for(let i=0;i<queue.length;i++){const current=queue[i];if(current.node===end)return current;for(const edge of graph.get(current.node)){if(seen.has(edge.node))continue;seen.add(edge.node);queue.push({node:edge.node,stops:[...current.stops,edge.node],segments:[...current.segments,edge.line]});}}return null;}
-function describe(r){let transfers=[];for(let i=1;i<r.segments.length;i++){if(r.segments[i]!==r.segments[i-1])transfers.push(r.stops[i]+"（"+r.segments[i-1]+" → "+r.segments[i]+"）");}return {heading:r.stops.length===1?"起点与终点相同":`${r.stops.length-1} 站 · ${transfers.length} 次换乘`,detail:r.stops.join(" → ")+(transfers.length?"；换乘："+transfers.join("、"):"")};}
-if(typeof module!=="undefined"&&module.exports){module.exports={route,describe};return;}const form=document.getElementById("route-form");const result=document.getElementById("route-result");form.addEventListener("submit",event=>{event.preventDefault();const r=route(form.elements.start.value,form.elements.end.value);result.replaceChildren();const heading=document.createElement("strong");const text=document.createElement("p");if(r){const d=describe(r);heading.textContent=d.heading;text.textContent=d.detail+"（仅示意）";}else{heading.textContent="无示意路径";text.textContent="请选择示意站点。";}result.append(heading,text);});})();
+(function(){
+const form=document.getElementById("route-form"),result=document.getElementById("route-result");
+form.addEventListener("submit",function(event){event.preventDefault();result.replaceChildren();result.hidden=false;
+const heading=document.createElement("strong");heading.textContent="暂无法规划路线";
+const detail=document.createElement("p");detail.textContent="尚未提供站点及线路数据。未取得正式线网资料前，不生成路线、站数或换乘结果。";
+result.append(heading,detail);
+});
+})();
