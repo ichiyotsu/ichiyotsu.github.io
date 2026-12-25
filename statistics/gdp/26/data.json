@@ -13,6 +13,37 @@
         "title": "开放北京",
         "date": null,
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 38415.9,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.beijing.gov.cn/gongkai/gkzt/2025sjdjjyxqk/tj/202510/t20251022_4235975.html",
+          "title": "前三季度北京经济运行平稳 稳中提质_图解_首都之窗_北京市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 2180,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.beijing.gov.cn/zxfbu/202603/t20260324_4564401.html",
+          "title": "北京市2025年国民经济和社会发展统计公报",
+          "date": "2026-03-24",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 239000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.beijing.gov.cn/zxfbu/202603/t20260324_4564401.html",
+          "title": "北京市2025年国民经济和社会发展统计公报",
+          "date": "2026-03-24",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -26,6 +57,37 @@
         "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
         "date": "2026-10-21",
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 13416.08,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.tjlgbj.gov.cn/tjlgb/system/2025/10/29/030004965.shtml",
+          "title": "天津市统计局 · 前三季度我市经济稳步增长",
+          "date": "2025-10-28",
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1363,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.tj.gov.cn/beta/zwgk/zfsj/tjgb/202610/t20261009_7402192.html",
+          "title": "2025年天津市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 135972,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.tj.gov.cn/beta/zwgk/zfsj/tjgb/202610/t20261009_7402192.html",
+          "title": "2025年天津市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -39,7 +101,29 @@
         "title": "2026年前三季度上海市国民经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 40721.17,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.sh.gov.cn/tjxw/20251021/660c6e92311643a2b080a242efb5a4cd.html",
+          "title": "2025年前三季度上海市国民经济运行情况_统计要闻_上海市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 2485.41,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.sh.gov.cn/tjgb/20260330/e0772941e8e041eaaad2df850b44ef98.html",
+          "title": "2025年上海市国民经济和社会发展统计公报",
+          "date": "2026-03-30",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "重庆市",
@@ -52,6 +136,37 @@
         "title": "重庆市人大 · 经济运行稳中有进 新质生产力加速积蓄",
         "date": null,
         "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 24449.36,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjjd_55469/202510/t20251024_15111735.html",
+          "title": "2025年前三季度重庆市经济运行情况 - 重庆市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 3187.26,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkml/sjfb_120853/tjgb/202603/t20260326_15568523.html",
+          "title": "2025年重庆市国民经济和社会发展统计公报",
+          "date": "2026-03-26",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 105874,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/tjxx/tjgb/202603/t20260326_15568523.html",
+          "title": "2025年重庆市国民经济和社会发展统计公报",
+          "date": "2026-03-26",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -66,7 +181,10 @@
         "date": null,
         "type": "官方发布",
         "note": "原发布口径含辛集市"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "唐山市",
@@ -74,7 +192,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "秦皇岛市",
@@ -82,7 +203,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "邯郸市",
@@ -90,7 +214,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "邢台市",
@@ -98,7 +225,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "保定市",
@@ -112,7 +242,10 @@
         "date": null,
         "type": "官方数据转述",
         "note": "原发布口径含定州市"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "张家口市",
@@ -120,7 +253,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "承德市",
@@ -128,7 +264,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "沧州市",
@@ -136,7 +275,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "廊坊市",
@@ -144,7 +286,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "衡水市",
@@ -152,7 +297,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "太原市",
@@ -160,7 +308,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "大同市",
@@ -168,7 +319,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "阳泉市",
@@ -176,7 +330,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "长治市",
@@ -184,7 +341,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "晋城市",
@@ -192,7 +352,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "朔州市",
@@ -200,7 +363,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "晋中市",
@@ -208,7 +374,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "运城市",
@@ -221,7 +390,20 @@
         "title": "前三季度运城市经济运行总体平稳-运城市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1561.6,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.yuncheng.gov.cn/doc/2025/12/25/575636.shtml",
+          "title": "2025年前三季度全市经济运行情况-运城市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "忻州市",
@@ -229,7 +411,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "临汾市",
@@ -237,7 +422,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "吕梁市",
@@ -245,7 +433,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "呼和浩特市",
@@ -253,7 +444,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "包头市",
@@ -261,7 +455,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "乌海市",
@@ -269,7 +466,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "赤峰市",
@@ -282,7 +482,20 @@
         "title": "三次产业协同发力 经济发展保持平稳运行",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1559.5,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.chifeng.gov.cn/zzllms/zzllmszcjd/202510/t20251029_2674638.html",
+          "title": "赤峰市统计局_政策解读",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "通辽市",
@@ -295,7 +508,20 @@
         "title": "通辽市统计局 · 2026年前三季度全市GDP运行分析报告",
         "date": "2026-10-29",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1084.6,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.tongliao.gov.cn/xwzx/mrtt/202510/t20251030_1009761.html",
+          "title": "前三季度经济运行总体平稳_通辽市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鄂尔多斯市",
@@ -308,7 +534,20 @@
         "title": "今日鄂尔多斯_鄂尔多斯市人民政府",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 4367.9,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.ordos.gov.cn/xw_127672/jreeds/202511/t20251105_3848119.html",
+          "title": "前三季度我市经济稳中向好_鄂尔多斯市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "呼伦贝尔市",
@@ -316,7 +555,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "巴彦淖尔市",
@@ -329,7 +571,10 @@
         "title": "前三季度全市经济稳步向好_ 巴彦淖尔市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "乌兰察布市",
@@ -337,7 +582,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "沈阳市",
@@ -345,7 +593,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "大连市",
@@ -358,7 +609,10 @@
         "title": "增长5.3%！大连公布前三季度经济数据|国家统计局|地区生产总值|大连市|辽宁省|百分点_手机新浪网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鞍山市",
@@ -366,7 +620,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "抚顺市",
@@ -374,7 +631,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "本溪市",
@@ -382,7 +642,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "丹东市",
@@ -390,7 +653,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "锦州市",
@@ -398,7 +664,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "营口市",
@@ -411,7 +680,20 @@
         "title": "2026年前三季度营口市地区生产总值统一核算结果_营口市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1160.3,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.yingkou.gov.cn/govxxgk/ykszf/2025-10-24/e10c4fa4-d895-4e22-acd4-0222c6befee8.html",
+          "title": "2025年前三季度营口市地区生产总值统一核算结果_营口市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "阜新市",
@@ -424,7 +706,20 @@
         "title": "2026年前三季度阜新市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 466.1,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.fuxin.gov.cn/content/2025/1019113.html",
+          "title": "经济运行稳中有进 发展动力彰显韧性",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "辽阳市",
@@ -432,7 +727,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "盘锦市",
@@ -440,7 +738,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "铁岭市",
@@ -448,7 +749,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "朝阳市",
@@ -461,7 +765,20 @@
         "title": "〖数据发布〗2026年前三季度朝阳市地区生产总值统一核算结果-统计工作-朝阳市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 841.2,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.chaoyang.gov.cn/html/CYSZF/202510/0176186938565467.html",
+          "title": "前三季度全市经济保持平稳运行-防范化解重大风险-朝阳市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "葫芦岛市",
@@ -469,7 +786,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "长春市",
@@ -482,7 +802,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 5762.11,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "吉林市",
@@ -495,7 +828,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1320.93,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "四平市",
@@ -508,7 +854,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 459.35,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "辽源市",
@@ -521,7 +880,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 417.59,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "通化市",
@@ -534,7 +906,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 428.25,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "白山市",
@@ -547,7 +932,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 412.51,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "松原市",
@@ -560,7 +958,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 677.67,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "白城市",
@@ -573,7 +984,20 @@
         "title": "吉林省统计局 · 2026年1—3季度地区生产总值",
         "date": "2026-12-10",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 439.41,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.jl.gov.cn/tjsj/jdsj/dqsczz/202511/t20251117_3512112.html",
+          "title": "吉林省统计局 · 2025年1—3季度地区生产总值",
+          "date": "2025-11-17",
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "哈尔滨市",
@@ -581,7 +1005,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "齐齐哈尔市",
@@ -589,7 +1016,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鸡西市",
@@ -597,7 +1027,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鹤岗市",
@@ -610,7 +1043,10 @@
         "title": "2026年前三季度鹤岗市地区生产总值统一核算结果-鹤岗市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "双鸭山市",
@@ -618,7 +1054,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "大庆市",
@@ -626,7 +1065,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "伊春市",
@@ -634,7 +1076,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "佳木斯市",
@@ -642,7 +1087,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "七台河市",
@@ -650,7 +1098,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "牡丹江市",
@@ -658,7 +1109,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "黑河市",
@@ -666,7 +1120,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "绥化市",
@@ -674,7 +1131,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南京市",
@@ -687,7 +1147,10 @@
         "title": "2026年前三季度南京经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "无锡市",
@@ -700,6 +1163,37 @@
         "title": "前三季度无锡经济稳中向新_中共江苏省委新闻网",
         "date": null,
         "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 11885.74,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.wuxi.gov.cn/doc/2025/11/06/4677637.shtml",
+          "title": "2025年前三季度全市经济运行总体平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 753.74,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml",
+          "title": "2025年无锡市国民经济和社会发展统计公报",
+          "date": "2026-05-09",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 223000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml",
+          "title": "2025年无锡市国民经济和社会发展统计公报",
+          "date": "2026-05-09",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -713,7 +1207,20 @@
         "title": "中共江苏省委新闻网 · 徐州市前三季度经济运行总体平稳、稳中有进",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 7298.12,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://zgjssw.gov.cn/shixianchuanzhen/xuzhou/202510/t20251031_8534452.shtml",
+          "title": "前三季度，徐州实现地区生产总值7298.12亿元，同比增长6.0%_中共江苏省委新闻网",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "常州市",
@@ -727,6 +1234,37 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
+      },
+      "previousGdp": {
+        "value": 7968.5,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.changzhou.gov.cn/html/tjj/2025/OPOEMFCL_1031/28922.html",
+          "title": "常州统计局 -- 前三季度常州市经济运行情况简析",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 541.54,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.changzhou.gov.cn/ns_class/zjcz_01_04",
+          "title": "常州市人民政府·2025年人口数据",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 207000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.changzhou.gov.cn/gi_news/680177805515409",
+          "title": "2025年常州市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -740,6 +1278,37 @@
         "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
         "date": null,
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 19930.21,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202510/39ee453a9e4f4627ac060c174110a6d5.shtml",
+          "title": "2025年前三季度苏州市经济运行情况 - 苏州市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1304.77,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+          "title": "2025年苏州市国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 213000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.suzhou.gov.cn/sztjj/tjgb/202604/3dc4b574cabd4e86b36ec5d3280e927c.shtml",
+          "title": "2025年苏州市国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -754,7 +1323,10 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "连云港市",
@@ -768,7 +1340,10 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "淮安市",
@@ -781,7 +1356,10 @@
         "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "盐城市",
@@ -794,6 +1372,37 @@
         "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
         "date": null,
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 5864.1,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://wap.yancheng.gov.cn/art/2025/10/31/art_128_4377705.html",
+          "title": "盐城市人民政府 数据解读 前三季度全市经济运行情况简析",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 661.1,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://wap.yancheng.gov.cn/art/2026/6/24/art_128_4433718.html",
+          "title": "2025年盐城市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 121000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://wap.yancheng.gov.cn/art/2026/6/24/art_128_4433718.html",
+          "title": "2025年盐城市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -808,7 +1417,20 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
-      }
+      },
+      "previousGdp": {
+        "value": 5925.15,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.zgjssw.gov.cn/shixianchuanzhen/yangzhou/202510/t20251031_8534464.shtml",
+          "title": "增长5.5% 扬州经济稳中有进_中共江苏省委新闻网",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "镇江市",
@@ -822,7 +1444,10 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "泰州市",
@@ -836,6 +1461,18 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": {
+        "value": 162583,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.taizhou.gov.cn/xxgk/fdzdgknr/tjxx/tjgb/art/2026/art_2be9ac8eac814cd784c0ece81a1ee73b.html",
+          "title": "2025年泰州市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -850,7 +1487,10 @@
         "date": "2026-11-03",
         "type": "官方数据转述",
         "note": "部分城市数值按发布精度显示"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "杭州市",
@@ -863,6 +1503,27 @@
         "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
         "date": "2026-10-28",
         "type": "官方数据转述"
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 1270,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-04/30/content_9215321.htm",
+          "title": "杭州政协网·2025年统计公报数据",
+          "date": "2026-04-30",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 181732,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-04/30/content_9215321.htm",
+          "title": "杭州政协网·2025年统计公报数据",
+          "date": "2026-04-30",
+          "type": "官方数据转述"
+        }
       }
     },
     {
@@ -876,6 +1537,37 @@
         "title": "宁波：抖擞“精气神”，奋起“挑大梁” - 湖南省工业和信息化厅",
         "date": null,
         "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 13492.9,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://qf.ningbo.gov.cn/qfpt/zxfw/xm/art/2025/art_1224754903.html",
+          "title": "2025年前三季度宁波市经济运行情况",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 983.3,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://epaper.cnnb.com.cn/nbrb/pc/content/202604/23/content_273204.html",
+          "title": "宁波日报·2025年宁波市国民经济和社会发展统计公报",
+          "date": "2026-04-23",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 190879,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://epaper.cnnb.com.cn/nbrb/pc/content/202604/23/content_273204.html",
+          "title": "宁波日报·2025年宁波市国民经济和社会发展统计公报",
+          "date": "2026-04-23",
+          "type": "官方数据转述"
+        }
       }
     },
     {
@@ -884,7 +1576,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 990.2,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "嘉兴市",
@@ -892,7 +1596,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 561.3,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "湖州市",
@@ -900,7 +1616,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 347.2,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "绍兴市",
@@ -913,7 +1641,19 @@
         "title": "绍兴市统计局4位处长权威解读前三季度主要经济数据_同比增长_全市_服务业",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 544.3,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zj.people.com.cn/n2/2026/0510/c186327-41576111.html",
+          "title": "人民网浙江·绍兴市统计局公布2025年常住人口",
+          "date": "2026-05-10",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "金华市",
@@ -921,7 +1661,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 726.9,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "衢州市",
@@ -929,7 +1681,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 229.7,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "舟山市",
@@ -937,7 +1701,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 118.1,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "台州市",
@@ -945,7 +1721,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 676,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "丽水市",
@@ -953,7 +1741,19 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": {
+        "value": 253.9,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://zzhz.zjol.com.cn/zjtd/ycbody/ctygrym/202605/t20260507_31649106.shtml",
+          "title": "浙江在线/潮新闻·浙江11市2025年统计公报汇总",
+          "date": "2026-05-07",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "合肥市",
@@ -966,7 +1766,10 @@
         "title": "中安在线 · 2026年前三季度合肥市经济运行情况",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "芜湖市",
@@ -979,7 +1782,20 @@
         "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3981.94,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/40339963.html",
+          "title": "2025年前三季度全市经济运行情况简析_芜湖市政务公开平台",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "蚌埠市",
@@ -987,7 +1803,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "淮南市",
@@ -995,7 +1814,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "马鞍山市",
@@ -1003,7 +1825,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "淮北市",
@@ -1016,7 +1841,20 @@
         "title": "2026年前三季度淮北市经济运行情况_淮北市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1077,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/57999064.html",
+          "title": "2025年前三季度淮北市经济运行总体平稳_淮北市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "铜陵市",
@@ -1024,7 +1862,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "安庆市",
@@ -1037,7 +1878,10 @@
         "title": "同比增长6.5%！合肥前三季度GDP公布；另有三市公布前三季度经济运行情况_凤凰网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "黄山市",
@@ -1045,7 +1889,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "滁州市",
@@ -1058,7 +1905,10 @@
         "title": "滁州发布2026年前三季度经济运行“成绩单”_中安在线_中安在线客户端_中安在线",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "阜阳市",
@@ -1066,7 +1916,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宿州市",
@@ -1079,7 +1932,10 @@
         "title": "前三季度宿州市生产总值2064.1亿元",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "六安市",
@@ -1092,7 +1948,10 @@
         "title": "前三季度六安市GDP增长5.3%_六安市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "亳州市",
@@ -1100,7 +1959,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "池州市",
@@ -1113,7 +1975,10 @@
         "title": "同比增长5.7%！前三季度池州经济运行情况发布_凤凰网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宣城市",
@@ -1126,7 +1991,20 @@
         "title": "2026年前三季度全市经济运行情况-宣城市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1644.5,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://sjj.xuancheng.gov.cn/News/show/1684594.html",
+          "title": "2025年前三季度全市经济运行情况-宣城市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "福州市",
@@ -1139,7 +2017,29 @@
         "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 10005.35,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202510/t20251027_5223374.htm",
+          "title": "解读：2025年前三季度全市经济运行保持总体平稳_统计信息_福州市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 852.1,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.fuzhou.gov.cn/zwgk/tjxx/ndbg/202604/t20260414_5308173.htm",
+          "title": "2025年福州市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "厦门市",
@@ -1152,7 +2052,19 @@
         "title": "福建多地公布前三季度经济运行情况",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 536.5,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.xmnn.cn/xxpd/shxcw/202604/t20260415_421198.html",
+          "title": "厦门网·2025年统计公报数据",
+          "date": "2026-04-15",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "莆田市",
@@ -1160,7 +2072,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "三明市",
@@ -1173,7 +2088,10 @@
         "title": "解读：2026年前三季度三明市经济运行简况 _ 统计解读 _ 三明市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "泉州市",
@@ -1186,7 +2104,20 @@
         "title": "最新！泉州前三季度GDP公布！-泉州要闻-泉州动态-政务公开-泉州市人民政府",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 9812.31,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/tjxx/tjfx/202510/t20251030_3225952.htm",
+          "title": "前三季度泉州经济运行稳健-统计分析-统计信息-政务公开-泉州市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "漳州市",
@@ -1194,7 +2125,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南平市",
@@ -1202,7 +2136,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "龙岩市",
@@ -1210,7 +2147,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宁德市",
@@ -1218,7 +2158,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南昌市",
@@ -1231,7 +2174,10 @@
         "title": "南昌市政府 · 2026年前三季度全市经济运行情况（来源：市统计局）",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "景德镇市",
@@ -1239,7 +2185,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "萍乡市",
@@ -1247,7 +2196,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "九江市",
@@ -1255,7 +2207,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "新余市",
@@ -1263,7 +2218,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鹰潭市",
@@ -1271,7 +2229,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "赣州市",
@@ -1284,7 +2245,20 @@
         "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3700.04,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202510/9a8b0d983b144800b892af3509fd66c3.shtml",
+          "title": "2025年前三季度全市经济运行保持平稳 高质量发展迈出坚实步伐 | 赣州市政府信息公开",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "吉安市",
@@ -1297,7 +2271,10 @@
         "title": "平稳运行！前三季度吉安经济成绩单出炉_凤凰网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宜春市",
@@ -1305,7 +2282,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "抚州市",
@@ -1313,7 +2293,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "上饶市",
@@ -1321,7 +2304,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "济南市",
@@ -1334,7 +2320,19 @@
         "title": "2026年前三季度济南市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 961.6,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://jntj.jinan.gov.cn/col/col18254/art/2026/art_7dc3135bb2209f961b3c65baa8ab3d2d.html",
+          "title": "2025年济南市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "青岛市",
@@ -1347,7 +2345,29 @@
         "title": "2026年前三季度青岛市经济运行情况发布_青岛政务网",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 13373.47,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/fgw/ywfl/jjfz/202511/t20251103_10352118.shtml",
+          "title": "2025年前三季度全市经济运行情况_青岛政务网",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1051.55,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://epaper.qingdaonews.com/qdrb/html/2026-04/08/content_144596_3316066.htm",
+          "title": "青岛日报·2025年青岛市国民经济和社会发展统计公报",
+          "date": "2026-04-08",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "淄博市",
@@ -1355,7 +2375,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "枣庄市",
@@ -1363,7 +2386,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "东营市",
@@ -1376,7 +2402,10 @@
         "title": "河海之间 见证这片土地的生长——东营高质量发展观察-新闻中心-东营网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "烟台市",
@@ -1384,7 +2413,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "潍坊市",
@@ -1392,7 +2424,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "济宁市",
@@ -1405,7 +2440,20 @@
         "title": "前三季度经济运行稳中有进",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 4711.6,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.jining.gov.cn/art/2025/11/4/art_33405_2917021.html",
+          "title": "济宁市人民政府 统计分析 前三季度经济运行保持平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "泰安市",
@@ -1418,7 +2466,20 @@
         "title": "泰安市统计局 统计分析 前三季度全市经济运行稳中提质、韧性彰显",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2938.3,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.taian.gov.cn/art/2025/11/17/art_46884_10299592.html",
+          "title": "泰安市统计局 统计分析 前三季度全市地区生产总值平稳增长",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "威海市",
@@ -1431,7 +2492,20 @@
         "title": "威海市统计局 统计分析 2026年前三季度全市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3007.6,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.weihai.gov.cn/art/2025/11/4/art_12007_5909187.html",
+          "title": "威海市统计局 统计分析 前三季度全市经济运行情况",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "日照市",
@@ -1439,7 +2513,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "临沂市",
@@ -1452,7 +2529,20 @@
         "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 5150.1,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.linyi.gov.cn/info/1064/14857.htm",
+          "title": "2025年前三季度全市经济稳健向好、进中提质-临沂市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "德州市",
@@ -1460,7 +2550,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "聊城市",
@@ -1468,7 +2561,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "滨州市",
@@ -1481,7 +2577,10 @@
         "title": "前三季度滨州生产总值实现2728.59亿元 - 滨州频道",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "菏泽市",
@@ -1494,7 +2593,10 @@
         "title": "时评 | 菏泽召开全市民营企业座谈会：把当好“店小二”作为分内职责",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "郑州市",
@@ -1507,7 +2609,29 @@
         "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 11189.8,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjxx/9695093.jhtml",
+          "title": "2025年前三季度郑州经济运行情况 - 郑州市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1313.8,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjgb/10017864.jhtml",
+          "title": "2025年郑州市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "开封市",
@@ -1520,7 +2644,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "洛阳市",
@@ -1533,7 +2660,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "平顶山市",
@@ -1546,7 +2676,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "安阳市",
@@ -1559,7 +2692,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鹤壁市",
@@ -1572,7 +2708,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "新乡市",
@@ -1585,7 +2724,20 @@
         "title": "2026年前三季度新乡市经济运行情况_新乡市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2664.76,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.xinxiang.gov.cn/xwzx/ztzl/sjjd/1097181.html",
+          "title": "2025年前三季度新乡市经济运行情况_新乡市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "焦作市",
@@ -1598,7 +2750,20 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 1846.8,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.jiaozuo.gov.cn/2025/10-30/583723.html",
+          "title": "前三季度全市主要经济指标情况_数据分析_焦作市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "濮阳市",
@@ -1611,7 +2776,10 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "许昌市",
@@ -1624,7 +2792,20 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 2715.1,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://gxj.xuchang.gov.cn/gyyx/20251120/705ca070-1c7a-4134-91c0-810bb1619535.html",
+          "title": "许昌市工业和信息化局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "漯河市",
@@ -1637,7 +2818,10 @@
         "title": "漯河市前三季度GDP增长5.6％ _ 东方财富网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "三门峡市",
@@ -1650,7 +2834,10 @@
         "title": "三门峡市前三季度GDP增长5.3％",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南阳市",
@@ -1663,7 +2850,20 @@
         "title": "大河财立方 · 河南18城三季报（各地统计局公开数据图表）",
         "date": "2026-10-31",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 3747.71,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tj.nanyang.gov.cn/2025/10-27/1332146.html",
+          "title": "前三季度南阳市经济运行情况_统计分析与解读_南阳市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "商丘市",
@@ -1676,7 +2876,10 @@
         "title": "商丘市前三季度GDP增长5.6％ _ 东方财富网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "信阳市",
@@ -1689,7 +2892,20 @@
         "title": "信阳市前三季度GDP同比增长5.3％ _ 东方财富网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": {
+        "value": 2373.65,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://m.xinyang.gov.cn/2025/10-23/702369.html",
+          "title": "2025年前三季度全市经济运行情况_经济运行简析_信阳市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "周口市",
@@ -1702,7 +2918,10 @@
         "title": "2026年前三季度周口市经济运行情况_周口市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "驻马店市",
@@ -1715,7 +2934,10 @@
         "title": "驻马店市前三季度GDP增长5.5％ _ 东方财富网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "武汉市",
@@ -1728,7 +2950,29 @@
         "title": "武汉市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 15537.82,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://fgw.wuhan.gov.cn/xwzx/fgyw/202510/t20251029_2668490.html",
+          "title": "刚刚，武汉2025年前三季度GDP公布-武汉市发展和改革委员会",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1386.19,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+          "title": "2025年武汉市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "黄石市",
@@ -1736,7 +2980,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "十堰市",
@@ -1749,7 +2996,10 @@
         "title": "前三季度GDP同比增长5.4%－十堰晚报数字报|十堰晚报电子版 - 十堰地区权威网络新闻媒体",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宜昌市",
@@ -1757,7 +3007,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "襄阳市",
@@ -1765,7 +3018,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "鄂州市",
@@ -1778,7 +3034,10 @@
         "title": "2026年前三季度鄂州市GDP同比增长4.2%",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "荆门市",
@@ -1786,7 +3045,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "孝感市",
@@ -1794,7 +3056,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "荆州市",
@@ -1802,7 +3067,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "黄冈市",
@@ -1810,7 +3078,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "咸宁市",
@@ -1818,7 +3089,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "随州市",
@@ -1831,7 +3105,10 @@
         "title": "2026年前三季度随州市经济运行情况-随州市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "长沙市",
@@ -1844,7 +3121,19 @@
         "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
         "date": "2026-10-29",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 1072.14,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.yicai.com/news/103185915.html",
+          "title": "第一财经·各市2025年人口数据（公开统计公报）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "株洲市",
@@ -1857,7 +3146,10 @@
         "title": "湖南省统计局 - 前三季度株洲经济运行情况分析",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "湘潭市",
@@ -1870,7 +3162,10 @@
         "title": "湖南省统计局 - 前三季度湘潭经济运行情况分析",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "衡阳市",
@@ -1883,7 +3178,20 @@
         "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3315.27,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202511/t20251105_33842458.html",
+          "title": "湖南省统计局 - 前三季度衡阳经济运行总体平稳、势仍向好",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "邵阳市",
@@ -1891,7 +3199,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "岳阳市",
@@ -1899,7 +3210,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "常德市",
@@ -1907,7 +3221,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "张家界市",
@@ -1920,7 +3237,20 @@
         "title": "湖南省统计局 - 前三季度张家界经济运行情况分析",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 496.9,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/zjj/202511/t20251105_33842494.html",
+          "title": "湖南省统计局 - 前三季度张家界经济运行情况分析",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "益阳市",
@@ -1928,7 +3258,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "郴州市",
@@ -1936,7 +3269,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "永州市",
@@ -1949,7 +3285,20 @@
         "title": "永州市2026年前三季度地区生产总值初步核算结果_数据发布_市统计局_永州市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1963.33,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/yzs/202511/t20251118_33851237.html",
+          "title": "湖南省统计局 - 前三季度永州经济运行总体平稳、质效向好",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "怀化市",
@@ -1962,7 +3311,10 @@
         "title": "湖南省统计局 · 前三季度怀化经济形势分析",
         "date": "2026-11-20",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "娄底市",
@@ -1975,7 +3327,10 @@
         "title": "湖南省统计局 · 前三季度娄底经济稳中有升、向新向优",
         "date": "2026-11-17",
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "广州市",
@@ -1988,6 +3343,37 @@
         "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
         "date": "2026-10-26",
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 23265.65,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/mpost_10515649.html",
+          "title": "2025年前三季度广州经济运行情况  广州市统计局网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1910.1,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/gkmlpt/content/10/10800/post_10800227.html?jump=true",
+          "title": "2025年广州市国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 168279,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/gkmlpt/content/10/10800/post_10800227.html?jump=true",
+          "title": "2025年广州市国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -1996,7 +3382,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "深圳市",
@@ -2009,6 +3398,37 @@
         "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
         "date": null,
         "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 27896.44,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_12465149.html",
+          "title": "2025年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1824.85,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12803/post_12803919.html",
+          "title": "深圳市2025年国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 213763,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/gkmlpt/content/12/12803/post_12803919.html",
+          "title": "深圳市2025年国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -2022,7 +3442,10 @@
         "title": "珠海市统计局网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "汕头市",
@@ -2035,7 +3458,20 @@
         "title": "2026年前三季度汕头经济运行简况_统计资料_汕头市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2199.55,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.shantou.gov.cn/tjj/tjzl/content/post_2486777.html",
+          "title": "2025年前三季度汕头经济运行简况_统计资料_汕头市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "佛山市",
@@ -2048,7 +3484,19 @@
         "title": "南方网 · 前三季度佛山GDP：9535.20亿元（佛山市统计局发布）",
         "date": "2026-10-30",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": {
+        "value": 979.19,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.fsonline.com.cn/FS_PLUS/1041159.html",
+          "title": "佛山新闻传媒中心·2025年佛山市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "江门市",
@@ -2061,7 +3509,20 @@
         "title": "2026年前三季度江门经济运行简况_统计月报_江门市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2997.5,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.jiangmen.gov.cn/newzwgk/sjfb/sjkd/content/post_3387689.html",
+          "title": "2025年前三季度江门经济运行简况_统计分析_江门市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "湛江市",
@@ -2074,7 +3535,20 @@
         "title": "2026年前三季度湛江经济运行简况_湛江市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2815.35,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/tjxxw/zwgk/tjsjzl/tjfx/content/post_2112073.html",
+          "title": "2025年前三季度湛江经济运行简况_湛江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "茂名市",
@@ -2087,7 +3561,20 @@
         "title": "2026年前三季度茂名经济运行简况 茂名市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 2935.87,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.maoming.gov.cn/zwgk/sjfb/tjfx/content/post_1541710.html",
+          "title": "2025年前三季度茂名经济运行简况 茂名市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "肇庆市",
@@ -2095,7 +3582,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "惠州市",
@@ -2108,7 +3598,10 @@
         "title": "2026年前三季度惠州经济运行简况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "梅州市",
@@ -2121,7 +3614,10 @@
         "title": "前三季度我市经济运行稳中有进- 梅州日报数字报",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "汕尾市",
@@ -2134,7 +3630,20 @@
         "title": "统计分析_汕尾统计信息网",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1116.49,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.shanwei.gov.cn/swtjj/tjsj/tjkx/content/post_1195962.html",
+          "title": "统计分析_汕尾统计信息网",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "河源市",
@@ -2147,7 +3656,20 @@
         "title": "2026年1-9月河源主要经济指标情况-河源市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1031.76,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.heyuan.gov.cn/zwgk/tjsj/tjyb/content/mpost_676499.html",
+          "title": "河源市·2025年前三季度地区生产总值",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "阳江市",
@@ -2160,7 +3682,20 @@
         "title": "2026年前三季度阳江市经济运行简况_阳江市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1177.23,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.yangjiang.gov.cn/yj/zwgk/sjfb/sjtj/content/post_902152.html",
+          "title": "图解2025年前三季度阳江市主要经济指标_阳江市人民政府门户网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "清远市",
@@ -2168,7 +3703,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "东莞市",
@@ -2181,6 +3719,37 @@
         "title": "凤凰网佛山 · 广东地市公开数据（东莞GDP及增速）",
         "date": null,
         "type": "官方数据转述"
+      },
+      "previousGdp": {
+        "value": 9318.93,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://fipc.dg.gov.cn/tzdg/jjgk/cyjj/content/post_4461398.html",
+          "title": "产业经济_投资东莞-东莞市外商投资促进中心网站",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1080.04,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.dg.gov.cn/gkmlpt/content/4/4537/mpost_4537415.html",
+          "title": "2025年东莞市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 119415,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.dg.gov.cn/gkmlpt/content/4/4537/mpost_4537415.html",
+          "title": "2025年东莞市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -2194,7 +3763,20 @@
         "title": "中山市统计局政务网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3038.7,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.zs.gov.cn/zwgk/sjfb/sjjd/content/post_2567968.html",
+          "title": "2025年前三季度中山经济运行简况 - 中山市人民政府门户网站（中山市人民政府办公室）",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "潮州市",
@@ -2202,7 +3784,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "揭阳市",
@@ -2210,7 +3795,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "云浮市",
@@ -2223,7 +3811,20 @@
         "title": "2026年前三季度云浮市经济运行简况 云浮市人民政府门户网站",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 949.22,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.yunfu.gov.cn/yftjj/gkmlpt/content/1/1959/post_1959515.html",
+          "title": "2025年前三季度云浮市经济运行简况",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南宁市",
@@ -2231,7 +3832,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "柳州市",
@@ -2239,7 +3843,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "桂林市",
@@ -2247,7 +3854,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "梧州市",
@@ -2255,7 +3865,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "北海市",
@@ -2263,7 +3876,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "防城港市",
@@ -2271,7 +3887,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "钦州市",
@@ -2279,7 +3898,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "贵港市",
@@ -2287,7 +3909,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "玉林市",
@@ -2295,7 +3920,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "百色市",
@@ -2303,7 +3931,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "贺州市",
@@ -2311,7 +3942,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "河池市",
@@ -2319,7 +3953,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "来宾市",
@@ -2327,7 +3964,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "崇左市",
@@ -2335,7 +3975,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "海口市",
@@ -2343,7 +3986,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "三亚市",
@@ -2356,7 +4002,10 @@
         "title": "2026年前三季度三亚市经济运行情况——经济承压前行 动能向新向优_工作动态_ 三亚市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "三沙市",
@@ -2364,7 +4013,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "儋州市",
@@ -2372,7 +4024,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "成都市",
@@ -2385,6 +4040,18 @@
         "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
         "date": "2026-10-26",
         "type": "官方数据转述"
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": {
+        "value": 115155,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://society.yunnan.cn/system/2026/04/15/033967387.shtml",
+          "title": "云南网·2025年成都统计公报",
+          "date": "2026-04-15",
+          "type": "官方数据转述"
+        }
       }
     },
     {
@@ -2393,7 +4060,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "攀枝花市",
@@ -2406,7 +4076,10 @@
         "title": "前三季度四川攀枝花GDP同比增长5.1% - 经济观察网 － 专业财经新闻网站",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "泸州市",
@@ -2414,7 +4087,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "德阳市",
@@ -2422,7 +4098,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "绵阳市",
@@ -2435,7 +4114,10 @@
         "title": "绵阳：2026年前三季度GDP达3403.8亿元 同比增长5.6%|国内生产总值|地区生产总值|绵阳市|四川省|光伏电池_手机新浪网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "广元市",
@@ -2443,7 +4125,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "遂宁市",
@@ -2456,7 +4141,20 @@
         "title": "2026年前三季度遂宁市经济形势新闻发布稿 - 遂宁市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 1416.71,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.suining.gov.cn/gongkai/show/e625ed029eaa7797e9890d621fd4861a.html",
+          "title": "2025年前三季度遂宁市经济形势新闻发布稿 - 遂宁市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "内江市",
@@ -2464,7 +4162,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "乐山市",
@@ -2472,7 +4173,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "南充市",
@@ -2485,7 +4189,10 @@
         "title": "2026年前三季度南充市主要经济指标完成情况-南充市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "眉山市",
@@ -2498,7 +4205,10 @@
         "title": "GDP同比增长5.8% 2026前三季度眉山经济数据出炉_四川在线",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宜宾市",
@@ -2511,7 +4221,10 @@
         "title": "前三季度四川宜宾GDP同比增长4.9% - 中国金融信息网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "广安市",
@@ -2519,7 +4232,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "达州市",
@@ -2532,7 +4248,10 @@
         "title": "2237.6亿元！达州2026年前三季度地区生产总值出炉",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "雅安市",
@@ -2540,7 +4259,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "巴中市",
@@ -2548,7 +4270,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "资阳市",
@@ -2561,7 +4286,10 @@
         "title": "GDP同比增长5.3%！2026年前三季度资阳经济“成绩单”出炉|川观新闻",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "贵阳市",
@@ -2569,7 +4297,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "六盘水市",
@@ -2577,7 +4308,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "遵义市",
@@ -2590,7 +4324,10 @@
         "title": "多彩贵州网官方账号 · 遵义市2026年前三季度GDP公布",
         "date": "2026-10-29",
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "安顺市",
@@ -2598,7 +4335,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "毕节市",
@@ -2606,7 +4346,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "铜仁市",
@@ -2614,7 +4357,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "昆明市",
@@ -2622,7 +4368,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "曲靖市",
@@ -2630,7 +4379,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "玉溪市",
@@ -2643,7 +4395,10 @@
         "title": "玉溪市政府信息公开",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "保山市",
@@ -2651,7 +4406,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "昭通市",
@@ -2659,7 +4417,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "丽江市",
@@ -2667,7 +4428,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "普洱市",
@@ -2675,7 +4439,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "临沧市",
@@ -2683,7 +4450,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "拉萨市",
@@ -2691,7 +4461,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "日喀则市",
@@ -2699,7 +4472,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "昌都市",
@@ -2707,7 +4483,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "林芝市",
@@ -2715,7 +4494,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "山南市",
@@ -2723,7 +4505,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "那曲市",
@@ -2731,7 +4516,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "西安市",
@@ -2744,7 +4532,29 @@
         "title": "〖数据发布〗2026年前三季度西安市经济运行情况--西安市统计局",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 9641.94,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://tjj.xa.gov.cn/tjsj/tjxx/1984070669024452610.html",
+          "title": "统计信息-西安市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 1323.63,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.xa.gov.cn/web_files/tjj/file/2026/05/15/202605151000219859531.pdf#page=2",
+          "title": "西安市2025年国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null
     },
     {
       "name": "铜川市",
@@ -2752,7 +4562,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "宝鸡市",
@@ -2765,7 +4578,10 @@
         "title": "2026年前三季度全市经济运行稳中向好 宝鸡市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "咸阳市",
@@ -2773,7 +4589,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "渭南市",
@@ -2781,7 +4600,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "延安市",
@@ -2789,7 +4611,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "汉中市",
@@ -2797,7 +4622,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "榆林市",
@@ -2805,7 +4633,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "安康市",
@@ -2813,7 +4644,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "商洛市",
@@ -2821,7 +4655,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "兰州市",
@@ -2829,7 +4666,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "嘉峪关市",
@@ -2842,7 +4682,10 @@
         "title": "2026年前三季度嘉峪关市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "金昌市",
@@ -2850,7 +4693,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "白银市",
@@ -2863,7 +4709,10 @@
         "title": "稳中有进 向新向优——前三季度白银市经济运行态势透视_白银_中国甘肃网",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "天水市",
@@ -2871,7 +4720,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "武威市",
@@ -2879,7 +4731,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "张掖市",
@@ -2892,7 +4747,20 @@
         "title": "张掖市统计局-2026年前三季度张掖市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 559.15,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.zhangye.gov.cn/tjj/ztzl/tjfx/202610/t20261020_1597412.html",
+          "title": "张掖市统计局-2025年前三季度张掖市经济运行情况",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "平凉市",
@@ -2905,7 +4773,10 @@
         "title": "2026年前三季度平凉市经济运行情况",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "酒泉市",
@@ -2913,7 +4784,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "庆阳市",
@@ -2921,7 +4795,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "定西市",
@@ -2929,7 +4806,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "陇南市",
@@ -2937,7 +4817,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "西宁市",
@@ -2950,7 +4833,10 @@
         "title": "青海省总工会 · 西宁前三季度经济账单（西宁市统计局发布）",
         "date": null,
         "type": "官方数据转述"
-      }
+      },
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "海东市",
@@ -2958,7 +4844,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "银川市",
@@ -2966,7 +4855,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "石嘴山市",
@@ -2974,7 +4866,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "吴忠市",
@@ -2982,7 +4877,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "固原市",
@@ -2990,7 +4888,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "中卫市",
@@ -2998,7 +4899,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "乌鲁木齐市",
@@ -3011,7 +4915,20 @@
         "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
         "date": null,
         "type": "官方发布"
-      }
+      },
+      "previousGdp": {
+        "value": 3447.95,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202511/920720994e304a10a76645e0227f8046.shtml",
+          "title": "前三季度乌鲁木齐市国民经济运行情况_统计分析_乌鲁木齐市人民政府",
+          "date": null,
+          "type": "官方发布",
+          "note": "上年公开核算数；后续修订可能影响名义增量。"
+        }
+      },
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "克拉玛依市",
@@ -3019,7 +4936,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "吐鲁番市",
@@ -3027,7 +4947,10 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     },
     {
       "name": "哈密市",
@@ -3035,10 +4958,14 @@
       "kind": "地级市",
       "gdp": null,
       "growth": null,
-      "source": null
+      "source": null,
+      "previousGdp": null,
+      "population": null,
+      "perCapitaGdp": null
     }
   ],
   "annualAvailable": false,
   "rosterSource": "https://www.stats.gov.cn/english//Statisticaldata/annualdata/",
-  "coverageNote": "2025年末行政区划：中国大陆293个地级市与4个直辖市。不含其他地级行政区、县级市及港澳台单独统计口径。GDP为现价亿元，增速为不变价同比。第一批数据仍在持续补充，每条来源可追溯，缺项不代表未发布；排名仅限本站已经核实数据，不能视作完整全国排名。"
+  "coverageNote": "2025年末行政区划：中国大陆293个地级市与4个直辖市。不含其他地级行政区、县级市及港澳台单独统计口径。GDP为现价亿元，增速为不变价同比。第一批数据仍在持续补充，每条来源可追溯，缺项不代表未发布；排名仅限本站已经核实数据，不能视作完整全国排名。",
+  "metricsNote": "增量=本期现价地区生产总值−上年同统计期间已公布现价值，属于名义差值，历史核算修订可能改变差值。常住人口及人均GDP标注参考年份；2025全年人均GDP为官方公布数据，不把季度GDP除以上年末人口当作官方人均值。"
 }
