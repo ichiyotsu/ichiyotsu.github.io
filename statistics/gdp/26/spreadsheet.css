@@ -25,7 +25,7 @@
 .gdp-sheet-legend i{display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:var(--muted)}
 .gdp-sheet-legend .gdp-sheet-top-dot{background:#b8d6f5}.gdp-sheet-legend .gdp-sheet-positive-dot{background:#9ef0d6}.gdp-sheet-legend .gdp-sheet-negative-dot{background:#ffa4ad}
 /* The only data surface: one neutral sheet, not individual cards or colored cells. */
-.gdp-page .gdp-sheet{--sheet-background:#191b21;--sheet-head:#1d1f25;--sheet-hover:#22242b;--sheet-divider:#292b32;--sheet-group-line:#33363f;--sheet-identity:234px;--sheet-metrics:2383px;position:relative;isolation:isolate;max-width:100%;min-width:0;max-height:min(70dvh,760px);overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:auto;scrollbar-color:#424650 var(--sheet-background);border:0;border-radius:12px;background:var(--sheet-background);box-shadow:none}
+.gdp-page .gdp-sheet{--sheet-background:#191b21;--sheet-head:#1d1f25;--sheet-hover:#22242b;--sheet-divider:#292b32;--sheet-group-line:#33363f;--sheet-identity:234px;--sheet-metrics:2423px;position:relative;isolation:isolate;max-width:100%;min-width:0;max-height:min(70dvh,760px);overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:auto;scrollbar-color:#424650 var(--sheet-background);border:0;border-radius:12px;background:var(--sheet-background);box-shadow:none}
 .gdp-page .gdp-sheet:focus-visible{outline:2px solid #e5e5e8;outline-offset:3px}
 .gdp-page .gdp-sheet-table{display:table;table-layout:fixed;width:calc(var(--sheet-identity) + var(--sheet-metrics));min-width:calc(var(--sheet-identity) + var(--sheet-metrics));border-collapse:separate;border-spacing:0;max-width:none;font-variant-numeric:tabular-nums;background:var(--sheet-background);font-size:16px}
 .gdp-sheet-table .gdp-sheet-identity-col{width:var(--sheet-identity)}
@@ -72,3 +72,6 @@
 @media(max-width:340px){.gdp-page .gdp-sheet{--sheet-identity:148px}.gdp-page .gdp-sheet-table .gdp-sheet-rank{min-width:38px;font-size:29px}}
 
 .gdp-sheet-period-label{display:block;color:var(--gdp-muted,#a1a1aa);font-size:11px;font-weight:400;line-height:1.3;margin-top:4px}
+
+/* Primary figures must never be truncated: width accommodates all signed values and thousands separators. */
+.gdp-page .gdp-sheet-table .metric-increment{font-variant-numeric:tabular-nums;font-size:clamp(24px,2.35vw,31px)}
