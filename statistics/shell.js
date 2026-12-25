@@ -5,8 +5,13 @@
   const nav=head?.querySelector("nav");
   const brand=head?.querySelector(".stats-mast-brand");
   if(!mast||!head||!nav||!brand)return;
-  const sync=()=>mast.classList.toggle("is-scrolled",scrollY>8);
-  sync();addEventListener("scroll",sync,{passive:true});addEventListener("pageshow",sync);
+  const yearHeading=document.getElementById("stats-year-heading"),context=head.querySelector(".stats-mast-context");
+  const annual=document.querySelector('[data-period="annual"]');
+  if(context&&yearHeading)head.classList.add("stats-mast-has-context");
+  function sync(){mast.classList.toggle("is-scrolled",scrollY>8);if(context&&yearHeading){const above=yearHeading.getBoundingClientRect().bottom<=mast.getBoundingClientRect().bottom;context.classList.toggle("is-visible",above)}}
+  function syncTitle(){if(!yearHeading||!context||!annual)return;const title="2026 GDP · "+(annual.getAttribute("aria-pressed")==="true"?"全年":"前三季度");if(yearHeading.textContent!==title)yearHeading.textContent=title;if(context.textContent!==title)context.textContent=title;document.title=title+" · statistics";sync()}
+  if(annual&&yearHeading&&context){new MutationObserver(syncTitle).observe(annual,{attributes:true,attributeFilter:["aria-pressed"]});syncTitle()}
+  sync();addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync,{passive:true});addEventListener("pageshow",sync);
   const menus=[...nav.querySelectorAll("details.stats-mast-menu")];
   let active=null,pinned=false,timer=0;
   const cancel=()=>clearTimeout(timer);
@@ -35,10 +40,10 @@
   function icon(label,key){const b=node("button","stats-mobile-icon");b.type="button";b.setAttribute("aria-label",label);b.innerHTML=icons[key];return b}
   function link(src,cls="stats-mobile-row"){const a=src.cloneNode(true);a.className=cls;return a}
   const actions=node("div","stats-mobile-actions"),find=icon("搜索城市","search"),toggle=icon("打开菜单","menu");
-  toggle.setAttribute("aria-haspopup","dialog");toggle.setAttribute("aria-controls","stats-mobile-menu");toggle.setAttribute("aria-expanded","false");actions.append(find,toggle);head.append(actions);
+  toggle.setAttribute("aria-haspopup","dialog");toggle.setAttribute("aria-controls","stats-mobile-menu");toggle.setAttribute("aria-expanded","false");if(document.getElementById("query"))actions.append(find);actions.append(toggle);head.append(actions);
   const dialog=node("dialog","stats-mobile-menu");dialog.id="stats-mobile-menu";dialog.setAttribute("aria-label","主导航");
   const bar=node("header","stats-mobile-menu-header"),barActions=node("div","stats-mobile-menu-actions"),search=icon("搜索城市","search"),dismiss=icon("关闭菜单","close");
-  barActions.append(search,dismiss);bar.append(link(brand,"stats-mobile-menu-brand"),barActions);
+  if(document.getElementById("query"))barActions.append(search);barActions.append(dismiss);bar.append(link(brand,"stats-mobile-menu-brand"),barActions);
   const scroll=node("div","stats-mobile-scroll"),panel=node("nav","stats-mobile-panel");panel.setAttribute("aria-label","主导航");
   const subs=[],triggers=[];
   [...nav.children].forEach((item,i)=>{
@@ -52,8 +57,7 @@
     const index=subs.length;subs.push({sub,back});triggers.push(b);
     b.addEventListener("click",()=>showSection(index));back.addEventListener("click",()=>showSection(-1));
   });
-  const divider=node("hr","stats-mobile-separator");panel.append(divider,node("p","stats-mobile-group-label","快速访问"));
-  const ranking=head.querySelector(".stats-mast-action");if(ranking)panel.append(link(ranking));
+  const ranking=head.querySelector(".stats-mast-action");if(ranking){const divider=node("hr","stats-mobile-separator");panel.append(divider,node("p","stats-mobile-group-label","快速访问"),link(ranking))}
   scroll.append(panel,...subs.map(x=>x.sub));dialog.append(bar,scroll);document.body.append(dialog);
   document.documentElement.classList.add("stats-mobile-ready");
   let current=-1,savedY=0,restoreFocus=true,closing=false;

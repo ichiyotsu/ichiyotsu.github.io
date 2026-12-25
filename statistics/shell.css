@@ -88,3 +88,9 @@ body.gdp-page{background:var(--bg);color:var(--text);font-family:var(--font)}
 }
 @media(max-width:620px){.stats-shell-footer-meta{row-gap:18px}.stats-shell-footer-credit{grid-row:2;grid-column:1/-1;justify-self:start;text-align:left}}
 @media(prefers-reduced-motion:reduce){.stats-mega,.stats-mobile-menu[open]{animation:none}}
+
+/* Annual detail: keep the site hierarchy unchanged while the scrolled heading is mirrored. */
+.stats-mast-context{grid-column:2;justify-self:end;max-width:min(48vw,30rem);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end;font-family:Inter,"Toki Han",system-ui,sans-serif;font-size:clamp(.75rem,1.155vw,1.1088rem);font-weight:700;line-height:1.2;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s}
+.stats-mast-context.is-visible{opacity:1;visibility:visible}
+@media(max-width:740px){html.stats-mobile-ready .stats-mast-has-context{grid-template-columns:max-content minmax(0,1fr) auto;column-gap:6px}.stats-mast-has-context .stats-mast-context{grid-column:2;max-width:100%;font-size:clamp(.64rem,2.7vw,.9rem)}.stats-mast-has-context .stats-mobile-actions{grid-column:3;gap:0}.stats-mast-has-context .stats-mobile-actions .stats-mobile-icon{width:40px}}
+@media(prefers-reduced-motion:reduce){.stats-mast-context{transition:none}}
