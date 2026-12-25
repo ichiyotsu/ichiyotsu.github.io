@@ -1,0 +1,74 @@
+/* Statistics 2026 — editorial, data-first. References: GitTool's Taste Skill 2.6,
+   awesome-design-md Apple/OpenAI, Apple-design macOS typography and table guidance.
+   Reuses TokiPage's Inter, dark palette and frame. No UI library or third-party assets. */
+.gdp-page .gdp{padding-block:40px 58px;min-width:0}
+.gdp-page .gdp-hero{padding:6px 0 34px}
+.gdp-page .gdp h1{font-size:clamp(2.25rem,4.1vw,3.65rem);margin:8px 0;line-height:1.12}
+.gdp-page .gdp-deck{font-size:16px;color:var(--muted);font-weight:400}
+.gdp-page .gdp-hero-tools{gap:14px;margin-top:17px}
+.gdp-page .gdp-period{border-color:transparent;background:#242429}
+.gdp-page .gdp-period button{min-height:40px;padding:5px 16px}
+.gdp-page .gdp-period-note{font-size:13px;font-weight:400}
+.gdp-page .gdp-ranking{margin-top:0;min-width:0}
+.gdp-page .gdp-ranking .gdp-section-head{align-items:baseline;margin-bottom:14px;gap:10px}
+.gdp-page .gdp-ranking .gdp-section-head h2{font-size:22px;font-weight:700}
+.gdp-page .gdp-ranking .gdp-section-head p{font-size:13px;color:var(--muted);margin:0;font-weight:400}
+.gdp-page .gdp-controls{display:grid;grid-template-columns:minmax(168px,1fr) minmax(138px,190px) minmax(190px,244px) auto;gap:8px;background:none;padding:0}
+.gdp-page .gdp-search,.gdp-page .gdp-select{background:#1d1e23;border:1px solid #34353b;min-height:42px}
+.gdp-page .gdp-search input,.gdp-page .gdp-select select{font-size:14px;min-height:40px;font-weight:400}
+.gdp-page .gdp-select select{padding-inline:13px 8px;text-overflow:ellipsis}
+.gdp-page #export{white-space:nowrap;min-height:42px;font-size:14px;font-weight:700;padding:8px 18px;background:#ededf1;color:#121318}
+.gdp-page .gdp-table-caption{min-height:32px;margin-top:7px;font-size:12px}
+.gdp-page .gdp-status{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.gdp-page .gdp-sheet-legend{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;line-height:1.5;margin:11px 0 12px;font-size:12px;color:var(--muted);font-weight:400}
+.gdp-sheet-legend span{display:inline-flex;align-items:center;gap:6px}
+.gdp-sheet-legend i{display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:var(--muted)}
+.gdp-sheet-legend .gdp-sheet-top-dot{background:#b8d6f5}.gdp-sheet-legend .gdp-sheet-positive-dot{background:#9ef0d6}.gdp-sheet-legend .gdp-sheet-negative-dot{background:#ffa4ad}
+/* The only data surface: one neutral sheet, not individual cards or colored cells. */
+.gdp-page .gdp-sheet{--sheet-background:#191b21;--sheet-head:#1d1f25;--sheet-hover:#22242b;--sheet-divider:#292b32;--sheet-group-line:#33363f;--sheet-identity:234px;--sheet-metrics:2383px;position:relative;isolation:isolate;max-width:100%;min-width:0;max-height:min(70dvh,760px);overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:auto;scrollbar-color:#424650 var(--sheet-background);border:0;border-radius:12px;background:var(--sheet-background);box-shadow:none}
+.gdp-page .gdp-sheet:focus-visible{outline:2px solid #e5e5e8;outline-offset:3px}
+.gdp-page .gdp-sheet-table{display:table;table-layout:fixed;width:calc(var(--sheet-identity) + var(--sheet-metrics));min-width:calc(var(--sheet-identity) + var(--sheet-metrics));border-collapse:separate;border-spacing:0;max-width:none;font-variant-numeric:tabular-nums;background:var(--sheet-background);font-size:16px}
+.gdp-sheet-table .gdp-sheet-identity-col{width:var(--sheet-identity)}
+.gdp-page .gdp-sheet-table thead{position:sticky;inset-block-start:0;top:0;z-index:6;display:table-header-group;width:auto;height:auto;padding:0;margin:0;clip-path:none;overflow:visible;white-space:normal;background:var(--sheet-head)}
+.gdp-page .gdp-sheet-table tbody{display:table-row-group;background:var(--sheet-background)}
+.gdp-page .gdp-sheet-table tr,.gdp-page .gdp-sheet-table tbody tr{display:table-row;grid-template-columns:none;gap:0;border:0;border-radius:0;margin:0;padding:0;background:var(--sheet-background)}
+.gdp-page .gdp-sheet-table th,.gdp-page .gdp-sheet-table td{display:table-cell!important;position:static;width:auto!important;min-width:0;padding:10px 12px;vertical-align:middle;text-align:right;border:0;border-bottom:1px solid var(--sheet-divider);border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.gdp-page .gdp-sheet-table th{background:var(--sheet-head);font-size:13px;font-weight:700;color:var(--muted);line-height:1.2}
+.gdp-page .gdp-sheet-table .gdp-sheet-group{text-align:center;border-inline-start:1px solid var(--sheet-group-line);padding:11px 8px 8px}
+.gdp-page .gdp-sheet-table .gdp-sheet-group small{color:var(--muted);font-size:11px;font-weight:400;margin-top:4px;line-height:1.2}
+.gdp-page .gdp-sheet-table .gdp-sheet-group-start{border-inline-start:1px solid var(--sheet-group-line)}
+.gdp-page .gdp-sheet-table thead tr:nth-child(2) th{padding:5px 8px 8px;border-bottom:1px solid var(--sheet-group-line)}
+.gdp-page .gdp-sheet-table .gdp-sheet-sort{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;background:none;border:0;border-radius:6px;color:inherit;padding:4px 6px;font-size:12px;font-weight:650;white-space:normal}
+.gdp-page .gdp-sheet-table .gdp-sheet-sort:hover{background:#303138;color:var(--text)}
+.gdp-page .gdp-sheet-table .gdp-sheet-sort:focus-visible{outline-offset:0}
+.gdp-page .gdp-sheet-table .gdp-sheet-sort small{margin-top:4px;font-size:11px;line-height:1.2;color:var(--muted);font-weight:400;white-space:nowrap}
+.gdp-sheet-sort-arrow{opacity:.55;color:var(--muted);font:400 13px/1 system-ui,sans-serif}
+.gdp-sheet-table [aria-sort=descending] .gdp-sheet-sort{color:var(--text)}
+.gdp-sheet-table [aria-sort=descending] .gdp-sheet-sort-arrow{color:#b8d6f5;opacity:1}
+.gdp-page .gdp-sheet-table .gdp-sheet-identity{position:sticky;inset-inline-start:0;left:0;z-index:3;background:var(--sheet-background);border-inline-end:1px solid var(--sheet-group-line);text-align:left;padding:9px 12px}
+.gdp-page .gdp-sheet-table thead .gdp-sheet-identity{background:var(--sheet-head);z-index:8;padding:12px 15px;border-bottom:1px solid var(--sheet-group-line)}
+.gdp-page .gdp-sheet-table tbody tr:hover{background:var(--sheet-hover)}
+.gdp-page .gdp-sheet-table tbody tr:hover .gdp-sheet-identity{background:var(--sheet-hover)}
+.gdp-page .gdp-sheet-table .gdp-sheet-city{display:flex;align-items:center;gap:12px;min-width:0;width:100%;min-height:58px;padding:0;border:0;background:none;text-align:left;color:var(--text);border-radius:7px;font-family:var(--font)}
+.gdp-sheet-city:focus-visible{outline-offset:-2px!important}
+.gdp-page .gdp-sheet-table .gdp-sheet-rank{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:62px;flex:none;font-weight:700;font-size:clamp(31px,4vw,43px);line-height:1;letter-spacing:-.065em;color:#a5aab5;text-align:right}
+.gdp-page .gdp-sheet-table .gdp-sheet-rank.is-leading{color:#eff2f7}
+.gdp-sheet-city-block{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:4px;overflow:hidden}
+.gdp-sheet-city-block strong{font-size:20px;font-weight:700;color:var(--text);line-height:1.12;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gdp-sheet-city-block small{color:var(--muted);font-size:12px;line-height:1.22;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.gdp-sheet-city:hover .gdp-sheet-city-block strong{color:#b8d6f5}
+.gdp-page .gdp-sheet-table .gdp-sheet-number{font-family:Inter,system-ui,sans-serif;font-size:17px;text-align:right;font-weight:600;letter-spacing:-.02em;line-height:1.2;border-bottom:1px solid var(--sheet-divider)}
+.gdp-page .gdp-sheet-table .gdp-sheet-number.is-primary{font-size:clamp(24px,2.4vw,31px);font-weight:700;letter-spacing:-.045em}
+.gdp-page .gdp-sheet-table .metric-growth{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400;letter-spacing:-.04em}
+.gdp-sheet-value{color:var(--text)}.gdp-sheet-top{color:#b8d6f5}.gdp-sheet-positive{color:#9ef0d6}.gdp-sheet-negative{color:#ffa4ad}.gdp-sheet-missing{color:#a0a4ae;font-weight:400}
+.gdp-sheet-table .metric-gdp .gdp-sheet-top{color:var(--text)}
+.gdp-page .gdp-sheet-table .gdp-sheet-number.is-primary .gdp-sheet-missing{font-size:21px;letter-spacing:0}
+.gdp-page .gdp-sheet-table tbody tr:last-child td,.gdp-page .gdp-sheet-table tbody tr:last-child th{border-bottom:0}
+.gdp-page .gdp-method{margin-top:44px;padding:22px 0 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.gdp-page .gdp-method h2{font-size:20px}.gdp-page .gdp-method-grid{gap:24px}.gdp-page .gdp-method p{font-size:13px;font-weight:400}
+.gdp-page .gdp-more{background:transparent;border:1px solid #414142;font-weight:600}
+@media(max-width:900px){.gdp-page .gdp-controls{grid-template-columns:minmax(130px,1fr) minmax(120px,150px) minmax(150px,210px) auto}.gdp-page .gdp-search{grid-column:auto}.gdp-page .gdp-sheet{--sheet-identity:204px}.gdp-page .gdp-sheet-table .gdp-sheet-rank{min-width:52px;font-size:36px}.gdp-sheet-city-block strong{font-size:18px}}
+@media(max-width:600px){.gdp-page .gdp{padding-block:25px 44px}.gdp-page .gdp-hero{padding:3px 0 25px}.gdp-page .gdp-hero-tools{display:flex;flex-direction:row;align-items:center;gap:10px}.gdp-page .gdp-period-note{font-size:12px}.gdp-page .gdp-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gdp-page .gdp-search{grid-column:1/-1}.gdp-page #export{grid-column:1/-1;justify-self:end;min-height:36px;padding:6px 14px}.gdp-page .gdp-ranking .gdp-section-head{flex-wrap:nowrap;gap:10px}.gdp-page .gdp-ranking .gdp-section-head h2{font-size:19px}.gdp-page .gdp-ranking .gdp-section-head p{font-size:12px}.gdp-page .gdp-sheet{--sheet-identity:164px;max-height:65dvh;border-radius:9px}.gdp-page .gdp-sheet-table .gdp-sheet-identity{padding-inline:8px}.gdp-page .gdp-sheet-table .gdp-sheet-city{gap:8px;min-height:53px}.gdp-page .gdp-sheet-table .gdp-sheet-rank{min-width:43px;font-size:32px}.gdp-sheet-city-block strong{font-size:16px}.gdp-sheet-city-block small{font-size:11px}.gdp-page .gdp-sheet-table .gdp-sheet-number{font-size:16px}.gdp-page .gdp-sheet-table .gdp-sheet-number.is-primary{font-size:26px}.gdp-page .gdp-sheet-legend{gap:5px 9px;font-size:11px}.gdp-page .gdp-method-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:340px){.gdp-page .gdp-sheet{--sheet-identity:148px}.gdp-page .gdp-sheet-table .gdp-sheet-rank{min-width:38px;font-size:29px}}
+
+.gdp-sheet-period-label{display:block;color:var(--gdp-muted,#a1a1aa);font-size:11px;font-weight:400;line-height:1.3;margin-top:4px}

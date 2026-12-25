@@ -44,6 +44,61 @@
           "date": "2026-03-24",
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 77.8,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://open.beijing.gov.cn/html/kfdt/sddt/2026/11/1793948884502.html",
+          "title": "持续向新向优发展！前三季度，北京GDP同比增长5.2%（北京市统计局发布会）",
+          "date": "2026-10-23",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 5187.8,
+        "growth": 2.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://open.beijing.gov.cn/html/kfdt/sddt/2026/11/1793948884502.html",
+          "title": "持续向新向优发展！前三季度，北京GDP同比增长5.2%（北京市统计局发布会）",
+          "date": "2026-10-23",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 35202.8,
+        "growth": 5.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://open.beijing.gov.cn/html/kfdt/sddt/2026/11/1793948884502.html",
+          "title": "持续向新向优发展！前三季度，北京GDP同比增长5.2%（北京市统计局发布会）",
+          "date": "2026-10-23",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 9738.7,
+        "growth": -0.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://open.beijing.gov.cn/html/kfdt/sddt/2026/11/1793948884502.html",
+          "title": "持续向新向优发展！前三季度，北京GDP同比增长5.2%（北京市统计局发布会）",
+          "date": "2026-10-23",
+          "type": "官方数据转述"
+        }
+      },
+      "area": {
+        "value": 16410.54,
+        "period": "2025年行政区域面积",
+        "source": {
+          "url": "https://czj.beijing.gov.cn/ztlm/zfzqgl/202611/P020261103691970452919.pdf#page=17",
+          "title": "北京市经济、财政和债务数据（2025年度面积）",
+          "date": null,
+          "type": "官方发布",
+          "note": "表列2023、2024、2025年面积，不额外标为年末。"
+        }
       }
     },
     {
@@ -88,6 +143,51 @@
           "date": null,
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 163.87,
+        "growth": 3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.tj.gov.cn/sq/zfsj/sjfb/202610/t20261021_7637849.html",
+          "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
+          "date": "2026-10-21",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4452.54,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.tj.gov.cn/sq/zfsj/sjfb/202610/t20261021_7637849.html",
+          "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
+          "date": "2026-10-21",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 9484.99,
+        "growth": 5.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.tj.gov.cn/sq/zfsj/sjfb/202610/t20261021_7637849.html",
+          "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
+          "date": "2026-10-21",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 0.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.tj.gov.cn/sq/zfsj/sjfb/202610/t20261021_7637849.html",
+          "title": "天津市统计局 · 前三季度我市经济运行总体平稳",
+          "date": "2026-10-21",
+          "type": "官方发布",
+          "note": "原发布仅列同比增速，绝对值未查到。"
+        }
       }
     },
     {
@@ -123,7 +223,72 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 63.84,
+        "growth": 1.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261022/ea5b7c450ae94ac78b472b3cc82a25d1.html",
+          "title": "2026年前三季度上海市国民经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 8863.53,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261022/ea5b7c450ae94ac78b472b3cc82a25d1.html",
+          "title": "2026年前三季度上海市国民经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 34379.25,
+        "growth": 5.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261022/ea5b7c450ae94ac78b472b3cc82a25d1.html",
+          "title": "2026年前三季度上海市国民经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 12161.34,
+        "growth": -1.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.shanghai.gov.cn/nw31406/20261022/ea5b7c450ae94ac78b472b3cc82a25d1.html",
+          "title": "2026年前三季度上海市国民经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 1555.7,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://mzj.sh.gov.cn/2026bsmz/20260515/aaa41ec3fec949c79d7958aad878aa6f.html",
+          "title": "上海市民政局·2025年上海市老年人口、老龄事业和养老服务工作综合统计信息",
+          "date": "2026-05-15",
+          "type": "官方发布"
+        }
+      },
+      "area": {
+        "value": 6340.5,
+        "period": "2025年末行政区域面积",
+        "source": {
+          "url": "https://czj.sh.gov.cn/cmsres/e7/e77ab5e3a70c4a6c91ddac3f3c15485e/0747d825d3f48135737cc1ffa61b2fc9.pdf#page=7",
+          "title": "上海市财政局发布地方政府债券报告·上海市概况",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文明确截至2025年底。"
+        }
+      }
     },
     {
       "name": "重庆市",
@@ -167,6 +332,51 @@
           "date": "2026-03-26",
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 1526.64,
+        "growth": 3.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cqrd.gov.cn/web/article/1562766656927367168/web/content_1562766656927367168.html",
+          "title": "重庆市人大 · 经济运行稳中有进 新质生产力加速积蓄",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 8573.74,
+        "growth": 1.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cqrd.gov.cn/web/article/1562766656927367168/web/content_1562766656927367168.html",
+          "title": "重庆市人大 · 经济运行稳中有进 新质生产力加速积蓄",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 15611.13,
+        "growth": 5.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cqrd.gov.cn/web/article/1562766656927367168/web/content_1562766656927367168.html",
+          "title": "重庆市人大 · 经济运行稳中有进 新质生产力加速积蓄",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 12872,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://dzswgf.mofcom.gov.cn/news/29/2026/10/1793079292780.html",
+          "title": "商务部电子商务公共服务网·重庆市商务委前三季度社零",
+          "date": "2026-10-22",
+          "type": "官方数据转述",
+          "note": "原文精确至亿元；较1.29万亿元的概括值更精确。"
+        }
       }
     },
     {
@@ -184,7 +394,55 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 349.2,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sjz.gov.cn/columns/4c5c649f-848b-4f58-9c2c-27e2ec5771b3/202611/13/a76ca1a6-fb4c-4a6d-8fc9-f3ae9b8b9c29.html",
+          "title": "前三季度石家庄市经济运行总体平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布口径含辛集市"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1772,
+        "growth": 1.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sjz.gov.cn/columns/4c5c649f-848b-4f58-9c2c-27e2ec5771b3/202611/13/a76ca1a6-fb4c-4a6d-8fc9-f3ae9b8b9c29.html",
+          "title": "前三季度石家庄市经济运行总体平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布口径含辛集市"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 4444.2,
+        "growth": 5.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sjz.gov.cn/columns/4c5c649f-848b-4f58-9c2c-27e2ec5771b3/202611/13/a76ca1a6-fb4c-4a6d-8fc9-f3ae9b8b9c29.html",
+          "title": "前三季度石家庄市经济运行总体平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布口径含辛集市"
+        }
+      },
+      "retailSales": {
+        "value": 2003.2,
+        "growth": 3.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sjz.gov.cn/columns/4c5c649f-848b-4f58-9c2c-27e2ec5771b3/202611/13/a76ca1a6-fb4c-4a6d-8fc9-f3ae9b8b9c29.html",
+          "title": "前三季度石家庄市经济运行总体平稳",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文社零列全市数据；未单列是否含辛集市，故不借用GDP口径。"
+        }
+      }
     },
     {
       "name": "唐山市",
@@ -633,6 +891,39 @@
           "url": "https://www.shenyang.gov.cn/wssy/syjj/jjzl/202111/t20211102_605270.html",
           "title": "综合",
           "date": "2026-05-19",
+          "type": "官方发布"
+        }
+      },
+      "primaryIndustry": {
+        "value": 219.2,
+        "growth": 2.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202610/t20261023_5107403.html",
+          "title": "2026年前三季度沈阳市地区生产总值统一核算结果",
+          "date": "2026-10-23",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 2036.9,
+        "growth": -5.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202610/t20261023_5107403.html",
+          "title": "2026年前三季度沈阳市地区生产总值统一核算结果",
+          "date": "2026-10-23",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 4548,
+        "growth": 5.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.shenyang.gov.cn/sjfb/sqfx/202610/t20261023_5107403.html",
+          "title": "2026年前三季度沈阳市地区生产总值统一核算结果",
+          "date": "2026-10-23",
           "type": "官方发布"
         }
       }
@@ -1250,8 +1541,81 @@
         "type": "官方发布"
       },
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 963.85,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.nanjing.gov.cn/zgnjsjb/csgk/202609/t20260929_5919738.html",
+          "title": "南京市人民政府·区划人口",
+          "date": "2026-09-29",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 210.92,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.nanjing.gov.cn/njstjj/202610/t20261026_6025349.html",
+          "title": "2026年前三季度南京经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4419.15,
+        "growth": 3.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.nanjing.gov.cn/njstjj/202610/t20261026_6025349.html",
+          "title": "2026年前三季度南京经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 10329.08,
+        "growth": 6.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.nanjing.gov.cn/njstjj/202610/t20261026_6025349.html",
+          "title": "2026年前三季度南京经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 6094.8,
+        "growth": -0.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.nanjing.gov.cn/njstjj/202610/t20261026_6025349.html",
+          "title": "2026年前三季度南京经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 747.6,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.nanjing.gov.cn/zgnjsjb/csgk/202609/t20260929_5919738.html",
+          "title": "南京市人民政府·区划人口",
+          "date": "2026-09-29",
+          "type": "官方发布"
+        }
+      },
+      "area": {
+        "value": 6587.04,
+        "period": "2026年9月市域面积",
+        "source": {
+          "url": "https://www.nanjing.gov.cn/zgnjsjb/csgk/202609/t20260930_5920248.html",
+          "title": "南京市人民政府·地理位置",
+          "date": "2026-09-30",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "无锡市",
@@ -1291,6 +1655,28 @@
         "period": "2025年全年",
         "source": {
           "url": "https://tj.wuxi.gov.cn/doc/2026/05/09/4772420.shtml",
+          "title": "2025年无锡市国民经济和社会发展统计公报",
+          "date": "2026-05-09",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": -0.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202610/t20261029_8596760.shtml",
+          "title": "前三季度无锡经济稳中向新_中共江苏省委新闻网",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "原发布仅列同比增速，绝对值未查到。"
+        }
+      },
+      "registeredPopulation": {
+        "value": 523.07,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.wuxi.gov.cn/doc/2026/05/09/4772440.shtml",
           "title": "2025年无锡市国民经济和社会发展统计公报",
           "date": "2026-05-09",
           "type": "官方发布"
@@ -1410,6 +1796,50 @@
           "date": "2026-04-30",
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 114.85,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202610/c9be54b583e646fd9e3c3c90ddef7251.shtml",
+          "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 9559.51,
+        "growth": 7.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202610/c9be54b583e646fd9e3c3c90ddef7251.shtml",
+          "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 11516.55,
+        "growth": 4.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202610/c9be54b583e646fd9e3c3c90ddef7251.shtml",
+          "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 6784.8,
+        "growth": -0.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/tjsjjd/202610/c9be54b583e646fd9e3c3c90ddef7251.shtml",
+          "title": "2026年前三季度苏州市经济运行情况 - 苏州市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -1460,7 +1890,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 258.96,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.huaian.gov.cn/col/11847_682474/content/17934624/17944752540233XFN0EV0.html",
+          "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1651.41,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.huaian.gov.cn/col/11847_682474/content/17934624/17944752540233XFN0EV0.html",
+          "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2396.22,
+        "growth": 5.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.huaian.gov.cn/col/11847_682474/content/17934624/17944752540233XFN0EV0.html",
+          "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1504.08,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.huaian.gov.cn/col/11847_682474/content/17934624/17944752540233XFN0EV0.html",
+          "title": "前三季度全市经济运行稳中有进 - 淮安市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "盐城市",
@@ -1503,6 +1977,51 @@
           "title": "2025年盐城市国民经济和社会发展统计公报",
           "date": null,
           "type": "官方发布"
+        }
+      },
+      "primaryIndustry": {
+        "value": 563.6,
+        "growth": 3.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yancheng.gov.cn/art/2026/10/29/art_1773_4463783.html",
+          "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 2245.1,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yancheng.gov.cn/art/2026/10/29/art_1773_4463783.html",
+          "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 3319,
+        "growth": 6.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yancheng.gov.cn/art/2026/10/29/art_1773_4463783.html",
+          "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yancheng.gov.cn/art/2026/10/29/art_1773_4463783.html",
+          "title": "盐城市统计局 数据解读 前三季度全市经济运行情况简析",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布仅列同比增速，绝对值未查到。"
         }
       }
     },
@@ -1625,6 +2144,60 @@
           "date": "2026-04-30",
           "type": "官方数据转述"
         }
+      },
+      "primaryIndustry": {
+        "value": 253,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-10/28/content_9357605.htm",
+          "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
+          "date": "2026-10-28",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4352,
+        "growth": 4.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-10/28/content_9357605.htm",
+          "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
+          "date": "2026-10-28",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 13523,
+        "growth": 5.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-10/28/content_9357605.htm",
+          "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
+          "date": "2026-10-28",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 6795,
+        "growth": -0.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-10/28/content_9357605.htm",
+          "title": "杭州政协网 · GDP18128亿元，同比增长5.2%（转述杭州市统计局）",
+          "date": "2026-10-28",
+          "type": "官方数据转述"
+        }
+      },
+      "registeredPopulation": {
+        "value": 885.9,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.hzxcw.gov.cn/content_47649.html",
+          "title": "杭州宣传网·2025年杭州市国民经济和社会发展统计公报数据",
+          "date": "2026-04-30",
+          "type": "官方数据转述"
+        }
       }
     },
     {
@@ -1663,6 +2236,60 @@
       "perCapitaGdp": {
         "value": 190879,
         "period": "2025年全年",
+        "source": {
+          "url": "https://epaper.cnnb.com.cn/nbrb/pc/content/202604/23/content_273204.html",
+          "title": "宁波日报·2025年宁波市国民经济和社会发展统计公报",
+          "date": "2026-04-23",
+          "type": "官方数据转述"
+        }
+      },
+      "primaryIndustry": {
+        "value": 311,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sohu.com/a/1093231010_121106832",
+          "title": "2026年前三季度宁波经济运行情况（宁波市统计局、国家统计局宁波调查队发布内容转录）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 6216,
+        "growth": 6.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sohu.com/a/1093231010_121106832",
+          "title": "2026年前三季度宁波经济运行情况（宁波市统计局、国家统计局宁波调查队发布内容转录）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 7907,
+        "growth": 4.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sohu.com/a/1093231010_121106832",
+          "title": "2026年前三季度宁波经济运行情况（宁波市统计局、国家统计局宁波调查队发布内容转录）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 4223,
+        "growth": 2.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sohu.com/a/1093231010_121106832",
+          "title": "2026年前三季度宁波经济运行情况（宁波市统计局、国家统计局宁波调查队发布内容转录）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
+      "registeredPopulation": {
+        "value": 625.6,
+        "period": "2025年末户籍人口",
         "source": {
           "url": "https://epaper.cnnb.com.cn/nbrb/pc/content/202604/23/content_273204.html",
           "title": "宁波日报·2025年宁波市国民经济和社会发展统计公报",
@@ -1809,7 +2436,40 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 111.3,
+        "growth": 4.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sina.cn/news/detail/5358663834535224.html",
+          "title": "金华市人民政府新闻办公室：前三季度金华经济运行稳中有进",
+          "date": "2026-10-27",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 2116.5,
+        "growth": 6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sina.cn/news/detail/5358663834535224.html",
+          "title": "金华市人民政府新闻办公室：前三季度金华经济运行稳中有进",
+          "date": "2026-10-27",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 3411.4,
+        "growth": 6.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.sina.cn/news/detail/5358663834535224.html",
+          "title": "金华市人民政府新闻办公室：前三季度金华经济运行稳中有进",
+          "date": "2026-10-27",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "衢州市",
@@ -1965,7 +2625,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 110.1,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41386681.html",
+          "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1943.3,
+        "growth": 5.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41386681.html",
+          "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2228.6,
+        "growth": 6.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41386681.html",
+          "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1590.57,
+        "growth": 1.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhu.gov.cn/openness/public/6596741/41386681.html",
+          "title": "2026年前三季度全市经济运行情况_芜湖市政务公开平台",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "蚌埠市",
@@ -2218,7 +2922,51 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 490.93,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202610/t20261029_5387384.htm",
+          "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4053.38,
+        "growth": 4.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202610/t20261029_5387384.htm",
+          "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 6179.19,
+        "growth": 5.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202610/t20261029_5387384.htm",
+          "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 4602.26,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.fuzhou.gov.cn/zwgk/tjzl/tjxx/202610/t20261029_5387384.htm",
+          "title": "2026年前三季度福州市主要经济指标情况_统计信息_福州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "厦门市",
@@ -2452,7 +3200,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 282,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202610/d2bc660a46944d018e391e1b6b141930.shtml",
+          "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1550.1,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202610/d2bc660a46944d018e391e1b6b141930.shtml",
+          "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2186.2,
+        "growth": 5.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202610/d2bc660a46944d018e391e1b6b141930.shtml",
+          "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1636.2,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.ganzhou.gov.cn/zfxxgk/tjzdtjfx/202610/d2bc660a46944d018e391e1b6b141930.shtml",
+          "title": "2026年前三季度全市经济运行总体平稳 | 赣州市政府信息公开",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "吉安市",
@@ -2536,7 +3328,51 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 285,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://jntj.jinan.gov.cn/col/col57210/art/2026/art_dc8545448bfd45b6919d7bcb0d23253a.html",
+          "title": "2026年前三季度济南市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 3393.2,
+        "growth": 2.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://jntj.jinan.gov.cn/col/col57210/art/2026/art_dc8545448bfd45b6919d7bcb0d23253a.html",
+          "title": "2026年前三季度济南市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 7422.3,
+        "growth": 7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://jntj.jinan.gov.cn/col/col57210/art/2026/art_dc8545448bfd45b6919d7bcb0d23253a.html",
+          "title": "2026年前三季度济南市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 4211.5,
+        "growth": 5.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://jntj.jinan.gov.cn/col/col57210/art/2026/art_dc8545448bfd45b6919d7bcb0d23253a.html",
+          "title": "2026年前三季度济南市经济运行情况",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "青岛市",
@@ -2571,7 +3407,51 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 367.69,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://cif.mofcom.gov.cn/newsite/html/qingdao/html/871002/2026/11/16/1794791775752.html",
+          "title": "商务部商务预报·青岛市统计局 2026年前三季度经济运行情况",
+          "date": "2026-11-16",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4631.63,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://cif.mofcom.gov.cn/newsite/html/qingdao/html/871002/2026/11/16/1794791775752.html",
+          "title": "商务部商务预报·青岛市统计局 2026年前三季度经济运行情况",
+          "date": "2026-11-16",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 9168.98,
+        "growth": 6.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://cif.mofcom.gov.cn/newsite/html/qingdao/html/871002/2026/11/16/1794791775752.html",
+          "title": "商务部商务预报·青岛市统计局 2026年前三季度经济运行情况",
+          "date": "2026-11-16",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 5113,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://cif.mofcom.gov.cn/newsite/html/qingdao/html/871002/2026/11/16/1794791775752.html",
+          "title": "商务部商务预报·青岛市统计局 2026年前三季度经济运行情况",
+          "date": "2026-11-16",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "淄博市",
@@ -2654,7 +3534,51 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 410.7,
+        "growth": 4.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yantai.gov.cn/col/col117/art/2026/art_1beb28e7742c4e65b49c2c38d8523957.html",
+          "title": "2026年前三季度全市经济运行保持平稳",
+          "date": "2026-10-30",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 3699.8,
+        "growth": 5.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yantai.gov.cn/col/col117/art/2026/art_1beb28e7742c4e65b49c2c38d8523957.html",
+          "title": "2026年前三季度全市经济运行保持平稳",
+          "date": "2026-10-30",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 4721.68,
+        "growth": 5.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yantai.gov.cn/col/col117/art/2026/art_1beb28e7742c4e65b49c2c38d8523957.html",
+          "title": "2026年前三季度全市经济运行保持平稳",
+          "date": "2026-10-30",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 3003.45,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yantai.gov.cn/col/col117/art/2026/art_1beb28e7742c4e65b49c2c38d8523957.html",
+          "title": "2026年前三季度全市经济运行保持平稳",
+          "date": "2026-10-30",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "潍坊市",
@@ -2696,7 +3620,52 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 466,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.jining.gov.cn/art/2026/10/31/art_6811_2707496.html",
+          "title": "前三季度经济运行稳中有进",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1931,
+        "growth": 4.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.jining.gov.cn/art/2026/10/31/art_6811_2707496.html",
+          "title": "前三季度经济运行稳中有进",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2648,
+        "growth": 7.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.jining.gov.cn/art/2026/10/31/art_6811_2707496.html",
+          "title": "前三季度经济运行稳中有进",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 3.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.jining.gov.cn/art/2026/10/31/art_6811_2707496.html",
+          "title": "前三季度经济运行稳中有进",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布仅列同比增速，绝对值未查到。"
+        }
+      }
     },
     {
       "name": "泰安市",
@@ -2790,7 +3759,52 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 441.1,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.linyi.gov.cn/info/1261/16378.htm",
+          "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 2142.1,
+        "growth": 4.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.linyi.gov.cn/info/1261/16378.htm",
+          "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2917.5,
+        "growth": 6.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.linyi.gov.cn/info/1261/16378.htm",
+          "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 2879.9,
+        "growth": 2.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.linyi.gov.cn/info/1261/16378.htm",
+          "title": "2026年前三季度全市经济保持平稳运行态势-临沂市统计局",
+          "date": null,
+          "type": "官方发布",
+          "note": "原文表述全市消费品市场实现零售额。"
+        }
+      }
     },
     {
       "name": "德州市",
@@ -2879,7 +3893,51 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 153.7,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjxx/10313501.jhtml",
+          "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4483.3,
+        "growth": 6.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjxx/10313501.jhtml",
+          "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 7225.1,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjxx/10313501.jhtml",
+          "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 5028.9,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhengzhou.gov.cn/tjxx/10313501.jhtml",
+          "title": "2026年前三季度郑州经济运行情况 - 郑州市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "开封市",
@@ -3220,7 +4278,61 @@
           "type": "官方发布"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 358.2,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/ztzl_49/xwfbh/202610/t20261023_2867422.shtml",
+          "title": "武汉市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 5613.72,
+        "growth": 10.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/ztzl_49/xwfbh/202610/t20261023_2867422.shtml",
+          "title": "武汉市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 10742.51,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/ztzl_49/xwfbh/202610/t20261023_2867422.shtml",
+          "title": "武汉市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 6279.99,
+        "growth": -0.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/ztzl_49/xwfbh/202610/t20261023_2867422.shtml",
+          "title": "武汉市统计局",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 961.34,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://tjj.wuhan.gov.cn/tjfw/tjgb/202604/t20260408_2750693.shtml",
+          "title": "2025年武汉市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "黄石市",
@@ -3381,7 +4493,51 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 336.64,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://finance.sina.cn/2026-10-29/detail-iniwwpnw2794894.d.html",
+          "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 4292.85,
+        "growth": 0,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://finance.sina.cn/2026-10-29/detail-iniwwpnw2794894.d.html",
+          "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 7609.65,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://finance.sina.cn/2026-10-29/detail-iniwwpnw2794894.d.html",
+          "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 4202.81,
+        "growth": 0.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://finance.sina.cn/2026-10-29/detail-iniwwpnw2794894.d.html",
+          "title": "长沙晚报官方账号 · 长沙前三季度经济数据（长沙市统计局发布）",
+          "date": "2026-10-29",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "株洲市",
@@ -3439,7 +4595,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 352.55,
+        "growth": 4.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202612/t20261211_34123978.html",
+          "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1094.09,
+        "growth": 3.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202612/t20261211_34123978.html",
+          "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2025.04,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202612/t20261211_34123978.html",
+          "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1459.86,
+        "growth": 2.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/sxfx/hys/202612/t20261211_34123978.html",
+          "title": "湖南省统计局 - 前三季度衡阳经济运行情况分析",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "邵阳市",
@@ -3622,6 +4822,71 @@
           "date": "2026-05-07",
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 208,
+        "growth": 2.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_11068392.html",
+          "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 5763,
+        "growth": 5.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_11068392.html",
+          "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 18880,
+        "growth": 5.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_11068392.html",
+          "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 8363.22,
+        "growth": 2.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_11068392.html",
+          "title": "广州市统计局 · 2026年前三季度广州经济运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 1091.14,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://tjj.gz.gov.cn/gkmlpt/content/10/10800/post_10800227.html?jump=true",
+          "title": "2025年广州市国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
+      },
+      "area": {
+        "value": 7434.4,
+        "period": "2026年公布总面积",
+        "source": {
+          "url": "https://www.gdfao.gov.cn/zwgk/zdly/gzscfd/content/post_1333491.html",
+          "title": "广东省外事办·广州城市概况",
+          "date": null,
+          "type": "官方发布",
+          "note": "城市概况当前面积，未注明2025年末。"
+        }
       }
     },
     {
@@ -3677,6 +4942,61 @@
           "date": null,
           "type": "官方发布"
         }
+      },
+      "primaryIndustry": {
+        "value": 20.09,
+        "growth": 1.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_13036775.html",
+          "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 11020.06,
+        "growth": 7.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_13036775.html",
+          "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 19210.7,
+        "growth": 5.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_13036775.html",
+          "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 7733.14,
+        "growth": 2.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjfx/content/post_13036775.html",
+          "title": "2026年前三季度深圳经济运行情况-统计分析-深圳市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "area": {
+        "value": 1997.47,
+        "period": "2026年公布陆域面积",
+        "source": {
+          "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=3440228&via=pc",
+          "title": "深圳市人民政府·有关深圳及各区面积咨询答复",
+          "date": null,
+          "type": "官方发布",
+          "note": "不含深汕特别合作区。非2025年末口径。"
+        }
       }
     },
     {
@@ -3693,7 +5013,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 47.49,
+        "growth": 7.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhuhai.gov.cn/tjsj/tjzl/tjfx/content/post_3953545.html",
+          "title": "珠海市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1494.03,
+        "growth": 8.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhuhai.gov.cn/tjsj/tjzl/tjfx/content/post_3953545.html",
+          "title": "珠海市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2017.45,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhuhai.gov.cn/tjsj/tjzl/tjfx/content/post_3953545.html",
+          "title": "珠海市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 691.96,
+        "growth": -0.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.zhuhai.gov.cn/tjsj/tjzl/tjfx/content/post_3953545.html",
+          "title": "珠海市统计局网站",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "汕头市",
@@ -3849,7 +5213,52 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 237.27,
+        "growth": 5.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.huizhou.gov.cn/zwgk/tjxx/jjyxjk/content/post_5882102.html",
+          "title": "2026年前三季度惠州经济运行简况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 2535.82,
+        "growth": 4.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.huizhou.gov.cn/zwgk/tjxx/jjyxjk/content/post_5882102.html",
+          "title": "2026年前三季度惠州经济运行简况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1939.46,
+        "growth": 2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.huizhou.gov.cn/zwgk/tjxx/jjyxjk/content/post_5882102.html",
+          "title": "2026年前三季度惠州经济运行简况",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": null,
+        "growth": 0.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.huizhou.gov.cn/zwgk/tjxx/jjyxjk/content/post_5882102.html",
+          "title": "2026年前三季度惠州经济运行简况",
+          "date": null,
+          "type": "官方发布",
+          "note": "原发布仅列同比增速，绝对值未查到。"
+        }
+      }
     },
     {
       "name": "梅州市",
@@ -4300,13 +5709,76 @@
         "type": "官方数据转述"
       },
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 2153.5,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+          "title": "2025年成都市国民经济和社会发展统计公报（原文转发）",
+          "date": "2026-04-15",
+          "type": "官方数据转述"
+        }
+      },
       "perCapitaGdp": {
         "value": 115155,
         "period": "2025年全年",
         "source": {
           "url": "https://society.yunnan.cn/system/2026/04/15/033967387.shtml",
           "title": "云南网·2025年成都统计公报",
+          "date": "2026-04-15",
+          "type": "官方数据转述"
+        }
+      },
+      "primaryIndustry": {
+        "value": 405.2,
+        "growth": 3.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cnfin.com/hg-lb/detail/20261026/4486476_1.html",
+          "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
+          "date": "2026-10-26",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 5365.9,
+        "growth": 5.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cnfin.com/hg-lb/detail/20261026/4486476_1.html",
+          "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
+          "date": "2026-10-26",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 13650.8,
+        "growth": 4.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cnfin.com/hg-lb/detail/20261026/4486476_1.html",
+          "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
+          "date": "2026-10-26",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 8344.5,
+        "growth": 0.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.cnfin.com/hg-lb/detail/20261026/4486476_1.html",
+          "title": "新华财经 · 前三季度成都GDP同比增长5.0%（成都市统计局发布）",
+          "date": "2026-10-26",
+          "type": "官方数据转述"
+        }
+      },
+      "registeredPopulation": {
+        "value": 1637.3,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://finance.sina.com.cn/jjxw/2026-04-15/doc-inhupeis3814625.shtml",
+          "title": "2025年成都市国民经济和社会发展统计公报（原文转发）",
           "date": "2026-04-15",
           "type": "官方数据转述"
         }
@@ -5303,7 +6775,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 24.92,
+        "growth": 2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202610/9333fa5d1d754a63b2e7a567a0def016.shtml",
+          "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 983.29,
+        "growth": 3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202610/9333fa5d1d754a63b2e7a567a0def016.shtml",
+          "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 2589.34,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202610/9333fa5d1d754a63b2e7a567a0def016.shtml",
+          "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 844.59,
+        "growth": 2.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.wlmq.gov.cn/wlmqs/c119360/202610/9333fa5d1d754a63b2e7a567a0def016.shtml",
+          "title": "2026年前三季度乌鲁木齐市经济运行情况_统计分析_乌鲁木齐市人民政府",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "克拉玛依市",
