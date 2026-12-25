@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="EC Metro 东城地铁，东城项目的线路导视与路径规划界面">
+<link rel="canonical" href="https://ichiyotsu.github.io/ecg/ectrans/ecmetro/">
+<link rel="stylesheet" href="/ecg/ec.css">
+<title>EC Metro · 东城轨道交通</title>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+  <div class="mast-inner">
+    <button class="nav-trigger" type="button" aria-controls="site-drawer" aria-expanded="false" aria-label="打开左侧导航"><span aria-hidden="true">=</span></button>
+    <a class="wordmark" href="/ecg/ectrans/ecmetro/" aria-label="EC Metro 东城轨道交通首页"><span class="brand-en">EC Metro</span><span class="brand-cn">东城轨道交通</span></a>
+    <button class="profile-trigger" type="button" aria-label="个人中心" aria-controls="profile-dialog" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true"><circle cx="24" cy="15" r="8" stroke="currentColor" stroke-width="4.5"/><path d="M8 39v-3c0-7 7-12 16-12s16 5 16 12v3" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</header><dialog class="site-drawer" id="site-drawer" aria-labelledby="drawer-title"><div class="drawer-header"><strong id="drawer-title">导航</strong><button type="button" class="dialog-close" data-dialog-close aria-label="关闭导航" autofocus>×</button></div><nav class="drawer-links" aria-label="东城层级导航"><a href="/ecg/ectrans/"><span class="drawer-category">上一级门户</span><span>EC Trans · 东城出行</span></a><a href="/ecg/ectrans/ecmetro/" aria-current="page"><span class="drawer-category">当前门户</span><span>EC Metro · 东城轨道交通</span></a><a href="/ecdesign/" class="secondary"><span class="drawer-category">设计规范</span><span>EC Design · 导视设计</span></a> <a href="#guide"><span>关于此页面</span></a></nav></dialog><dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-title"><div class="drawer-header"><strong id="profile-title">个人中心</strong><button type="button" class="dialog-close" data-dialog-close aria-label="关闭个人中心" autofocus>×</button></div><p>个人中心暂未开放。</p></dialog><noscript><nav class="noscript-nav" aria-label="东城层级导航"><a href="/ecg/ectrans/">EC Trans · 东城出行</a><a href="/ecg/ectrans/ecmetro/">EC Metro · 东城轨道交通</a><a href="/ecdesign/">EC Design · 导视设计</a></nav></noscript>
+<main class="site-main" id="main"><a class="parent-back" href="/ecg/ectrans/">← 东城出行</a>
+  <section class="trip" aria-labelledby="trip-title">
+    <h1 id="trip-title">你想去哪儿?</h1>
+    <form id="route-form" class="route-form" autocomplete="off">
+      <div class="field"><label for="start">起始站</label><input id="start" name="start" required aria-describedby="route-hint"></div>
+      <div class="field"><label for="end">目的地</label><input id="end" name="end" required aria-describedby="route-hint"></div>
+      <button type="submit">规划路线</button>
+    </form>
+    <p id="route-hint" class="sr-only">尚未提供正式站点及线路数据，因此暂不能计算路径。</p>
+    <output id="route-result" class="result" role="status" aria-live="polite" hidden></output>
+    <noscript><p class="result">暂缺线路数据，路线规划不可用。</p></noscript>
+  </section>
+  <section class="operations" id="status" aria-labelledby="status-title">
+    <div class="operations-title"><h2 id="status-title">线路运行情况</h2><span class="illustrative">参考图所示状态 · 非实时信息</span></div>
+    <ul class="lines" aria-label="参考图所示线路状态">
+      <li class="line line8"><span class="swatch" aria-hidden="true"></span><span class="number" aria-label="8号线">8</span><span class="operating" aria-label="参考图中的正常运行标识">正常运行</span></li>
+      <li class="line line11"><span class="swatch" aria-hidden="true"></span><span class="number" aria-label="11号线">11</span><span class="operating" aria-label="参考图中的正常运行标识">正常运行</span></li>
+      <li class="line line41"><span class="swatch" aria-hidden="true"></span><span class="number" aria-label="41号线">41</span><span class="operating" aria-label="参考图中的正常运行标识">正常运行</span></li>
+    </ul>
+  </section>
+  <details id="guide" class="guide"><summary>关于线路信息</summary><p>线路编号及色标依据创作者提供的设计图。暂未提供站点、线路拓扑或实时运营数据，因此路线规划不会生成未经确认的结果。</p><a href="/ecg/ectrans/">综合出行</a> <a href="/ecdesign/">导视设计规范</a></details>
+</main>
+<footer>东城设计项目 · 非真实公共交通服务 · <a href="/">ichiyotsu.work</a></footer>
+<script src="/ecg/ectrans/ecmetro/route.js" defer></script>
+<script src="/ecg/ui.js" defer></script></body>
+</html>
