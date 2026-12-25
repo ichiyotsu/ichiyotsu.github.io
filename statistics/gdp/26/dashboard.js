@@ -8,7 +8,7 @@ function rankRows(rows,key){let r=0,last=null;const map=new Map();sortRows(rows,
 function filterRows(rows,q,p){q=q.trim().toLocaleLowerCase();return rows.filter(c=>(!p||c.province===p)&&(!q||(c.name+" "+c.province+" "+c.kind).toLocaleLowerCase().includes(q)))}
 function groups(rows){const map=new Map();for(const c of rows){let g=map.get(c.province)||{name:c.province,total:0,verified:0};g.total++;if(c.gdp!==null)g.verified++;map.set(c.province,g)}return [...map.values()].sort((a,b)=>collate.compare(a.name,b.name))}
 function csvEscape(value){let s=value==null?"":String(value);if(/^[=+@\-\t\r]/.test(s)&&typeof value!=="number")s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-function csv(rows,period,ranks){return "\uFEFF"+[["统计期","GDP排名","城市","省份","类型","GDP(亿元)","同比增长(%)","核实状态","来源类型","来源标题","来源日期","来源地址"],...rows.map(c=>[period,ranks.get(c.province+"|"+c.name)??"",c.name,c.province,c.kind,c.gdp,c.growth,c.gdp===null?missing:"已核实",c.source?.type,c.source?.title,c.source?.date,c.source?.url])].map(row=>row.map(csvEscape).join(",")).join("\r\n")}
+function csv(rows,period,ranks){return "\uFEFF"+[["统计期","GDP排名","城市","省份","类型","GDP(亿元)","同比增长(%)","核实状态","来源类型","来源标题","来源日期","来源地址","口径备注"],...rows.map(c=>[period,ranks.get(c.province+"|"+c.name)??"",c.name,c.province,c.kind,c.gdp,c.growth,c.gdp===null?missing:"已核实",c.source?.type,c.source?.title,c.source?.date,c.source?.url,c.source?.note])].map(row=>row.map(csvEscape).join(",")).join("\r\n")}
 const model={normalized,sortRows,rankRows,filterRows,groups,csv};if(typeof module!=="undefined"&&module.exports){module.exports=model;return}
 if(typeof document==="undefined")return;
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -36,7 +36,7 @@ function renderProvinces(){
 }
 function openDetails(c,button){
  opener=button;setText("dialog-title",c.name);setText("dialog-province",c.province+" · "+c.kind);setText("dialog-period",period());setText("dialog-gdp",value(c.gdp));setText("dialog-growth",percentage(c.growth));setText("dialog-rank",state.rank.get(key(c))??"—");
- let a=$("dialog-source");a.hidden=!c.source;a.removeAttribute("href");a.textContent="";if(c.source){a.href=c.source.url;a.textContent=c.source.title+" ↗"}setText("dialog-source-status",c.source?(c.source.type||"统计资料")+" · 来源已核实":"尚待核实来源");setText("dialog-date",c.source?(c.source.date?"发布日期："+c.source.date:"发布日期未核实"):"");
+ let a=$("dialog-source");a.hidden=!c.source;a.removeAttribute("href");a.textContent="";if(c.source){a.href=c.source.url;a.textContent=c.source.title+" ↗"}setText("dialog-source-status",c.source?(c.source.type||"统计资料")+" · 来源已核实":"尚待核实来源");setText("dialog-date",c.source?(c.source.date?"发布日期："+c.source.date:"发布日期未核实"):"");setText("dialog-note",c.source?.note?"口径备注："+c.source.note:"");$("dialog-note").hidden=!c.source?.note;
  const d=$("city-dialog");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");$("dialog-close").focus();
 }
 function closeDetails(){const d=$("city-dialog");if(typeof d.close==="function")d.close();else d.removeAttribute("open");opener?.focus()}
@@ -45,7 +45,7 @@ function renderRows(){
  setText("result-count","显示 "+Math.min(rows.length,state.limit)+" / "+rows.length+" 座城市 · "+(state.sort==="gdp"?"GDP":"增速")+"排名仅限本站已核实记录");$("reset").hidden=!state.query&&!state.province;$("more").hidden=rows.length<=state.limit;$("empty").hidden=rows.length>0;$("export").disabled=!rows.length;
  const out=document.createDocumentFragment();for(const c of rows.slice(0,state.limit)){
  const tr=el("tr");const rank=ranks.get(key(c));tr.append(el("td","gdp-rank"+(rank&&rank<=3?" gdp-rank-leading":""),rank??"—"));
- const name=el("td"),btn=el("button","gdp-city-link");btn.type="button";btn.append(el("strong","",c.name),el("small","",c.province+" · "+c.kind));btn.addEventListener("click",()=>openDetails(c,btn));name.append(btn);tr.append(name);
+ const name=el("td"),btn=el("button","gdp-city-link");btn.type="button";btn.append(el("strong","",c.name),el("small","",c.province+" · "+c.kind));if(c.source?.note)btn.append(el("small","",c.source.note));btn.addEventListener("click",()=>openDetails(c,btn));name.append(btn);tr.append(name);
  const g=el("td","gdp-numeric");g.append(el("span",c.gdp===null?"gdp-muted":"gdp-value",value(c.gdp)));if(c.gdp!==null&&max>0){const bar=el("div","gdp-bar"),fill=el("i");bar.setAttribute("aria-hidden","true");fill.style.width=(100*c.gdp/max)+"%";bar.append(fill);g.append(bar)}tr.append(g);
  const growth=el("td","gdp-numeric");growth.append(el("span",c.growth===null?"gdp-muted":c.growth>0?"gdp-growth-up":c.growth<0?"gdp-growth-down":"",percentage(c.growth)));tr.append(growth);
  const detail=el("td"),open=el("button","gdp-row-detail","›");open.type="button";open.setAttribute("aria-label","查看 "+c.name+" 详情");open.addEventListener("click",()=>openDetails(c,open));detail.append(open);tr.append(detail);out.append(tr)
@@ -54,7 +54,7 @@ function renderRows(){
 function render(){renderOverview();renderProvinces();renderRows()}
 async function loadData(){
  setText("load-status","正在读取数据文件…");$("retry").hidden=true;
- try{const result=await fetch("./data.json",{cache:"no-store"});if(!result.ok)throw Error("HTTP "+result.status);const d=await result.json();if(!d||!Array.isArray(d.cities)||!d.period)throw Error("Invalid dataset");state.dataset=d;prepare();render();setText("load-status","仅列入可核实的同统计期数据；待核实项目不计入排名。")}
+ try{const result=await fetch("./data.json",{cache:"no-store"});if(!result.ok)throw Error("HTTP "+result.status);const d=await result.json();if(!d||!Array.isArray(d.cities)||!d.period)throw Error("Invalid dataset");state.dataset=d;prepare();render();setText("load-status","仅列入可核实的同统计期数据；待核实项目不计入排名。本站排名不代表完整全国排名。");setText("coverage-note",d.coverageNote||"仅收录地级市与直辖市。");if(d.rosterSource&&validSource({url:d.rosterSource,title:"行政区划参考"})){$("roster-link").href=d.rosterSource;$("roster-link").hidden=false}}
  catch(e){setText("load-status","未能读取数据。请稍后重试，当前不显示推测数值。");$("retry").hidden=false;setText("result-count","数据读取失败");}
 }
 $("query").addEventListener("input",e=>{state.query=e.target.value;state.limit=50;if(state.dataset)renderRows()});
