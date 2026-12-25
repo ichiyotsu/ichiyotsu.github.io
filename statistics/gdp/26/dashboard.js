@@ -1,14 +1,14 @@
 (function(){
 "use strict";
 const missing="待核实", fmt=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:2}), collate=new Intl.Collator("zh-CN");
-function validSource(s){if(!s||!s.title||!/^\d{4}-\d{2}-\d{2}$/.test(s.date||""))return false;try {const u=new URL(s.url);return ["http:","https:"].includes(u.protocol)}catch{return false}}
+function validSource(s){if(!s||!s.title)return false;try {const u=new URL(s.url);return ["http:","https:"].includes(u.protocol)}catch{return false}}
 function normalized(dataset,annual){const seen=new Set();return (Array.isArray(dataset?.cities)?dataset.cities:[]).filter(c=>c&&typeof c.name==="string"&&typeof c.province==="string"&&["地级市","直辖市"].includes(c.kind)).filter(c=>{let k=c.province+"|"+c.name;if(seen.has(k))return false;seen.add(k);return true}).map(c=>{let rec=annual?(dataset.annualAvailable&&c.annual?c.annual:{}):c;let source=validSource(rec.source)?rec.source:null;return {name:c.name,province:c.province,kind:c.kind,gdp:source&&typeof rec.gdp==="number"&&Number.isFinite(rec.gdp)&&rec.gdp>=0?rec.gdp:null,growth:source&&typeof rec.growth==="number"&&Number.isFinite(rec.growth)?rec.growth:null,source}})}
 function sortRows(rows,key){return [...rows].sort((a,b)=>{let x=a[key],y=b[key];if(x===null&&y!==null)return 1;if(x!==null&&y===null)return -1;if(x!==null&&y!==null&&x!==y)return y-x;return collate.compare(a.province,b.province)||collate.compare(a.name,b.name)})}
 function rankRows(rows,key){let r=0,last=null;const map=new Map();sortRows(rows,key).filter(c=>c[key]!==null).forEach((c,i)=>{if(i===0||c[key]!==last)r=i+1;last=c[key];map.set(c.province+"|"+c.name,r)});return map}
 function filterRows(rows,q,p){q=q.trim().toLocaleLowerCase();return rows.filter(c=>(!p||c.province===p)&&(!q||(c.name+" "+c.province+" "+c.kind).toLocaleLowerCase().includes(q)))}
 function groups(rows){const map=new Map();for(const c of rows){let g=map.get(c.province)||{name:c.province,total:0,verified:0};g.total++;if(c.gdp!==null)g.verified++;map.set(c.province,g)}return [...map.values()].sort((a,b)=>collate.compare(a.name,b.name))}
 function csvEscape(value){let s=value==null?"":String(value);if(/^[=+@\-\t\r]/.test(s)&&typeof value!=="number")s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-function csv(rows,period,ranks){return "\uFEFF"+[["统计期","GDP排名","城市","省份","类型","GDP(亿元)","同比增长(%)","核实状态","来源标题","来源日期","来源地址"],...rows.map(c=>[period,ranks.get(c.province+"|"+c.name)??"",c.name,c.province,c.kind,c.gdp,c.growth,c.gdp===null?missing:"已核实",c.source?.title,c.source?.date,c.source?.url])].map(row=>row.map(csvEscape).join(",")).join("\r\n")}
+function csv(rows,period,ranks){return "\uFEFF"+[["统计期","GDP排名","城市","省份","类型","GDP(亿元)","同比增长(%)","核实状态","来源类型","来源标题","来源日期","来源地址"],...rows.map(c=>[period,ranks.get(c.province+"|"+c.name)??"",c.name,c.province,c.kind,c.gdp,c.growth,c.gdp===null?missing:"已核实",c.source?.type,c.source?.title,c.source?.date,c.source?.url])].map(row=>row.map(csvEscape).join(",")).join("\r\n")}
 const model={normalized,sortRows,rankRows,filterRows,groups,csv};if(typeof module!=="undefined"&&module.exports){module.exports=model;return}
 if(typeof document==="undefined")return;
 const $=id=>document.getElementById(id);const el=(tag,cls,text)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -36,13 +36,13 @@ function renderProvinces(){
 }
 function openDetails(c,button){
  opener=button;setText("dialog-title",c.name);setText("dialog-province",c.province+" · "+c.kind);setText("dialog-period",period());setText("dialog-gdp",value(c.gdp));setText("dialog-growth",percentage(c.growth));setText("dialog-rank",state.rank.get(key(c))??"—");
- let a=$("dialog-source");a.hidden=!c.source;a.removeAttribute("href");a.textContent="";if(c.source){a.href=c.source.url;a.textContent=c.source.title+" ↗"}setText("dialog-source-status",c.source?"原始统计资料":"尚待核实来源");setText("dialog-date",c.source?"发布日期："+c.source.date:"");
+ let a=$("dialog-source");a.hidden=!c.source;a.removeAttribute("href");a.textContent="";if(c.source){a.href=c.source.url;a.textContent=c.source.title+" ↗"}setText("dialog-source-status",c.source?(c.source.type||"统计资料")+" · 来源已核实":"尚待核实来源");setText("dialog-date",c.source?(c.source.date?"发布日期："+c.source.date:"发布日期未核实"):"");
  const d=$("city-dialog");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");$("dialog-close").focus();
 }
 function closeDetails(){const d=$("city-dialog");if(typeof d.close==="function")d.close();else d.removeAttribute("open");opener?.focus()}
 function renderRows(){
  const rows=sortRows(filterRows(state.rows,state.query,state.province),state.sort);state.visible=rows;const ranks=state.sort==="gdp"?state.rank:rankRows(state.rows,"growth");const max=sortRows(state.rows,"gdp")[0]?.gdp||0;
- setText("result-count","显示 "+Math.min(rows.length,state.limit)+" / "+rows.length+" 座城市 · "+(state.sort==="gdp"?"GDP":"增速")+"排名为全站已核实名次");$("reset").hidden=!state.query&&!state.province;$("more").hidden=rows.length<=state.limit;$("empty").hidden=rows.length>0;$("export").disabled=!rows.length;
+ setText("result-count","显示 "+Math.min(rows.length,state.limit)+" / "+rows.length+" 座城市 · "+(state.sort==="gdp"?"GDP":"增速")+"排名仅限本站已核实记录");$("reset").hidden=!state.query&&!state.province;$("more").hidden=rows.length<=state.limit;$("empty").hidden=rows.length>0;$("export").disabled=!rows.length;
  const out=document.createDocumentFragment();for(const c of rows.slice(0,state.limit)){
  const tr=el("tr");const rank=ranks.get(key(c));tr.append(el("td","gdp-rank"+(rank&&rank<=3?" gdp-rank-leading":""),rank??"—"));
  const name=el("td"),btn=el("button","gdp-city-link");btn.type="button";btn.append(el("strong","",c.name),el("small","",c.province+" · "+c.kind));btn.addEventListener("click",()=>openDetails(c,btn));name.append(btn);tr.append(name);
