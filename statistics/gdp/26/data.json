@@ -1090,7 +1090,16 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 988.7,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.ljjgdj.gov.cn/system/202607/131221.html",
+          "title": "哈尔滨概况",
+          "date": "2026-07-20",
+          "type": "官方数据转述"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -1205,7 +1214,16 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 119,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.heihe.gov.cn/hhs/c103137/202604/c11_352062.shtml",
+          "title": "2025年黑河市国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
       "perCapitaGdp": null
     },
     {
