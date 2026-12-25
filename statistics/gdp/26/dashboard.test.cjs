@@ -20,3 +20,15 @@ assert.equal(M.normalized(ds,true).filter(c=>c.gdp!==null).length,0);
 const text=M.csv(rows,ds.period,M.rankRows(rows,"gdp"));assert.ok(text.startsWith("\uFEFF"));
 assert.ok(text.includes('"待核实"'));assert.ok(!text.includes('javascript:'));assert.ok(!text.includes('"999"'));
 console.log("GDP data tests pass");
+
+const refs={url:"https://example.com/stats",title:"Fixture references",date:null};
+const metrics={period:"2026年前三季度",annualAvailable:false,cities:[
+{name:"甲市",province:"甲省",kind:"地级市",gdp:100,growth:4,source:refs,previousGdp:{value:95.02,period:"2025年前三季度",source:refs},population:{value:50,period:"2025年末常住人口",source:refs},perCapitaGdp:{value:15000,period:"2025年全年",source:refs}},
+{name:"乙市",province:"甲省",kind:"地级市",gdp:120,growth:3,source:refs,previousGdp:{value:90,period:"2025年全年",source:refs}},
+{name:"丙市",province:"甲省",kind:"地级市",gdp:50,growth:-1,source:refs,previousGdp:{value:60,period:"2025年前三季度",source:refs}}
+]}; const mr=M.normalized(metrics,false);
+assert.equal(mr[0].increment,4.98);assert.equal(mr[1].increment,null);assert.equal(mr[2].increment,-10);
+assert.equal(mr[0].population,50);assert.equal(mr[0].perCapitaGdp,15000);
+const annualRows=M.normalized(metrics,true);assert.equal(annualRows[0].gdp,null);assert.equal(annualRows[0].increment,null);assert.equal(annualRows[0].population,50);
+assert.deepEqual([...M.rankRows(mr,"increment").values()],[1,2]);assert.ok(M.csv(mr,metrics.period,M.rankRows(mr,"gdp")).includes("2025年末常住人口"));
+console.log("GDP metrics tests pass");
