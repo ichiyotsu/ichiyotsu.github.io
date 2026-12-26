@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -1429,7 +1429,17 @@
           "type": "官方数据转述"
         }
       },
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "area": {
+        "value": 53100,
+        "period": "2026年7月披露的全市土地面积",
+        "source": {
+          "url": "https://www.ljjgdj.gov.cn/system/202607/131221.html",
+          "title": "龙江机关党建：哈尔滨概况（来源哈尔滨市人民政府网）",
+          "date": "2026-07-20",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "齐齐哈尔市",
@@ -4494,7 +4504,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 146.3,
+        "growth": 3.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuchang.gov.cn/xcsrmzfsjfb/037002/20261026/8df360f7-c67f-4cd7-b56c-c1edb218e3d9.html",
+          "title": "许昌市人民政府：2026年前三季度全市主要经济指标运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1264.3,
+        "growth": 5.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuchang.gov.cn/xcsrmzfsjfb/037002/20261026/8df360f7-c67f-4cd7-b56c-c1edb218e3d9.html",
+          "title": "许昌市人民政府：2026年前三季度全市主要经济指标运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1469.3,
+        "growth": 6.5,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuchang.gov.cn/xcsrmzfsjfb/037002/20261026/8df360f7-c67f-4cd7-b56c-c1edb218e3d9.html",
+          "title": "许昌市人民政府：2026年前三季度全市主要经济指标运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 1426.1,
+        "growth": 3.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.xuchang.gov.cn/xcsrmzfsjfb/037002/20261026/8df360f7-c67f-4cd7-b56c-c1edb218e3d9.html",
+          "title": "许昌市人民政府：2026年前三季度全市主要经济指标运行情况",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "漯河市",
@@ -4796,8 +4850,27 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 390.06,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.yichang.gov.cn/content-4281-1004066-1.html",
+          "title": "宜昌市人民政府：人口（宜昌市统计局）",
+          "date": "2026-04-24",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": null,
+      "registeredPopulation": {
+        "value": 377.23,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.yichang.gov.cn/content-4281-1004066-1.html",
+          "title": "宜昌市人民政府：人口（宜昌市统计局）",
+          "date": "2026-04-24",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "襄阳市",
@@ -4807,8 +4880,36 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 525.12,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202606/P020260629418775557072.docx",
+          "title": "襄阳市2025年国民经济和社会发展统计公报（官方原始文档）",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 116000,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202606/P020260629418775557072.docx",
+          "title": "襄阳市2025年国民经济和社会发展统计公报（官方原始文档）",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 569.22,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202606/P020260629418775557072.docx",
+          "title": "襄阳市2025年国民经济和社会发展统计公报（官方原始文档）",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "鄂州市",
@@ -4834,8 +4935,26 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 253.43,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508382115886698.doc",
+          "title": "2025年荆门市国民经济和社会发展统计公报（官方原始文档）",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 102350,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508382115886698.doc",
+          "title": "2025年荆门市国民经济和社会发展统计公报（官方原始文档）",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "孝感市",
@@ -4856,8 +4975,26 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 508.29,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508383487119307.pdf",
+          "title": "荆州市2025年国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 72745,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.hubei.gov.cn/tjsj/tjgb/ndtjgb/sztjgb/202605/P020260508383487119307.pdf",
+          "title": "荆州市2025年国民经济和社会发展统计公报",
+          "date": null,
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "黄冈市",
@@ -6263,12 +6400,54 @@
       "name": "南宁市",
       "province": "广西壮族自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 4787.87,
+      "growth": 1.5,
+      "source": {
+        "url": "https://hao.cnyes.com/post/277241",
+        "title": "北风窗转载城市财经：南宁市统计局披露2026年前三季度GDP与三次产业数据",
+        "date": "2026-11-10",
+        "type": "官方数据转述",
+        "note": "正文明确引述南宁统计局；与聚汇统计局数据转述交叉核对，原官方页面尚待核实。"
+      },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 367.05,
+        "growth": 0.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://hao.cnyes.com/post/277241",
+          "title": "北风窗转载城市财经：南宁市统计局披露2026年前三季度GDP与三次产业数据",
+          "date": "2026-11-10",
+          "type": "官方数据转述",
+          "note": "正文明确引述南宁统计局；与聚汇统计局数据转述交叉核对，原官方页面尚待核实。"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 917.53,
+        "growth": -3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://hao.cnyes.com/post/277241",
+          "title": "北风窗转载城市财经：南宁市统计局披露2026年前三季度GDP与三次产业数据",
+          "date": "2026-11-10",
+          "type": "官方数据转述",
+          "note": "正文明确引述南宁统计局；与聚汇统计局数据转述交叉核对，原官方页面尚待核实。"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 3503.28,
+        "growth": 2.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://hao.cnyes.com/post/277241",
+          "title": "北风窗转载城市财经：南宁市统计局披露2026年前三季度GDP与三次产业数据",
+          "date": "2026-11-10",
+          "type": "官方数据转述",
+          "note": "正文明确引述南宁统计局；与聚汇统计局数据转述交叉核对，原官方页面尚待核实。"
+        }
+      }
     },
     {
       "name": "柳州市",
@@ -6964,12 +7143,64 @@
       "name": "曲靖市",
       "province": "云南省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 2679.34,
+      "growth": 2,
+      "source": {
+        "url": "https://yn.people.com.cn/GB/404179/406267/index.html",
+        "title": "人民网云南频道·曲靖经开区：前三季度曲靖市经济运行情况",
+        "date": null,
+        "type": "官方数据转述",
+        "note": "人民网曲靖经开区频道刊载全市经济运行数据；与公开数据索引交叉核对，频道未注明具体发布日。"
+      },
+      "previousGdp": {
+        "value": 2590.62,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://qeda.qj.gov.cn/html/2025/tjxx_1102/17578.html",
+          "title": "曲靖市统计局、国家统计局曲靖调查队：前三季度曲靖市经济运行情况",
+          "date": "2025-11-02",
+          "type": "官方发布",
+          "note": "2025年初步核算公开值；历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 269.78,
+        "growth": 0,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://yn.people.com.cn/GB/404179/406267/index.html",
+          "title": "人民网云南频道·曲靖经开区：前三季度曲靖市经济运行情况",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "人民网曲靖经开区频道刊载全市经济运行数据；与公开数据索引交叉核对，频道未注明具体发布日。"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 922.29,
+        "growth": -1.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://yn.people.com.cn/GB/404179/406267/index.html",
+          "title": "人民网云南频道·曲靖经开区：前三季度曲靖市经济运行情况",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "人民网曲靖经开区频道刊载全市经济运行数据；与公开数据索引交叉核对，频道未注明具体发布日。"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1487.28,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://yn.people.com.cn/GB/404179/406267/index.html",
+          "title": "人民网云南频道·曲靖经开区：前三季度曲靖市经济运行情况",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "人民网曲靖经开区频道刊载全市经济运行数据；与公开数据索引交叉核对，频道未注明具体发布日。"
+        }
+      }
     },
     {
       "name": "玉溪市",
