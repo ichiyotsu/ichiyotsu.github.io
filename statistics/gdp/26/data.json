@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -7795,8 +7795,26 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 294.26,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+          "title": "银川市统计局、国家统计局银川调查队：银川市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-27",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 103579,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/stjj/xxgkml_2517/tjxx_7670/tjgb_7671/202604/t20260427_5226142.html",
+          "title": "银川市统计局、国家统计局银川调查队：银川市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-27",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "石嘴山市",
@@ -7806,8 +7824,28 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 73.58,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1776862328-P020260421351993775414.pdf",
+          "title": "石嘴山市统计局、国家统计局石嘴山调查队：石嘴山市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-15",
+          "type": "官方数据转述",
+          "note": "核对统计公报原始PDF镜像，第1、2页；政府发布页：https://shizuishan.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/202604/t20260421_5222000.html。"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 78612,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/04/1776862328-P020260421351993775414.pdf",
+          "title": "石嘴山市统计局、国家统计局石嘴山调查队：石嘴山市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-15",
+          "type": "官方数据转述",
+          "note": "核对统计公报原始PDF镜像，第1、2页；政府发布页：https://shizuishan.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/202604/t20260421_5222000.html。"
+        }
+      }
     },
     {
       "name": "吴忠市",
@@ -7817,8 +7855,36 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 141.85,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://wuzhong.gov.cn/tjsj/tjgb_42038/202605/t20260507_5233509.html",
+          "title": "吴忠市统计局：吴忠市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 67871,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://wuzhong.gov.cn/tjsj/tjgb_42038/202605/t20260507_5233509.html",
+          "title": "吴忠市统计局：吴忠市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 144.31,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://wuzhong.gov.cn/tjsj/tjgb_42038/202605/t20260507_5233509.html",
+          "title": "吴忠市统计局：吴忠市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-07",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "固原市",
@@ -7828,19 +7894,121 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 113.38,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://m.sohu.com/a/1020401329_121106869",
+          "title": "固原市统计局、国家统计局固原调查队：固原市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-09",
+          "type": "官方数据转述",
+          "note": "固原统计发布全文转载，初步核算。"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 42915,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://m.sohu.com/a/1020401329_121106869",
+          "title": "固原市统计局、国家统计局固原调查队：固原市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-09",
+          "type": "官方数据转述",
+          "note": "固原统计发布全文转载，初步核算。"
+        }
+      }
     },
     {
       "name": "中卫市",
       "province": "宁夏回族自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
+      "gdp": 511.8,
+      "growth": 7.1,
+      "source": {
+        "url": "https://m.sohu.com/a/1095094807_362042",
+        "title": "央广网：中卫市2026年前三季度经济运行情况暨重大项目建设情况新闻发布会报道",
+        "date": "2026-10-30",
+        "type": "官方数据转述",
+        "note": "发布会数据，市统计局负责人在场说明；总量及产业按发布稿保留一位小数。中国日报网同场报道数据一致。"
+      },
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 108.93,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.nxzw.gov.cn/zwgk/bmxxgkml/stjj/fdzdgknr_50012/tjjtjgb/202604/P020260430601291471515.pdf",
+          "title": "中卫市统计局、国家统计局中卫调查队：中卫市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 58398,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.nxzw.gov.cn/zwgk/bmxxgkml/stjj/fdzdgknr_50012/tjjtjgb/202604/P020260430601291471515.pdf",
+          "title": "中卫市统计局、国家统计局中卫调查队：中卫市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      },
+      "primaryIndustry": {
+        "value": 67.1,
+        "growth": 5.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://m.sohu.com/a/1095094807_362042",
+          "title": "央广网：中卫市2026年前三季度经济运行情况暨重大项目建设情况新闻发布会报道",
+          "date": "2026-10-30",
+          "type": "官方数据转述",
+          "note": "发布会数据，市统计局负责人在场说明；总量及产业按发布稿保留一位小数。中国日报网同场报道数据一致。"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 181.3,
+        "growth": 9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://m.sohu.com/a/1095094807_362042",
+          "title": "央广网：中卫市2026年前三季度经济运行情况暨重大项目建设情况新闻发布会报道",
+          "date": "2026-10-30",
+          "type": "官方数据转述",
+          "note": "发布会数据，市统计局负责人在场说明；总量及产业按发布稿保留一位小数。中国日报网同场报道数据一致。"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 263.4,
+        "growth": 6.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://m.sohu.com/a/1095094807_362042",
+          "title": "央广网：中卫市2026年前三季度经济运行情况暨重大项目建设情况新闻发布会报道",
+          "date": "2026-10-30",
+          "type": "官方数据转述",
+          "note": "发布会数据，市统计局负责人在场说明；总量及产业按发布稿保留一位小数。中国日报网同场报道数据一致。"
+        }
+      },
+      "retailSales": {
+        "value": 112.7,
+        "growth": 0.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://m.sohu.com/a/1095094807_362042",
+          "title": "央广网：中卫市2026年前三季度经济运行情况暨重大项目建设情况新闻发布会报道",
+          "date": "2026-10-30",
+          "type": "官方数据转述",
+          "note": "发布会数据，市统计局负责人在场说明；总量及产业按发布稿保留一位小数。中国日报网同场报道数据一致。"
+        }
+      },
+      "registeredPopulation": {
+        "value": 121.74,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.nxzw.gov.cn/zwgk/bmxxgkml/stjj/fdzdgknr_50012/tjjtjgb/202604/P020260430601291471515.pdf",
+          "title": "中卫市统计局、国家统计局中卫调查队：中卫市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "乌鲁木齐市",
