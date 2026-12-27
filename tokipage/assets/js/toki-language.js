@@ -1,6 +1,18 @@
 (() => {
  "use strict";
  const dictionary = new Map(Object.entries({
+ "测试预览": "Test preview",
+ "TokiCanvas Test.2 测试预览 · TokiPage": "TokiCanvas Test.2 preview · TokiPage",
+ "更多页面采用 Codesign，保留顶栏渐进模糊，并优化推荐加载。": "More screens adopt Codesign, keeping the progressive header blur and improving recommendation loading.",
+ "更一致的界面": "A more consistent interface",
+ "按钮、筛选栏、设置行、输入框和弹窗统一遵循 Codesign；顶栏原有渐进模糊保留，边距、圆角和动效更加一致。": "Buttons, filters, settings rows, inputs and dialogs follow Codesign while retaining the existing progressive header blur, with more consistent spacing, corners and motion.",
+ "更稳定的推荐与分页": "More reliable recommendations and pagination",
+ "插画、漫画、小说推荐支持取消过期请求、去重与防止循环翻页；刷新失败时保留已有内容，账号切换不混用旧结果。": "Artwork, manga and novel recommendations cancel stale requests, remove duplicates and prevent pagination loops. Failed refreshes retain existing content, and account switches isolate old results.",
+ "从 Test.1 升级": "Upgrade from Test.1",
+ "原应用包名和签名保持一致，Test.1 可直接覆盖安装 Test.2，无需卸载。Android 13 及以上。": "The application ID and signing certificate are unchanged. Install Test.2 over Test.1 without uninstalling. Android 13 and above.",
+ "测试版说明": "Preview notes",
+ "Android 构建、JVM 单元测试及签名校验已通过。真机界面、实际登录和在线功能仍待验收，本次不是正式版。": "The Android build, JVM unit tests and signing verification passed. On-device visuals, actual login and online features still need acceptance testing. This is not a stable release.",
+ "下载测试版": "Download the preview",
  "悬浮界面、搜索和播放器更顺手；本次需一次性签名迁移。": "Floating controls, search, and playback refinements; this upgrade requires a one-time signing migration.",
  "新增 Canva Sans 六款字重与样式，修复应用内更新安装。": "Six Canva Sans styles and a fix for in-app update installation.",
  "多模型 AI 对话客户端，正式版即将推出。": "A multi-model AI chat client; the stable release is coming soon.",
