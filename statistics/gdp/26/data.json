@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -2846,7 +2846,51 @@
         }
       },
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 61.65,
+        "growth": 3.8,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/58059438.html",
+          "title": "2026年前三季度淮北市经济运行情况",
+          "date": "2026-10-28",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 405.57,
+        "growth": 2.9,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/58059438.html",
+          "title": "2026年前三季度淮北市经济运行情况",
+          "date": "2026-10-28",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 659.23,
+        "growth": 4.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/58059438.html",
+          "title": "2026年前三季度淮北市经济运行情况",
+          "date": "2026-10-28",
+          "type": "官方发布"
+        }
+      },
+      "retailSales": {
+        "value": 405.5,
+        "growth": 1.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/xwzx/tjxx/58059438.html",
+          "title": "2026年前三季度淮北市经济运行情况",
+          "date": "2026-10-28",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "铜陵市",
@@ -5432,6 +5476,17 @@
           "date": null,
           "type": "官方发布"
         }
+      },
+      "retailSales": {
+        "value": 842.65,
+        "growth": 1.4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031003/202611/053f31e331114c708dde4b62aa8a6855.shtml",
+          "title": "2026年前三季度全市经济运行简析（永州市统计局）",
+          "date": "2026-11-05",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -7784,8 +7839,28 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 131.58,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.huzhu.gov.cn/__local/8/9A/00/E0D6C0B98B4F853727B5C89DAA8_C1E43E09_AF228.pdf?e=.pdf",
+          "title": "海东市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-20",
+          "type": "官方发布",
+          "note": "海东市统计局、国家统计局海东调查队署名日期；政府网站公报PDF。"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 46572,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.huzhu.gov.cn/__local/8/9A/00/E0D6C0B98B4F853727B5C89DAA8_C1E43E09_AF228.pdf?e=.pdf",
+          "title": "海东市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-20",
+          "type": "官方发布",
+          "note": "海东市统计局、国家统计局海东调查队署名日期；政府网站公报PDF。"
+        }
+      }
     },
     {
       "name": "银川市",
@@ -8088,7 +8163,17 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 49.59,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://szb.kelamayi.com.cn/html/2026-05/19/content_1516_343187.htm",
+          "title": "克拉玛依市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-19",
+          "type": "官方发布",
+          "note": "克拉玛依市统计局署名公报，克拉玛依日报刊载。"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -8099,8 +8184,28 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 70.15,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.tlfw.net/sy/gsgg/202604/t20260424_34146493.html",
+          "title": "吐鲁番市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-24",
+          "type": "官方发布",
+          "note": "吐鲁番市融媒体中心刊载公报原文。"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 95463,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.tlfw.net/sy/gsgg/202604/t20260424_34146493.html",
+          "title": "吐鲁番市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-24",
+          "type": "官方发布",
+          "note": "吐鲁番市融媒体中心刊载公报原文。"
+        }
+      }
     },
     {
       "name": "哈密市",
