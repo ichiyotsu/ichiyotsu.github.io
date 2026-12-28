@@ -1,6 +1,15 @@
 (() => {
  "use strict";
  const dictionary = new Map(Object.entries({
+ "TokiCanvas Test.3 测试预览 · TokiPage": "TokiCanvas Test.3 preview · TokiPage",
+ "统一悬浮标题与设置布局，减少重复图像加载。": "Consistent floating headers and settings, with less redundant image loading.",
+ "页面设计更统一": "A more consistent page design",
+ "统一主页面与二级页面的标题、导航、按钮及设置布局，保留原有渐进模糊，并增强深色筛选态对比。": "Main and secondary screens share consistent headers, navigation, buttons and settings, retaining progressive blur and increasing dark-mode filter contrast.",
+ "更轻量的图像加载": "Lighter image loading",
+ "漫画原图与翻译图按需互斥加载；封面优先，辅助取色合并重复请求、限制并发并支持取消。": "Manga originals and translated images load as needed rather than in parallel. Covers take priority; auxiliary color extraction coalesces duplicate requests, limits concurrency and supports cancellation.",
+ "从 Test.1 或 Test.2 升级": "Upgrade from Test.1 or Test.2",
+ "原应用包名和签名保持一致，可直接覆盖安装 Test.3，无需卸载。Android 13 及以上。": "The application ID and signing certificate are unchanged. Install Test.3 over the previous preview without uninstalling. Android 13 and above.",
+ "418 项 JVM 单元测试、Android 构建及签名校验通过。真机界面、帧率、功耗和实际账号登录仍待验收，本次不是正式版。": "All 418 JVM tests, the Android build and signing verification passed. On-device visuals, frame rate, power use and live account login still need acceptance testing. This is not a stable release.",
  "测试预览": "Test preview",
  "TokiCanvas Test.2 测试预览 · TokiPage": "TokiCanvas Test.2 preview · TokiPage",
  "更多页面采用 Codesign，保留顶栏渐进模糊，并优化推荐加载。": "More screens adopt Codesign, keeping the progressive header blur and improving recommendation loading.",
