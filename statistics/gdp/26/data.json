@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -2890,6 +2890,17 @@
           "date": "2026-10-28",
           "type": "官方发布"
         }
+      },
+      "registeredPopulation": {
+        "value": 215.3995,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://tj.huaibei.gov.cn/group3/M00/07/1C/CqETMmqovAWAL0KiAAnZ0G61zac858.pdf#page=3",
+          "title": "淮北市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-22",
+          "type": "官方发布",
+          "note": "表一：2153995人，换算为万人。"
+        }
       }
     },
     {
@@ -5357,8 +5368,26 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 493.27,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/yys_1/202605/t20260528_33988285.html",
+          "title": "岳阳市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-28",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 108604,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/yys_1/202605/t20260528_33988285.html",
+          "title": "岳阳市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-28",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "常德市",
@@ -5405,8 +5434,26 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 369.19,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/yiys_1/202605/t20260512_33975330.html",
+          "title": "益阳市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 64128,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.hunan.gov.cn/hntj/tjfx/tjgb/szgb/yiys_1/202605/t20260512_33975330.html",
+          "title": "益阳市2025年国民经济和社会发展统计公报",
+          "date": "2026-04-30",
+          "type": "官方发布"
+        }
+      }
     },
     {
       "name": "郴州市",
@@ -5442,8 +5489,26 @@
           "note": "上年公开核算数；后续修订可能影响名义增量。"
         }
       },
-      "population": null,
-      "perCapitaGdp": null,
+      "population": {
+        "value": 494.86,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031005/202605/708ccb01b4e44f00b52a57f560f753c6.shtml",
+          "title": "永州市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-20",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 56778,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://tjj.yzcity.gov.cn/tjj/031005/202605/708ccb01b4e44f00b52a57f560f753c6.shtml",
+          "title": "永州市2025年国民经济和社会发展统计公报",
+          "date": "2026-05-20",
+          "type": "官方发布"
+        }
+      },
       "primaryIndustry": {
         "value": 308.17,
         "growth": 3.7,
@@ -8180,10 +8245,25 @@
       "name": "吐鲁番市",
       "province": "新疆维吾尔自治区",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
+      "gdp": 472.01,
+      "growth": 1.5,
+      "source": {
+        "url": "https://www.tlf.gov.cn/tlfs/c106274/202610/aebf8d97d9264d80a43c6dcde3494c75.shtml",
+        "title": "2026年前三季度吐鲁番市经济运行情况",
+        "date": "2026-10-23",
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 485.9,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.tlf.gov.cn/tlfs/c106274/202511/4f7a8165821a40db95eb2687d1d469e6.shtml",
+          "title": "2025年前三季度吐鲁番市经济运行情况",
+          "date": "2025-11-03",
+          "type": "官方发布",
+          "note": "上年公开现价核算数；历史修订可能影响名义增量。"
+        }
+      },
       "population": {
         "value": 70.15,
         "period": "2025年末常住人口",
@@ -8204,6 +8284,17 @@
           "date": "2026-04-24",
           "type": "官方发布",
           "note": "吐鲁番市融媒体中心刊载公报原文。"
+        }
+      },
+      "retailSales": {
+        "value": 46.6,
+        "growth": -1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.tlf.gov.cn/tlfs/c106274/202610/aebf8d97d9264d80a43c6dcde3494c75.shtml",
+          "title": "2026年前三季度吐鲁番市经济运行情况",
+          "date": "2026-10-23",
+          "type": "官方发布"
         }
       }
     },
