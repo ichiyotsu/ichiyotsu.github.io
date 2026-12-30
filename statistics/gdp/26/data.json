@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -542,12 +542,99 @@
       "name": "廊坊市",
       "province": "河北省",
       "kind": "地级市",
-      "gdp": null,
-      "growth": null,
-      "source": null,
-      "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "gdp": 2920.3,
+      "growth": 3.6,
+      "source": {
+        "url": "https://fgw.lf.gov.cn/Item/8173.aspx",
+        "title": "廊坊市发改委·2026年1—9月份全市国民经济运行综述",
+        "date": "2026-10-26",
+        "type": "官方发布"
+      },
+      "previousGdp": {
+        "value": 2821.7,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://fgw.lf.gov.cn/Item/7585.aspx",
+          "title": "廊坊市发改委·2025年1—9月份全市国民经济运行综述",
+          "date": "2025-11-24",
+          "type": "官方发布",
+          "note": "使用上年公开同期现价值，历史修订可能影响名义增量。"
+        }
+      },
+      "population": {
+        "value": 544.66,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.lf.gov.cn/Category_79/Index.aspx",
+          "title": "廊坊市人民政府·城市综述",
+          "date": "2026-06-27",
+          "type": "官方发布"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 74030,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://www.lf.gov.cn/Category_79/Index.aspx",
+          "title": "廊坊市人民政府·城市综述",
+          "date": "2026-06-27",
+          "type": "官方发布"
+        }
+      },
+      "primaryIndustry": {
+        "value": 166.1,
+        "growth": 2.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://fgw.lf.gov.cn/Item/8173.aspx",
+          "title": "廊坊市发改委·2026年1—9月份全市国民经济运行综述",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 808.2,
+        "growth": 2.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://fgw.lf.gov.cn/Item/8173.aspx",
+          "title": "廊坊市发改委·2026年1—9月份全市国民经济运行综述",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1946,
+        "growth": 4,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://fgw.lf.gov.cn/Item/8173.aspx",
+          "title": "廊坊市发改委·2026年1—9月份全市国民经济运行综述",
+          "date": "2026-10-26",
+          "type": "官方发布"
+        }
+      },
+      "registeredPopulation": {
+        "value": 491.4,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.lf.gov.cn/Category_79/Index.aspx",
+          "title": "廊坊市人民政府·城市综述",
+          "date": "2026-06-27",
+          "type": "官方发布"
+        }
+      },
+      "area": {
+        "value": 6419,
+        "period": "2026年6月披露的市域面积",
+        "source": {
+          "url": "https://www.lf.gov.cn/Category_79/Index.aspx",
+          "title": "廊坊市人民政府·城市综述",
+          "date": "2026-06-27",
+          "type": "官方发布",
+          "note": "官网城市综述披露面积，未明确为2025年末。"
+        }
+      }
     },
     {
       "name": "衡水市",
@@ -2799,7 +2886,16 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 300,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjj.huainan.gov.cn/zxfbyjd/551865247.html",
+          "title": "淮南市2025年国民经济和社会发展统计公报",
+          "date": "2026-07-10",
+          "type": "官方发布"
+        }
+      },
       "perCapitaGdp": {
         "value": 58154,
         "period": "2025年全年",
