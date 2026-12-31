@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -462,7 +462,17 @@
       "gdp": null,
       "growth": null,
       "source": null,
-      "previousGdp": null,
+      "previousGdp": {
+        "value": 1635.3,
+        "period": "2025年前三季度",
+        "source": {
+          "url": "https://www.stats.gov.cn/zs/tjwh/tjkw/tjqk/zgxxb/202510/P020251030349654436874.pdf#page=1",
+          "title": "中国信息报：秦皇岛前三季度经济呈平稳态势",
+          "date": "2025-10-30",
+          "type": "官方数据转述",
+          "note": "国家统计局网站刊载中国信息报，地区生产总值统一核算结果；上年公开现价值，历史修订可能影响名义增量。"
+        }
+      },
       "population": null,
       "perCapitaGdp": null
     },
@@ -474,8 +484,28 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 916.68,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://m.sohu.com/a/1035350727_121106842/",
+          "title": "邯郸市统计局、国家统计局邯郸调查队：邯郸市2025年国民经济和社会发展统计公报",
+          "date": "2026-06-10",
+          "type": "官方数据转述",
+          "note": "邯郸统计发布的公报全文，2026-06-11转载，原公报署名6月10日。"
+        }
+      },
+      "perCapitaGdp": {
+        "value": 53628,
+        "period": "2025年全年",
+        "source": {
+          "url": "https://m.sohu.com/a/1035350727_121106842/",
+          "title": "邯郸市统计局、国家统计局邯郸调查队：邯郸市2025年国民经济和社会发展统计公报",
+          "date": "2026-06-10",
+          "type": "官方数据转述",
+          "note": "邯郸统计发布的公报全文，2026-06-11转载，原公报署名6月10日。"
+        }
+      }
     },
     {
       "name": "邢台市",
