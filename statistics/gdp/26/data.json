@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -3923,8 +3923,29 @@
           "note": "按上年公开初步/核算值与本站本期现价总量相减；历史修订可能影响名义增量。"
         }
       },
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 460.64,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.tjnjdata.com/tjgbimg/2026/doc_69d4a9fb40b23975bdc7abd6_a638ca10b9c6a0ca4e54246140e73599.pdf#page=15",
+          "title": "淄博市统计局：2025年淄博市国民经济和社会发展统计公报（PDF转载）",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "公报第15页；常住人口及户籍人口均为2025年末数。原发布页 https://tj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13077_n_1605682680.3204/doc_69d4a9fb40b23975bdc7abd6.html"
+        }
+      },
+      "perCapitaGdp": null,
+      "registeredPopulation": {
+        "value": 426.2,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.tjnjdata.com/tjgbimg/2026/doc_69d4a9fb40b23975bdc7abd6_a638ca10b9c6a0ca4e54246140e73599.pdf#page=15",
+          "title": "淄博市统计局：2025年淄博市国民经济和社会发展统计公报（PDF转载）",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "公报第15页；常住人口及户籍人口均为2025年末数。原发布页 https://tj.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13077_n_1605682680.3204/doc_69d4a9fb40b23975bdc7abd6.html"
+        }
+      }
     },
     {
       "name": "枣庄市",
@@ -3934,7 +3955,17 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 380.04,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://finance.sina.com.cn/wm/2026-06-14/doc-iniciuec5933763.shtml",
+          "title": "中国新闻周刊：枣庄产业转型报道（引枣庄市统计局）",
+          "date": "2026-06-14",
+          "type": "官方数据转述",
+          "note": "报道明确引用枣庄市统计局2025年末常住人口。"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -4355,7 +4386,17 @@
       "growth": null,
       "source": null,
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 575.86,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://file.m12333.cn/upfile/download/27c36cad-e5de-8e29-0809-5e16b494c8a9.pdf#page=3",
+          "title": "聊城市统计局、国家统计局聊城调查队：2025年聊城市国民经济和社会发展统计公报（PDF转载）",
+          "date": "2026-03-27",
+          "type": "官方数据转述",
+          "note": "公报第3页，年末常住人口。"
+        }
+      },
       "perCapitaGdp": null
     },
     {
