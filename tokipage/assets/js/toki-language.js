@@ -1,6 +1,20 @@
 (() => {
  "use strict";
  const dictionary = new Map(Object.entries({
+ "版本验证": "Version verification",
+ "已完成 Android 12、13、16 模拟器验证，以及正式签名包的覆盖升级测试。Android 17 运行环境尚未验证；QQ Music 真实账号登录及播放未在本次验证中确认。本次仅发布 Android 版。": "Verified on Android 12, 13 and 16 emulators and in an in-place upgrade using signed stable packages. Android 17 runtime has not yet been verified; real QQ Music account sign-in and playback were not confirmed in this release verification. This release is Android only.",
+ "主页与探索重新整理，媒体库背景可自定义；支持 Android 12 及以上。": "A redesigned Home and Explore, customizable library wallpaper, and support for Android 12 or later.",
+ "TokiMusic 0.2.3 正式发布 · TokiPage": "TokiMusic 0.2.3 released · TokiPage",
+ "更新与兼容性": "Update and compatibility",
+ "正式版支持 Android 12 及以上，沿用 0.2.2 的正式包名与签名，可直接覆盖安装。Test 仍为独立安装。升级前建议备份重要资料。": "The stable release supports Android 12 or later, retains the official package name and signing key from 0.2.2, and can be installed over it. Test builds remain separate. Back up important information before upgrading.",
+ "主页、探索与音乐回忆": "Home, discovery and music memories",
+ "最近播放与最近歌单整合到主页；探索页的「音乐」整合新歌和歌单，「回忆」加入音乐回忆、Mix 与听歌排行。推荐歌单采用五行布局，横向滚动边缘淡出。": "Recent plays and playlists move to Home. Explore brings new songs and playlists together under Music, and combines memories, Mix and listening rankings under Memories. Recommended playlists use five rows with softer scrolling edges.",
+ "悬浮界面与播放器": "Floating interface and player",
+ "Todesign 统一悬浮标题、导航和设置等页面。歌单详情顶部模糊随滚动渐入，主题封面标题区采用局部淡出虚化；Ins 双行歌词、歌词页控制按钮、歌手艺术字与歌单作者显示均已调整。": "Todesign unifies floating titles, navigation and settings. Playlist headers fade in their blur when scrolling, and featured covers soften the title background. Ins two-line lyrics, lyric controls, artist typography and playlist creator names have also been refined.",
+ "媒体库背景": "Library wallpaper",
+ "可选择本地图片作为媒体库背景，并分别调整栏位和图片的透明度、模糊效果，支持恢复默认设置。": "Set a local image as your library wallpaper. Adjust the opacity and blur of rows and the image separately, or restore the defaults.",
+ "刷新与数据保留": "Refresh and data retention",
+ "修复下拉刷新卡死，改进刷新状态与手势反馈，并加强覆盖升级时登录信息、音乐等级、播放记录与队列数据的保留。会话过期时仍需重新登录。": "Fixed a pull-to-refresh freeze and improved refresh states and gestures, along with retention of login information, music levels, listening records and queues during in-place upgrades. Expired sessions still require a new sign-in.",
  "悬浮界面、搜索和播放器更顺手；本次需一次性签名迁移。": "Floating controls, search, and playback refinements; this upgrade requires a one-time signing migration.",
  "新增 Canva Sans 六款字重与样式，修复应用内更新安装。": "Six Canva Sans styles and a fix for in-app update installation.",
  "多模型 AI 对话客户端，正式版即将推出。": "A multi-model AI chat client; the stable release is coming soon.",
