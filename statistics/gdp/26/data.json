@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "period": "2026年前三季度",
   "cities": [
     {
@@ -3981,7 +3981,16 @@
         "type": "官方数据转述"
       },
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 221.08,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://tjgb.hongheiku.com/wp-content/uploads/2026/03/1774957971-2025%E5%B9%B4%E4%B8%9C%E8%90%A5%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf#page=1",
+          "title": "2025年东营市国民经济和社会发展统计公报（东营市统计局、国家统计局东营调查队，公报PDF转载）",
+          "date": null,
+          "type": "官方数据转述"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -4076,7 +4085,17 @@
         "type": "官方数据转述"
       },
       "previousGdp": null,
-      "population": null,
+      "population": {
+        "value": 927.12,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3364623&mode=save&priority=0#page=19",
+          "title": "潍坊经济区城市建设投资发展集团有限公司2026年度跟踪评级报告（东方金诚，引用潍坊市统计公报）",
+          "date": null,
+          "type": "官方数据转述",
+          "note": "报告引用市统计公报，2025年末常住人口927.12万人；与公报转载数字交叉核对。"
+        }
+      },
       "perCapitaGdp": null
     },
     {
@@ -4244,7 +4263,16 @@
           "note": "上年公开核算数；后续修订可能影响名义增量。"
         }
       },
-      "population": null,
+      "population": {
+        "value": 291.16,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://www.weihai.gov.cn/col/col58860/index.html",
+          "title": "威海市人民政府《威海年鉴（2026）》人口民族",
+          "date": "2026-12-22",
+          "type": "官方发布"
+        }
+      },
       "perCapitaGdp": null,
       "primaryIndustry": {
         "value": 186,
@@ -4278,6 +4306,16 @@
           "date": null,
           "type": "官方发布"
         }
+      },
+      "registeredPopulation": {
+        "value": 250.15,
+        "period": "2025年末户籍人口",
+        "source": {
+          "url": "https://www.weihai.gov.cn/col/col58860/index.html",
+          "title": "威海市人民政府《威海年鉴（2026）》人口民族",
+          "date": "2026-12-22",
+          "type": "官方发布"
+        }
       }
     },
     {
@@ -4294,7 +4332,51 @@
       },
       "previousGdp": null,
       "population": null,
-      "perCapitaGdp": null
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 156.79,
+        "growth": 4.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.rznews.cn/viscms/jinritoutiao1112/20261104/823354.html",
+          "title": "日照新闻网：动能积聚，稳中有进显韧性——日照2026年前三季度经济观察（统计数据）",
+          "date": "2026-11-04",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 883.82,
+        "growth": 4.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.rznews.cn/viscms/jinritoutiao1112/20261104/823354.html",
+          "title": "日照新闻网：动能积聚，稳中有进显韧性——日照2026年前三季度经济观察（统计数据）",
+          "date": "2026-11-04",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1107.04,
+        "growth": 7.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.rznews.cn/viscms/jinritoutiao1112/20261104/823354.html",
+          "title": "日照新闻网：动能积聚，稳中有进显韧性——日照2026年前三季度经济观察（统计数据）",
+          "date": "2026-11-04",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 651.73,
+        "growth": 3.3,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://www.rznews.cn/viscms/jinritoutiao1112/20261104/823354.html",
+          "title": "日照新闻网：动能积聚，稳中有进显韧性——日照2026年前三季度经济观察（统计数据）",
+          "date": "2026-11-04",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "临沂市",
@@ -4412,8 +4494,61 @@
         "type": "官方数据转述"
       },
       "previousGdp": null,
-      "population": null,
-      "perCapitaGdp": null
+      "population": {
+        "value": 384.77,
+        "period": "2025年末常住人口",
+        "source": {
+          "url": "https://finance.sina.cn/2026-03-20/detail-inhrqyhx8101471.d.html",
+          "title": "滨州网转载2025年滨州市国民经济和社会发展统计公报（滨州市统计局、国家统计局滨州调查队）",
+          "date": "2026-03-20",
+          "type": "官方数据转述"
+        }
+      },
+      "perCapitaGdp": null,
+      "primaryIndustry": {
+        "value": 210.43,
+        "growth": 3.7,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://binzhou.sdnews.com.cn/bz/202611/t20261106_4762842.htm",
+          "title": "鲁网转品质滨州：前三季度滨州生产总值实现2728.59亿元（统一核算数据）",
+          "date": "2026-11-06",
+          "type": "官方数据转述"
+        }
+      },
+      "secondaryIndustry": {
+        "value": 1213.78,
+        "growth": 5.2,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://binzhou.sdnews.com.cn/bz/202611/t20261106_4762842.htm",
+          "title": "鲁网转品质滨州：前三季度滨州生产总值实现2728.59亿元（统一核算数据）",
+          "date": "2026-11-06",
+          "type": "官方数据转述"
+        }
+      },
+      "tertiaryIndustry": {
+        "value": 1304.38,
+        "growth": 5.6,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://binzhou.sdnews.com.cn/bz/202611/t20261106_4762842.htm",
+          "title": "鲁网转品质滨州：前三季度滨州生产总值实现2728.59亿元（统一核算数据）",
+          "date": "2026-11-06",
+          "type": "官方数据转述"
+        }
+      },
+      "retailSales": {
+        "value": 861.79,
+        "growth": 3.1,
+        "period": "2026年前三季度",
+        "source": {
+          "url": "https://binzhou.sdnews.com.cn/bz/202611/t20261106_4762842.htm",
+          "title": "鲁网转品质滨州：前三季度滨州生产总值实现2728.59亿元（统一核算数据）",
+          "date": "2026-11-06",
+          "type": "官方数据转述"
+        }
+      }
     },
     {
       "name": "菏泽市",
